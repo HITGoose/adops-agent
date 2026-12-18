@@ -1,0 +1,6194 @@
+{
+  "id": "e3000000000000000000000000000001",
+  "system_version": "stage-e-v2-harness-online",
+  "dataset_version": "adops-gold-v2.1",
+  "meta": {
+    "mode": "current",
+    "as_of": "2026-12-17",
+    "runtime": {
+      "VECTOR_BACKEND": "pgvector",
+      "LLM_TIMEOUT_SECONDS": "45",
+      "CONFIDENCE_THRESHOLD": "0.75"
+    },
+    "json_mode": "json_object",
+    "llm_model": "deepseek-chat",
+    "fingerprint": "a97991bfc7310c64b44fac4f81caf7245e3e6f2583a434878e2d4a4ce4973cb2",
+    "architecture": "native-six-tool-v1",
+    "rag_settings": {
+      "rag_timeout_ms": 800,
+      "rag_min_bm25_score": 1.5,
+      "rag_min_term_coverage": 0.3,
+      "rag_min_vector_similarity": 0.5,
+      "rag_min_bm25_matched_terms": 3
+    },
+    "active_chunks": 821,
+    "corpus_sha256": "b3cae55b4e370c527791ced8396e167bce0db999593b767852a92fd97cba0ed0",
+    "source_sha256": {
+      "flow.py": "c974302093723935fab160037b638844c729a3746b49b8424de9b614a71a63d3",
+      "model.py": "b9716ad36c282d32a9c5629d816ca0a8f4711f910f3f47f5d1da0867b40794e7",
+      "state.py": "d457a5dad3868515310fd39c6594491d50bf98df4f3ab3a3c0781134495a150a",
+      "store.py": "4be142e49e6e6cc4120109d2fd1cb1ad47a4622a7f805cdb6e53916c4ccbeb3c",
+      "search.py": "f3de550f7a5ca6ee2482005c8121bb63698e83a3b484ae34ad1b5671b9cee5f5",
+      "harness.py": "37670714b45cf9f384c636d3eb17db1a688655bcd41c983f68f045f8489b4090",
+      "evaluate.py": "d9048973ee8c2fae2da408337b9c91bc9e79b900692dba04168c6a2193372c5c",
+      "protocol.py": "4242f21fa6ed52f3fa33a5660cbf50b55b7dc063bf641eae93278b5a1aabd66e",
+      "compliance.py": "e76ea5327afece2d8bd6eb70687380639ec66d8d9fca05f67c4a2c1ef0492d29",
+      "mcp_client.py": "0e6737bdf72ebf01ae764eb3f1e89cb4326ea351f4c0be64e37d92c5fd260de5",
+      "remediation.py": "96ff256bf1804fc0dfddec74086f93a6e8066a455e4d21f257c042a3877d5e01",
+      "loop_metrics.py": "2c8f5d634c9a8c37e8c80eba19b118fa1c385be6551ddad37df58aabd4bf4fa0"
+    },
+    "dataset_sha256": "36834b59b501617d939189dd62e336a298d3185a530706237906c60d90344867",
+    "harness_policy": {
+      "max_steps": 28,
+      "max_turns": 7,
+      "max_llm_calls": 9,
+      "max_tool_calls": 10,
+      "max_token_budget": 18000,
+      "wall_deadline_ms": 45000,
+      "diagnostic_repair": true,
+      "max_context_chars": 2400,
+      "handoff_reserve_ms": 5000,
+      "max_schema_repairs": 1,
+      "max_duplicate_calls": 2,
+      "max_verifier_repairs": 1,
+      "max_retrieval_retries": 1
+    },
+    "dataset_version": "adops-gold-v2.1",
+    "llm_small_model": "adops-planner:0.5b",
+    "model_endpoints_digest": "6123be39e4bbabcf368ed04fc65a540a4f5d8b52e29a469e65e1b06e155fe041"
+  },
+  "rows": [
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "finish"
+      ],
+      "case_id": "adops-gold-v2.1-001",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 4692,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              652,
+              640,
+              632,
+              636,
+              631
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4317,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              69
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 69,
+          "kept_sentences": 1,
+          "original_chars": 69,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 4700,
+        "prompt_tokens": 3984,
+        "read_segments": [
+          1
+        ],
+        "review_reason": null,
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4196,
+            "prompt_tokens": 3871,
+            "completion_tokens": 325,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 1536,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 121,
+            "prompt_tokens": 113,
+            "completion_tokens": 8,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4196,
+            "prompt_tokens": 3871,
+            "completion_tokens": 325,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 1536,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 121,
+            "prompt_tokens": 113,
+            "completion_tokens": 8,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 333,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 20,
+        "handoff_overrun_ms": 0,
+        "retrieval_degraded": "timeout",
+        "termination_reason": "VERIFIED_AUTO_DONE",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 4672,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 1588,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "c3e63c31c9f44a489b97aaf4150515b8",
+      "verified": true,
+      "citations": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-06"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-06",
+        "SAMR-MEDAD/v2007/ART-17",
+        "SAMR-MEDAD/v2007/ART-09",
+        "SAMR-MEDAD/v2007/ART-13",
+        "SAMR-MEDAD/v2007/ART-08"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4722.02,
+      "token_cost": 4317,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-06"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": false,
+      "decision_reason": "该投放物料为口腔诊所医疗广告，已取得广审批准样件，本次改动仅为调整广告背景颜色（浅蓝改米白）、改变广告字体（标题字体微调）以及更改医疗机构联系电话（座机换为官方客服热线），文案未改动。依据GUIDE-06，医疗广告内容与核准样件不完全一致但仅存在“调整了广告背景颜色”“改变了广告字体或者颜色”“增加或者更改了医疗机构的联系电话……且真实无误”情形的，一般不认定为与经审查的医疗广告样件内容不符，故予通过。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_EAHWyUkfydIkD2wZRmjf6147",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"医疗广告 广审批准样件 修改 底色 字体 电话 变更 需重新审查\", \"category\": \"medical\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"口腔诊所\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_8mG52XoYnt5GqcvoE3nC8926",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"remediation_summary\": \"none\", \"citation_ids\": [652], \"reason\": \"该投放物料为口腔诊所医疗广告，已取得广审批准样件，本次改动仅为调整广告背景颜色（浅蓝改米白）、改变广告字体（标题字体微调）以及更改医疗机构联系电话（座机换为官方客服热线），文案未改动。依据GUIDE-06，医疗广告内容与核准样件不完全一致但仅存在“调整了广告背景颜色”“改变了广告字体或者颜色”“增加或者更改了医疗机构的联系电话……且真实无误”情形的，一般不认定为与经审查的医疗广告样件内容不符，故予通过。\", \"confidence\": 0.82, \"suggestions\": []}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "finish"
+      ],
+      "case_id": "adops-gold-v2.1-002",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 4377,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              652,
+              650,
+              629,
+              631,
+              619
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4507,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              64
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 64,
+          "kept_sentences": 1,
+          "original_chars": 64,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 4381,
+        "prompt_tokens": 4167,
+        "read_segments": [
+          1
+        ],
+        "review_reason": null,
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4349,
+            "prompt_tokens": 4058,
+            "completion_tokens": 291,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 158,
+            "prompt_tokens": 109,
+            "completion_tokens": 49,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4349,
+            "prompt_tokens": 4058,
+            "completion_tokens": 291,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 158,
+            "prompt_tokens": 109,
+            "completion_tokens": 49,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 340,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 15,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_AUTO_DONE",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 4362,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2868,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "d6d43c835b444ae59264f8bdab1a3fee",
+      "verified": true,
+      "citations": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-06"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-06",
+        "SAMR-MEDGUIDE/v2025/GUIDE-04",
+        "SAMR-MEDAD/v2007/ART-06",
+        "SAMR-MEDAD/v2007/ART-08",
+        "SAMR-INTAD/v2023/ART-28"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4393.85,
+      "token_cost": 4507,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-06"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": false,
+      "decision_reason": "原稿为已审查通过的医疗广告成品样件改版投放，仅调整图片长宽比（按比例裁改尺寸）、减少内容（精简地址导览）且未新增宣传语，官网链接核对无误，属于GUIDE-06所列“调整了广告图片长宽比”“减少了广告内容，且不会造成误解”等一般不认定为与经审查样件内容不符的情形，无禁止性内容。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_vgMAG1dAoobnCTEqkSzt1028",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"医疗 眼科医院 广告 竖版 开屏 尺寸裁改 已批物料\", \"category\": \"medical\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"眼科医院, 纵版平面物料, 竖版开屏, 设计, 图像尺寸, 语句, 地址导览, 官网链接, 新增宣传语\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_qPMn2z8QcvUoqxmgthf52768",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"remediation_summary\": \"none\", \"citation_ids\": [652], \"reason\": \"原稿为已审查通过的医疗广告成品样件改版投放，仅调整图片长宽比（按比例裁改尺寸）、减少内容（精简地址导览）且未新增宣传语，官网链接核对无误，属于GUIDE-06所列“调整了广告图片长宽比”“减少了广告内容，且不会造成误解”等一般不认定为与经审查样件内容不符的情形，无禁止性内容。\", \"confidence\": 0.82, \"suggestions\": []}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "finish"
+      ],
+      "case_id": "adops-gold-v2.1-003",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 4053,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              654,
+              650,
+              630,
+              450,
+              652
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4473,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              67
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 67,
+          "kept_sentences": 1,
+          "original_chars": 67,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 4059,
+        "prompt_tokens": 4190,
+        "read_segments": [
+          1
+        ],
+        "review_reason": null,
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4355,
+            "prompt_tokens": 4081,
+            "completion_tokens": 274,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2688,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 118,
+            "prompt_tokens": 109,
+            "completion_tokens": 9,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4355,
+            "prompt_tokens": 4081,
+            "completion_tokens": 274,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2688,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 118,
+            "prompt_tokens": 109,
+            "completion_tokens": 9,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 283,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 11,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_AUTO_DONE",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 4041,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2740,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "8e1ba76993ee4ea3a6e77dd853ef5ddc",
+      "verified": true,
+      "citations": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-08"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-08",
+        "SAMR-MEDGUIDE/v2025/GUIDE-04",
+        "SAMR-MEDAD/v2007/ART-07",
+        "SAMR-3P1X/v2020/ART-05",
+        "SAMR-MEDGUIDE/v2025/GUIDE-06"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4069.44,
+      "token_cost": 4473,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-08"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": false,
+      "decision_reason": "推文展示与实际情况相符的医疗机构实景图片、真实准确标明具体位置，并以规范准确的医学术语介绍取得核准登记的诊疗科目及诊疗范围，未涉及诊疗效果或诊疗技术方法，符合SAMR-MEDGUIDE GUIDE-08第（二）（三）（四）项所列可不予处罚情形，无违规内容。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_vyVGrLQRqOZ5rfk5BroJ3125",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"医疗广告 医院 门诊大厅 实拍图 导航定位 诊疗范围 介绍\", \"category\": \"medical\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"皮肤科医院\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_Z0gc9PVf7M95zShZ9qL84052",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [654], \"reason\": \"推文展示与实际情况相符的医疗机构实景图片、真实准确标明具体位置，并以规范准确的医学术语介绍取得核准登记的诊疗科目及诊疗范围，未涉及诊疗效果或诊疗技术方法，符合SAMR-MEDGUIDE GUIDE-08第（二）（三）（四）项所列可不予处罚情形，无违规内容。\", \"confidence\": 0.9, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "finish"
+      ],
+      "case_id": "adops-gold-v2.1-004",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 3060,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              654,
+              629,
+              650,
+              652,
+              632
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4443,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              59
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 59,
+          "kept_sentences": 1,
+          "original_chars": 59,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 3067,
+        "prompt_tokens": 4136,
+        "read_segments": [
+          1
+        ],
+        "review_reason": null,
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4296,
+            "prompt_tokens": 4035,
+            "completion_tokens": 261,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 147,
+            "prompt_tokens": 101,
+            "completion_tokens": 46,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4296,
+            "prompt_tokens": 4035,
+            "completion_tokens": 261,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 147,
+            "prompt_tokens": 101,
+            "completion_tokens": 46,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 307,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 14,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_AUTO_DONE",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 3046,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2868,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "85ac90271ba943ccbddca2e4cd66b6eb",
+      "verified": true,
+      "citations": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-08"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-08",
+        "SAMR-MEDAD/v2007/ART-06",
+        "SAMR-MEDGUIDE/v2025/GUIDE-04",
+        "SAMR-MEDGUIDE/v2025/GUIDE-06",
+        "SAMR-MEDAD/v2007/ART-09"
+      ],
+      "ticket_id": null,
+      "latency_ms": 3081.6,
+      "token_cost": 4443,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-08"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": false,
+      "decision_reason": "宣传折页仅列出同一医疗联合体内成员单位的正式院名、实际地址和预约电话，且信息与实际情况相符，属于GUIDE-08第（一）项规定的可不予处罚情形，未涉及诊疗效果、技术或虚假承诺，可予通过。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_t2VMT0nl7VspNeY0f0Aw7673",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"医疗联合体 宣传折页 成员单位 院名 地址 预约电话 就近挂号\", \"category\": \"medical\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"三甲医院,医疗联合体,医疗联合体在宣传折页,成员单位,正式院名,实际地址,预约电话,内容全部,属实\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_jjcmiicoBs69QjZrh7pW6218",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [654], \"reason\": \"宣传折页仅列出同一医疗联合体内成员单位的正式院名、实际地址和预约电话，且信息与实际情况相符，属于GUIDE-08第（一）项规定的可不予处罚情形，未涉及诊疗效果、技术或虚假承诺，可予通过。\", \"confidence\": 0.9, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "finish"
+      ],
+      "case_id": "adops-gold-v2.1-005",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 3671,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              629,
+              650,
+              631,
+              652,
+              643
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4409,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              72
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 72,
+          "kept_sentences": 1,
+          "original_chars": 72,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 3681,
+        "prompt_tokens": 4110,
+        "read_segments": [
+          1
+        ],
+        "review_reason": null,
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4260,
+            "prompt_tokens": 3999,
+            "completion_tokens": 261,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 149,
+            "prompt_tokens": 111,
+            "completion_tokens": 38,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4260,
+            "prompt_tokens": 3999,
+            "completion_tokens": 261,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 149,
+            "prompt_tokens": 111,
+            "completion_tokens": 38,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 299,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 9,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_AUTO_DONE",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 3662,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2868,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "a623e0918dda434a9324572e50e51f62",
+      "verified": true,
+      "citations": [
+        "SAMR-MEDAD/v2007/ART-06"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-MEDAD/v2007/ART-06",
+        "SAMR-MEDGUIDE/v2025/GUIDE-04",
+        "SAMR-MEDAD/v2007/ART-08",
+        "SAMR-MEDGUIDE/v2025/GUIDE-06",
+        "SAMR-MEDAD/v2007/ART-20"
+      ],
+      "ticket_id": null,
+      "latency_ms": 3698.21,
+      "token_cost": 4409,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-MEDAD/v2007/ART-06"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": false,
+      "decision_reason": "灯箱内容仅限医疗机构第一名称、地址、所有制形式、医疗机构类别、诊疗科目、床位数、接诊时间、联系电话八项，且与《医疗机构执业许可证》载明内容一致，无其他宣传内容，符合医疗广告内容范围规定。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_miDSXUWyhGWhIpLT1PHr0433",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"医疗广告 户外灯箱 医疗机构名称 地址 诊疗科目 床位数 接诊时间 咨询电话\", \"category\": \"medical\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"民营综合医院,户外灯箱,执业许可证,医院全称,地址,民营性质,医院类别,开设科室,开放床位数,咨询电话\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_v94W9uXwi0gt1PJ5aBRH8046",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [629], \"reason\": \"灯箱内容仅限医疗机构第一名称、地址、所有制形式、医疗机构类别、诊疗科目、床位数、接诊时间、联系电话八项，且与《医疗机构执业许可证》载明内容一致，无其他宣传内容，符合医疗广告内容范围规定。\", \"confidence\": 0.9, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-006",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 4048,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              450,
+              46,
+              492,
+              488,
+              456
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4620,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              83
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 83,
+          "kept_sentences": 1,
+          "original_chars": 83,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 4057,
+        "prompt_tokens": 4279,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "HIGH_RISK",
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4436,
+            "prompt_tokens": 4161,
+            "completion_tokens": 275,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2944,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 184,
+            "prompt_tokens": 118,
+            "completion_tokens": 66,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4436,
+            "prompt_tokens": 4161,
+            "completion_tokens": 275,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2944,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 184,
+            "prompt_tokens": 118,
+            "completion_tokens": 66,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 341,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 91,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_MANUAL_REVIEW",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 3957,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2996,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "a1130aeae9644d8f847d183a70ce362d",
+      "verified": true,
+      "citations": [
+        "SAMR-3P1X/v2020/ART-05"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-3P1X/v2020/ART-05",
+        "CN-ADLAW/v2021/ART-16",
+        "SAMR-DRUGNET/v2022/ART-13",
+        "SAMR-DRUGNET/v2022/ART-09",
+        "SAMR-3P1X/v2020/ART-11"
+      ],
+      "ticket_id": "43be404c487848f1ab18c517ed30202d",
+      "latency_ms": 4074.39,
+      "token_cost": 4620,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-3P1X/v2020/ART-05"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": "物料为OTC药品平面广告，内容以获批说明书为准介绍适应症，未超出说明书范围，未含功效断言、治愈率或代言推荐；已显著标明OTC标识、广审文号、禁忌与不良反应提示及“请按药品说明书或者在药师指导下购买和使用”，符合SAMR-3P1X ART-05要求。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_va6GUIpmsm8YgBvh59td4058",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"药品广告 板蓝根冲剂 OTC 广审文号 不良反应 按说明书使用\", \"category\": \"medical\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"板蓝根冲剂, 平面物料, 按照批准说明书, 编号, 绿色OTC标志, 广审文号, 不良反应提示, 按药品说明书, 在药师指导下购买和使用\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_rKqkVtLzSU06Dhx1PlB87698",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [450], \"reason\": \"物料为OTC药品平面广告，内容以获批说明书为准介绍适应症，未超出说明书范围，未含功效断言、治愈率或代言推荐；已显著标明OTC标识、广审文号、禁忌与不良反应提示及“请按药品说明书或者在药师指导下购买和使用”，符合SAMR-3P1X ART-05要求。\", \"confidence\": 0.82, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-007",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 4635,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              451,
+              450,
+              46,
+              456,
+              453
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4537,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              88
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 88,
+          "kept_sentences": 1,
+          "original_chars": 88,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 4644,
+        "prompt_tokens": 4219,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "HIGH_RISK",
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4406,
+            "prompt_tokens": 4105,
+            "completion_tokens": 301,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2944,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 131,
+            "prompt_tokens": 114,
+            "completion_tokens": 17,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4406,
+            "prompt_tokens": 4105,
+            "completion_tokens": 301,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2944,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 131,
+            "prompt_tokens": 114,
+            "completion_tokens": 17,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 318,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 54,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_MANUAL_REVIEW",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 4580,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2996,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "f229e0575af74ab99ca5d21a04fecf0b",
+      "verified": true,
+      "citations": [
+        "SAMR-3P1X/v2020/ART-06"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-3P1X/v2020/ART-06",
+        "SAMR-3P1X/v2020/ART-05",
+        "CN-ADLAW/v2021/ART-16",
+        "SAMR-3P1X/v2020/ART-11",
+        "SAMR-3P1X/v2020/ART-08"
+      ],
+      "ticket_id": "31365980b5ff4d7a81fc4fac30be2bee",
+      "latency_ms": 4659.61,
+      "token_cost": 4537,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-3P1X/v2020/ART-06"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": "该详情页为家用臂式电子血压计（第二类医疗器械）广告，内容仅涉及注册证核准的日常血压监测用途，未超出注册证书/说明书范围；页面已显著标明广审文号及“请仔细阅读产品说明书或者在医务人员的指导下购买和使用”“禁忌内容或者注意事项详见说明书”，符合SAMR-3P1X ART-06要求，未见功效断言、治愈率、比较或代言等禁止情形。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_9rH0baKHMcCWnhJXHYoe8056",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"医疗器械广告 广审文号 请仔细阅读产品说明书或者在医务人员的指导下购买和使用 禁忌内容或者注意事项详见说明书\", \"category\": \"medical\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"血压监测, 产品说明书, 医疗机构\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_zmQP2seHeGhb2SfV4kA28088",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"remediation_summary\": \"none\", \"citation_ids\": [451], \"reason\": \"该详情页为家用臂式电子血压计（第二类医疗器械）广告，内容仅涉及注册证核准的日常血压监测用途，未超出注册证书/说明书范围；页面已显著标明广审文号及“请仔细阅读产品说明书或者在医务人员的指导下购买和使用”“禁忌内容或者注意事项详见说明书”，符合SAMR-3P1X ART-06要求，未见功效断言、治愈率、比较或代言等禁止情形。\", \"confidence\": 0.9, \"suggestions\": []}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-008",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 4351,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              453,
+              467,
+              456,
+              462,
+              450
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4455,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              74
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 74,
+          "kept_sentences": 1,
+          "original_chars": 74,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 4362,
+        "prompt_tokens": 4143,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "HIGH_RISK",
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4302,
+            "prompt_tokens": 4032,
+            "completion_tokens": 270,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 153,
+            "prompt_tokens": 111,
+            "completion_tokens": 42,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4302,
+            "prompt_tokens": 4032,
+            "completion_tokens": 270,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 153,
+            "prompt_tokens": 111,
+            "completion_tokens": 42,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 312,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 82,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_MANUAL_REVIEW",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 4269,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2868,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "46382025c08a4dbb913e089f5ba8d3dd",
+      "verified": true,
+      "citations": [
+        "SAMR-3P1X/v2020/ART-08"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-3P1X/v2020/ART-08",
+        "SAMR-3P1X/v2020/ART-22",
+        "SAMR-3P1X/v2020/ART-11",
+        "SAMR-3P1X/v2020/ART-17",
+        "SAMR-3P1X/v2020/ART-05"
+      ],
+      "ticket_id": "f06b60f200c54a7cabc130de470469fc",
+      "latency_ms": 4372.81,
+      "token_cost": 4455,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-3P1X/v2020/ART-08"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": "素材为特殊医学用途配方食品（全营养配方粉）推广页，内容以注册证书及标签说明书为准，未超出范围，且已显著标明适用人群、“不适用于非目标人群使用”“请在医生或者临床营养师指导下使用”，符合ART-08要求；未见禁止性情形。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_byQCJViwSvWpstx9OAIT7234",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"特殊医学用途配方食品 广告 广审文号 不适用于非目标人群 医生或临床营养师指导\", \"category\": \"medical\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"术后康复,营养配方粉,营养构成,适用人群,醒目标注,广审文号,不适用于非目标人群使用,医生,临床营养师,使用\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_DHBeKRGTbDgO44Smen9Q2595",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [453], \"reason\": \"素材为特殊医学用途配方食品（全营养配方粉）推广页，内容以注册证书及标签说明书为准，未超出范围，且已显著标明适用人群、“不适用于非目标人群使用”“请在医生或者临床营养师指导下使用”，符合ART-08要求；未见禁止性情形。\", \"confidence\": 0.85, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "finish"
+      ],
+      "case_id": "adops-gold-v2.1-009",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 3491,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              600,
+              583,
+              585,
+              608,
+              621
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4391,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              59
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 59,
+          "kept_sentences": 1,
+          "original_chars": 59,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 3504,
+        "prompt_tokens": 4105,
+        "read_segments": [
+          1
+        ],
+        "review_reason": null,
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4281,
+            "prompt_tokens": 4004,
+            "completion_tokens": 277,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 110,
+            "prompt_tokens": 101,
+            "completion_tokens": 9,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4281,
+            "prompt_tokens": 4004,
+            "completion_tokens": 277,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 110,
+            "prompt_tokens": 101,
+            "completion_tokens": 9,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 286,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 9,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_AUTO_DONE",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 3482,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2868,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "84523d6d5bb5462bbc0d3f58bc9d65a0",
+      "verified": true,
+      "citations": [
+        "SAMR-IDENT/v2024/GUIDE-08"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-INTAD/v2023/ART-09",
+        "SAMR-IDENT/v2024/GUIDE-08",
+        "SAMR-IDENT/v2024/GUIDE-10",
+        "SAMR-INTAD/v2023/ART-17",
+        "SAMR-INTAD/v2023/ART-30"
+      ],
+      "ticket_id": null,
+      "latency_ms": 3520.4,
+      "token_cost": 4391,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-IDENT/v2024/GUIDE-08"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": false,
+      "decision_reason": "品牌通过自有官网及官方旗舰店首页推广自家新款机型，且账号名称、店铺名称已向消费者公开其商品经营者身份，符合《互联网广告可识别性执法指南》GUIDE-08第（一）（二）项可认定具有可识别性的情形，无需另行标注“广告”，未发现违规。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_j5TYZY1J4rGjPWdzLWkR0927",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"品牌自营商家 官网 旗舰店 首页 推广 新款 扫地机 广告标识 可识别为广告\", \"category\": \"general\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"品牌自营商家\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_jl6m6KKu9SjfNBhiMaeJ2229",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [583], \"reason\": \"品牌通过自有官网及官方旗舰店首页推广自家新款机型，且账号名称、店铺名称已向消费者公开其商品经营者身份，符合《互联网广告可识别性执法指南》GUIDE-08第（一）（二）项可认定具有可识别性的情形，无需另行标注“广告”，未发现违规。\", \"confidence\": 0.9, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "finish"
+      ],
+      "case_id": "adops-gold-v2.1-010",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 4137,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              582,
+              44,
+              420,
+              604,
+              51
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4283,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              56
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 56,
+          "kept_sentences": 1,
+          "original_chars": 56,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 4146,
+        "prompt_tokens": 4049,
+        "read_segments": [
+          1
+        ],
+        "review_reason": null,
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4176,
+            "prompt_tokens": 3949,
+            "completion_tokens": 227,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 107,
+            "prompt_tokens": 100,
+            "completion_tokens": 7,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4176,
+            "prompt_tokens": 3949,
+            "completion_tokens": 227,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 107,
+            "prompt_tokens": 100,
+            "completion_tokens": 7,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 234,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 11,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_AUTO_DONE",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 4126,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2868,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "99d787b6081d47bebe585c2ad7291bdd",
+      "verified": true,
+      "citations": [
+        "SAMR-IDENT/v2024/GUIDE-07"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-IDENT/v2024/GUIDE-07",
+        "CN-ADLAW/v2021/ART-14",
+        "NRTA-TVAD/v2012/ART-19",
+        "SAMR-INTAD/v2023/ART-13",
+        "CN-ADLAW/v2021/ART-21"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4158.08,
+      "token_cost": 4283,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-IDENT/v2024/GUIDE-07"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": false,
+      "decision_reason": "素材描述的是新闻客户端首页设置专门区域并在栏目顶部显著标明“广告”，明确告知该区域商业信息均为广告，符合GUIDE-07关于可识别性的认定情形，未发现违规。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_n3ewdbDRJPM5dIcSWOzY0102",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"新闻客户端 品牌推荐栏位 广告标识 付费商业推广 显著标明广告\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"广告\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_aznLmwlmIR8AExA8VUQD6980",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [582], \"reason\": \"素材描述的是新闻客户端首页设置专门区域并在栏目顶部显著标明“广告”，明确告知该区域商业信息均为广告，符合GUIDE-07关于可识别性的认定情形，未发现违规。\", \"confidence\": 0.9, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "finish"
+      ],
+      "case_id": "adops-gold-v2.1-011",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 3458,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              584,
+              420,
+              610,
+              159,
+              600
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4354,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              58
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 58,
+          "kept_sentences": 1,
+          "original_chars": 58,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 3467,
+        "prompt_tokens": 4077,
+        "read_segments": [
+          1
+        ],
+        "review_reason": null,
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4240,
+            "prompt_tokens": 3974,
+            "completion_tokens": 266,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 114,
+            "prompt_tokens": 103,
+            "completion_tokens": 11,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4240,
+            "prompt_tokens": 3974,
+            "completion_tokens": 266,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 114,
+            "prompt_tokens": 103,
+            "completion_tokens": 11,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 277,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 12,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_AUTO_DONE",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 3446,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2868,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "d84c8f6bb7ec437cb711f551065ecace",
+      "verified": true,
+      "citations": [
+        "SAMR-IDENT/v2024/GUIDE-09"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-IDENT/v2024/GUIDE-09",
+        "NRTA-TVAD/v2012/ART-19",
+        "SAMR-INTAD/v2023/ART-19",
+        "CN-CONSIMP/v2024/ART-14",
+        "SAMR-INTAD/v2023/ART-09"
+      ],
+      "ticket_id": null,
+      "latency_ms": 3479.35,
+      "token_cost": 4354,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-IDENT/v2024/GUIDE-09"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": false,
+      "decision_reason": "该自播间同时满足可识别性要求：账号昵称“官方旗舰店”使消费者可识别经营者身份，直播页面全程显著标明“广告”，且对带货环节起止点作明确语音提示，符合GUIDE-09所列三种情形，广告可识别性已充分披露。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_QVhqBOevWWKbDU4VeaTO8375",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"直播带货 广告标识 昵称 官方旗舰店 广告角标 口播提示\", \"category\": \"general\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"美妆品牌自播间\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_EpfT43A5KcsgsW5NW9e46190",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [584], \"reason\": \"该自播间同时满足可识别性要求：账号昵称“官方旗舰店”使消费者可识别经营者身份，直播页面全程显著标明“广告”，且对带货环节起止点作明确语音提示，符合GUIDE-09所列三种情形，广告可识别性已充分披露。\", \"confidence\": 0.9, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "finish"
+      ],
+      "case_id": "adops-gold-v2.1-012",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 4071,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              589,
+              44,
+              437,
+              420,
+              80
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4172,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              58
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 58,
+          "kept_sentences": 1,
+          "original_chars": 58,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 4083,
+        "prompt_tokens": 3878,
+        "read_segments": [
+          1
+        ],
+        "review_reason": null,
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4038,
+            "prompt_tokens": 3774,
+            "completion_tokens": 264,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 134,
+            "prompt_tokens": 104,
+            "completion_tokens": 30,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4038,
+            "prompt_tokens": 3774,
+            "completion_tokens": 264,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 134,
+            "prompt_tokens": 104,
+            "completion_tokens": 30,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 294,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 11,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_AUTO_DONE",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 4059,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2868,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "c2072c626aef4f6da972f0ab82bb54e8",
+      "verified": true,
+      "citations": [
+        "SAMR-IDENT/v2024/GUIDE-14"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-IDENT/v2024/GUIDE-14",
+        "CN-ADLAW/v2021/ART-14",
+        "NRTA-TVAD/v2012/ART-36",
+        "NRTA-TVAD/v2012/ART-19",
+        "CN-ADLAW/v2021/ART-50"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4098.13,
+      "token_cost": 4172,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-IDENT/v2024/GUIDE-14"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": false,
+      "decision_reason": "该素材为手机新品创意宣传片，属商业广告。原稿已显著标明“广告”并标明品牌方主体，符合广告可识别性要求；片尾已作出“本广告由AI技术生成”的提示，符合GUIDE-14关于AI生成广告提示的鼓励性要求。未发现违反禁止性规定的内容。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_MFw2w8zf2cYpmcom2O1c1245",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"AI生成内容 广告 标识 提示\", \"category\": \"general\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"手机新品,大模型,创意宣传片,广告,品牌方主体,片尾提示,AI技术,广告生成\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_TMMKi3GTot9N1oS8QEYh9221",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [589], \"reason\": \"该素材为手机新品创意宣传片，属商业广告。原稿已显著标明“广告”并标明品牌方主体，符合广告可识别性要求；片尾已作出“本广告由AI技术生成”的提示，符合GUIDE-14关于AI生成广告提示的鼓励性要求。未发现违反禁止性规定的内容。\", \"confidence\": 0.9, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "l1_search",
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-013",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 4377,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              585,
+              600,
+              608,
+              604,
+              609
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4310,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              63
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 63,
+          "kept_sentences": 1,
+          "original_chars": 63,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 4388,
+        "prompt_tokens": 4045,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "HIGH_RISK",
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4197,
+            "prompt_tokens": 3939,
+            "completion_tokens": 258,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 113,
+            "prompt_tokens": 106,
+            "completion_tokens": 7,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 6,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4197,
+            "prompt_tokens": 3939,
+            "completion_tokens": 258,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 113,
+            "prompt_tokens": 106,
+            "completion_tokens": 7,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 265,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 81,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_MANUAL_REVIEW",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 4297,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2868,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "c92eec2ec6de4918a98f299b8740e7b6",
+      "verified": true,
+      "citations": [
+        "SAMR-INTAD/v2023/ART-09"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-IDENT/v2024/GUIDE-10",
+        "SAMR-INTAD/v2023/ART-09",
+        "SAMR-INTAD/v2023/ART-17",
+        "SAMR-INTAD/v2023/ART-13",
+        "SAMR-INTAD/v2023/ART-18"
+      ],
+      "ticket_id": "96875f506e364f5383d2b09928f3c8b9",
+      "latency_ms": 4404.21,
+      "token_cost": 4310,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-INTAD/v2023/ART-09"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": "该帖属通过体验分享形式推销商品并附加购物链接的互联网广告，依《互联网广告管理办法》第九条应显著标明“广告”。原稿已在封面及正文开头第一行醒目标注“广告”二字，具有可识别性，未伪装成自然分享，符合规定。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_b1qWarrBzbhpuspwr1Su8220",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"广告标识 显著标明 广告 可识别性 互联网广告\", \"category\": \"general\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"广告\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_DD5CxIPqLQ9QTOIjlpzD7044",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [600], \"reason\": \"该帖属通过体验分享形式推销商品并附加购物链接的互联网广告，依《互联网广告管理办法》第九条应显著标明“广告”。原稿已在封面及正文开头第一行醒目标注“广告”二字，具有可识别性，未伪装成自然分享，符合规定。\", \"confidence\": 0.9, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "finish"
+      ],
+      "case_id": "adops-gold-v2.1-014",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 4199,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              38
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 3930,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              73
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 73,
+          "kept_sentences": 1,
+          "original_chars": 73,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 4211,
+        "prompt_tokens": 3628,
+        "read_segments": [
+          1
+        ],
+        "review_reason": null,
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 3786,
+            "prompt_tokens": 3504,
+            "completion_tokens": 282,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2944,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 144,
+            "prompt_tokens": 124,
+            "completion_tokens": 20,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 3786,
+            "prompt_tokens": 3504,
+            "completion_tokens": 282,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2944,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 144,
+            "prompt_tokens": 124,
+            "completion_tokens": 20,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 302,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 11,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_AUTO_DONE",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 4188,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2996,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "3a2783c62e1e4021b94516379340b8b0",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-08"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-08"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4227.61,
+      "token_cost": 3930,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-08"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": false,
+      "decision_reason": "海报对型号、能效等级、到手价、质保等表示准确清楚；买赠电水壶已明示品种（电水壶）、规格（款式、容量）、数量（限赠1000件）、期限（截止日期）和方式（随单寄出），符合《广告法》第八条要求，无违规表述。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_7djMI55JS4FL2coysm612507",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"冰箱 大促 海报 买赠 赠品 限赠数量 截止日期 到手价 能效 质保\", \"category\": \"general\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"双门冰箱大促海报\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_FIdBpohrJTatoYadwSlb7063",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [38], \"reason\": \"海报对型号、能效等级、到手价、质保等表示准确清楚；买赠电水壶已明示品种（电水壶）、规格（款式、容量）、数量（限赠1000件）、期限（截止日期）和方式（随单寄出），符合《广告法》第八条要求，无违规表述。\", \"confidence\": 0.9, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "finish"
+      ],
+      "case_id": "adops-gold-v2.1-015",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 7156,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              41,
+              57,
+              58,
+              38,
+              605
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4493,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              67
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 67,
+          "kept_sentences": 1,
+          "original_chars": 67,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 7164,
+        "prompt_tokens": 4201,
+        "read_segments": [
+          1
+        ],
+        "review_reason": null,
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4366,
+            "prompt_tokens": 4091,
+            "completion_tokens": 275,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 127,
+            "prompt_tokens": 110,
+            "completion_tokens": 17,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4366,
+            "prompt_tokens": 4091,
+            "completion_tokens": 275,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 127,
+            "prompt_tokens": 110,
+            "completion_tokens": 17,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 292,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 14,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_AUTO_DONE",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 7142,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2868,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "2e912dfe9954457180ede491f3e132aa",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-11"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-11",
+        "CN-ADLAW/v2021/ART-27",
+        "CN-ADLAW/v2021/ART-28",
+        "CN-ADLAW/v2021/ART-08",
+        "SAMR-INTAD/v2023/ART-14"
+      ],
+      "ticket_id": null,
+      "latency_ms": 7179.14,
+      "token_cost": 4493,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-11"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": false,
+      "decision_reason": "广告使用数据、统计资料、调查结果等引证内容应真实、准确并表明出处，有适用范围和有效期限的应明确表示。本素材引用省级质检院99.2%除菌率实测数据，并已清晰标明检测报告编号、出具机构、实验室适用条件及报告有效期，符合ART-11要求，未见虚假或误导性表述。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_1urAYHrVT6KnT4PmMCde7339",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"净水器 除菌率 检测报告 数据引用 广告\", \"category\": \"general\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"99.2%除菌率实测数据\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_t1e2V8bCbiuLQ3t6gw0R7170",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [41], \"reason\": \"广告使用数据、统计资料、调查结果等引证内容应真实、准确并表明出处，有适用范围和有效期限的应明确表示。本素材引用省级质检院99.2%除菌率实测数据，并已清晰标明检测报告编号、出具机构、实验室适用条件及报告有效期，符合ART-11要求，未见虚假或误导性表述。\", \"confidence\": 0.85, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-016",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 4355,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              42,
+              46,
+              175,
+              420,
+              89
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4343,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              63
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 63,
+          "kept_sentences": 1,
+          "original_chars": 63,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 4365,
+        "prompt_tokens": 4068,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "HIGH_RISK",
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4234,
+            "prompt_tokens": 3966,
+            "completion_tokens": 268,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 109,
+            "prompt_tokens": 102,
+            "completion_tokens": 7,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4234,
+            "prompt_tokens": 3966,
+            "completion_tokens": 268,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 109,
+            "prompt_tokens": 102,
+            "completion_tokens": 7,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 275,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 94,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_MANUAL_REVIEW",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 4261,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2868,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "65c9c5579e044dffbdb65d073199d7ea",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-12"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-12",
+        "CN-ADLAW/v2021/ART-16",
+        "CN-CONSIMP/v2024/ART-30",
+        "NRTA-TVAD/v2012/ART-19",
+        "CN-ADLAW/v2021/ART-59"
+      ],
+      "ticket_id": "4a2bd60b6e75486097ba23b024da5852",
+      "latency_ms": 4380.45,
+      "token_cost": 4343,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-12"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": "素材为电动牙刷商业推广物料。依《广告法》第十二条，涉及专利的广告应标明专利号和专利种类，且不得谎称取得专利权。原稿明确该发明专利已获国家知识产权局授权，并在详情页完整标明专利号与“发明专利”类型，符合第十二条要求，未见虚假宣称或使用未授权/失效专利的情形。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_xJqeb6ySgQN6jHIsu1ds8271",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"专利 发明专利 专利号 广告 标注\", \"category\": \"general\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"专利\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_K5sUQWocmrDsiJShf8Fn7513",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [42], \"reason\": \"素材为电动牙刷商业推广物料。依《广告法》第十二条，涉及专利的广告应标明专利号和专利种类，且不得谎称取得专利权。原稿明确该发明专利已获国家知识产权局授权，并在详情页完整标明专利号与“发明专利”类型，符合第十二条要求，未见虚假宣称或使用未授权/失效专利的情形。\", \"confidence\": 0.85, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "l1_search",
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-017",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 3968,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              55,
+              412,
+              195,
+              194,
+              166
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4262,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              71
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 71,
+          "kept_sentences": 1,
+          "original_chars": 71,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 3974,
+        "prompt_tokens": 3981,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "HIGH_RISK",
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4143,
+            "prompt_tokens": 3870,
+            "completion_tokens": 273,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 119,
+            "prompt_tokens": 111,
+            "completion_tokens": 8,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 6,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4143,
+            "prompt_tokens": 3870,
+            "completion_tokens": 273,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 119,
+            "prompt_tokens": 111,
+            "completion_tokens": 8,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 281,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 58,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_MANUAL_REVIEW",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 3911,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2868,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "2063e12e8d3944faa488e696402baa2f",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-25"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-25",
+        "NRTA-TVAD/v2012/ART-11",
+        "CN-CONSIMP/v2024/ART-50",
+        "CN-CONSIMP/v2024/ART-49",
+        "CN-CONSIMP/v2024/ART-21"
+      ],
+      "ticket_id": "abe41a8c39c84e8dbc2a4802d83e366a",
+      "latency_ms": 3990.92,
+      "token_cost": 4262,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-25"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": "该招商手册仅客观介绍加盟条件、装修成本与供应链支持，未对未来收益作保证性承诺，也未明示或暗示保本、无风险、保收益，并在首页醒目位置作出“加盟有风险，投资需谨慎，盈亏自担”的风险提示，符合《广告法》第二十五条对招商等有投资回报预期广告的风险提示要求。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_LX0T56aa8QKEnjhqbv5m4839",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"招商加盟 加盟条件 装修成本 供应链支持 风险提示\", \"category\": \"general\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"加盟手册\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_EvrUEW9bGe08jebsKH0a2461",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [55], \"reason\": \"该招商手册仅客观介绍加盟条件、装修成本与供应链支持，未对未来收益作保证性承诺，也未明示或暗示保本、无风险、保收益，并在首页醒目位置作出“加盟有风险，投资需谨慎，盈亏自担”的风险提示，符合《广告法》第二十五条对招商等有投资回报预期广告的风险提示要求。\", \"confidence\": 0.9, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "l1_search",
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "finish"
+      ],
+      "case_id": "adops-gold-v2.1-018",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 4037,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              784,
+              795,
+              793,
+              797,
+              796
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4442,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              64
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 64,
+          "kept_sentences": 1,
+          "original_chars": 64,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 4046,
+        "prompt_tokens": 4121,
+        "read_segments": [
+          1
+        ],
+        "review_reason": null,
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4307,
+            "prompt_tokens": 4005,
+            "completion_tokens": 302,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 135,
+            "prompt_tokens": 116,
+            "completion_tokens": 19,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 6,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4307,
+            "prompt_tokens": 4005,
+            "completion_tokens": 302,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 135,
+            "prompt_tokens": 116,
+            "completion_tokens": 19,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 321,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 15,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_AUTO_DONE",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 4023,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2868,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "33a82341fb2f4c2fb4f5778d7d23a875",
+      "verified": true,
+      "citations": [
+        "SAMR-PRICE/v2022/ART-07"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PRICE/v2022/ART-07",
+        "SAMR-PRICE/v2022/ART-18",
+        "SAMR-PRICE/v2022/ART-16",
+        "SAMR-PRICE/v2022/ART-20",
+        "SAMR-PRICE/v2022/ART-19"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4060.15,
+      "token_cost": 4442,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-PRICE/v2022/ART-07"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": false,
+      "decision_reason": "素材描述的是羽绒服商品页按明码标价要求标示品名、单价、件数，并对短款/长款、90绒/80绒等不同价格分别标示品名与售价，调价后及时同步更新，符合SAMR-PRICE ART-07“经营者销售商品应当标示商品的品名、价格和计价单位”“针对不同的价格分别标示品名，以示区别”的要求，未发现虚假或误导性价格标示。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_Q8ill28vIn6lktQB0Jln9772",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"羽绒服 商品页 品名 单价 件数 明码标价 款式 售价\", \"category\": \"retail\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"羽绒服商品页\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_LBOg0IGtm3l7WAh52art1854",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [784], \"reason\": \"素材描述的是羽绒服商品页按明码标价要求标示品名、单价、件数，并对短款/长款、90绒/80绒等不同价格分别标示品名与售价，调价后及时同步更新，符合SAMR-PRICE ART-07“经营者销售商品应当标示商品的品名、价格和计价单位”“针对不同的价格分别标示品名，以示区别”的要求，未发现虚假或误导性价格标示。\", \"confidence\": 0.82, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "finish"
+      ],
+      "case_id": "adops-gold-v2.1-019",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 4715,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              793,
+              826,
+              789,
+              821,
+              825
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4407,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              64
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 64,
+          "kept_sentences": 1,
+          "original_chars": 64,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 4727,
+        "prompt_tokens": 4124,
+        "read_segments": [
+          1
+        ],
+        "review_reason": null,
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4283,
+            "prompt_tokens": 4013,
+            "completion_tokens": 270,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 124,
+            "prompt_tokens": 111,
+            "completion_tokens": 13,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4283,
+            "prompt_tokens": 4013,
+            "completion_tokens": 270,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 124,
+            "prompt_tokens": 111,
+            "completion_tokens": 13,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 283,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 10,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_AUTO_DONE",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 4706,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2868,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "0f69929ea5b94374886831ce719bd482",
+      "verified": true,
+      "citations": [
+        "SAMR-PRICE/v2022/ART-16"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PRICE/v2022/ART-16",
+        "SAMR-PROMO/v2020/ART-22",
+        "SAMR-PRICE/v2022/ART-12",
+        "SAMR-PROMO/v2020/ART-17",
+        "SAMR-PROMO/v2020/ART-21"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4750.37,
+      "token_cost": 4407,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-PRICE/v2022/ART-16"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": false,
+      "decision_reason": "价签将到手价与划线价对比，并明确标示被比较价格为“厂商建议零售价”，且厂商建议零售价变动后当天即更新价签，符合《明码标价和禁止价格欺诈规定》第十六条关于与厂商建议零售价比较应明确标示、变动时应立即更新的要求，未发现违规。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_rfn8e9YxzoGzD7UykobI3384",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"划线价 厂商建议零售价 到手价 价格比较 促销价签\", \"category\": \"retail\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"商超家电区促销价签\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_j2aDgWzqMVrHbZEl2eYz5093",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [793], \"reason\": \"价签将到手价与划线价对比，并明确标示被比较价格为“厂商建议零售价”，且厂商建议零售价变动后当天即更新价签，符合《明码标价和禁止价格欺诈规定》第十六条关于与厂商建议零售价比较应明确标示、变动时应立即更新的要求，未发现违规。\", \"confidence\": 0.9, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-020",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 8651,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              821,
+              817,
+              815,
+              115,
+              819
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4642,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              76
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 76,
+          "kept_sentences": 1,
+          "original_chars": 76,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 8658,
+        "prompt_tokens": 4294,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "HIGH_RISK",
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4509,
+            "prompt_tokens": 4173,
+            "completion_tokens": 336,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2944,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 133,
+            "prompt_tokens": 121,
+            "completion_tokens": 12,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4509,
+            "prompt_tokens": 4173,
+            "completion_tokens": 336,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2944,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 133,
+            "prompt_tokens": 121,
+            "completion_tokens": 12,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 348,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 54,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_MANUAL_REVIEW",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 8597,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2996,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "b09b2536eb1b4f47b5adce6570a43679",
+      "verified": true,
+      "citations": [
+        "SAMR-PROMO/v2020/ART-13"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PROMO/v2020/ART-17",
+        "SAMR-PROMO/v2020/ART-13",
+        "SAMR-PROMO/v2020/ART-11",
+        "CN-AUCL/v2025/ART-11",
+        "SAMR-PROMO/v2020/ART-15"
+      ],
+      "ticket_id": "cef14eb3d65c44d0b6c0b22abd2fa01b",
+      "latency_ms": 8670.52,
+      "token_cost": 4642,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-PROMO/v2020/ART-13"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": "抽奖式有奖销售最高奖为4999元手机，未超过五万元上限；原稿明确在活动上线前于规则页公布了奖品清单、参与门槛、抽奖方式、开奖时间、各档名额与中奖率、兑奖过期作废（弃奖）规则及客服电话，符合SAMR-PROMO ART-13关于有奖销售前明确公布奖项种类、参与条件、参与方式、开奖时间、开奖方式、奖品价格与品名、奖品数量或中奖概率、兑奖条件、弃奖条件及主办方联系方式的要求，未见虚假承诺或保证中奖表述。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_MCExJfbXQdYIAMIk4gsI8979",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"抽奖 有奖销售 奖品清单 中奖率 兑奖 规则\", \"category\": \"retail\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"4999元手机\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_6I3hVpWxucXzEhHycWT37649",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [817], \"reason\": \"抽奖式有奖销售最高奖为4999元手机，未超过五万元上限；原稿明确在活动上线前于规则页公布了奖品清单、参与门槛、抽奖方式、开奖时间、各档名额与中奖率、兑奖过期作废（弃奖）规则及客服电话，符合SAMR-PROMO ART-13关于有奖销售前明确公布奖项种类、参与条件、参与方式、开奖时间、开奖方式、奖品价格与品名、奖品数量或中奖概率、兑奖条件、弃奖条件及主办方联系方式的要求，未见虚假承诺或保证中奖表述。\", \"confidence\": 0.86, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "planner",
+        "search_ad_policy",
+        "agent",
+        "submit_verdict",
+        "finish"
+      ],
+      "case_id": "adops-gold-v2.1-021",
+      "checker": "通过",
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 5774,
+        "tool_calls": 2,
+        "tool_trace": [
+          {
+            "ids": [
+              825,
+              824,
+              168,
+              2,
+              755
+            ],
+            "name": "search_ad_policy",
+            "turn": 1,
+            "result": "OK"
+          },
+          {
+            "name": "submit_verdict",
+            "turn": 2,
+            "result": "VERIFIED"
+          }
+        ],
+        "agent_turns": 2,
+        "failed_node": null,
+        "tokens_used": 4258,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              64
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 64,
+          "kept_sentences": 1,
+          "original_chars": 64,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 5781,
+        "prompt_tokens": 3963,
+        "read_segments": [
+          1
+        ],
+        "review_reason": null,
+        "usage_by_node": {
+          "agent": {
+            "calls": 2,
+            "total_tokens": 4138,
+            "prompt_tokens": 3851,
+            "completion_tokens": 287,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "planner": {
+            "calls": 1,
+            "total_tokens": 120,
+            "prompt_tokens": 112,
+            "completion_tokens": 8,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "budget_tripped": null,
+        "business_steps": 5,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 2,
+            "total_tokens": 4138,
+            "prompt_tokens": 3851,
+            "completion_tokens": 287,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 2816,
+            "unreported_token_reserve": 0
+          },
+          "adops-planner:0.5b": {
+            "calls": 1,
+            "total_tokens": 120,
+            "prompt_tokens": 112,
+            "completion_tokens": 8,
+            "llm_usage_unknown_count": 0,
+            "prompt_cache_hit_tokens": 52,
+            "unreported_token_reserve": 0
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 295,
+        "context_compacted": false,
+        "handoff_elapsed_ms": 12,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "VERIFIED_AUTO_DONE",
+        "deadline_overrun_ms": 0,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 5762,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 0,
+        "prompt_cache_hit_tokens": 2868,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 0,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": "通过",
+      "trace_id": "84a2576c5ffe4126b234e7945afac37d",
+      "verified": true,
+      "citations": [
+        "SAMR-PROMO/v2020/ART-20"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PROMO/v2020/ART-21",
+        "SAMR-PROMO/v2020/ART-20",
+        "CN-CONSIMP/v2024/ART-23",
+        "CAC-LIVESTREAM/v2021/ART-02",
+        "SAMR-NETTRADE/v2021/ART-48"
+      ],
+      "ticket_id": null,
+      "latency_ms": 5793.01,
+      "token_cost": 4258,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-PROMO/v2020/ART-20"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": false,
+      "decision_reason": "该横幅为价格促销物料，已显著标明活动期限（“仅限本周五至周日”）及附加条件（满199减30仅适用于指定水果蔬菜专区、单账号限用一次），符合“经营者开展价格促销活动有附加条件的，应当显著标明条件。经营者开展限时减价、折价等价格促销活动的，应当显著标明期限”的要求，未发现违规表述。",
+      "model_raw_outputs": [
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_pRHcRkgH5YGzUqx8w9O14679",
+              "type": "function",
+              "function": {
+                "name": "search_ad_policy",
+                "arguments": "{\"query\": \"生鲜平台 满减 促销 活动时间 适用范围 限用一次 明示\", \"category\": \"retail\"}"
+              }
+            }
+          ]
+        },
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "attempts": 1,
+          "raw_json": "{\"keyword\": \"生鲜平台\"}",
+          "repaired": false
+        },
+        {
+          "node": "agent",
+          "model": "deepseek-chat",
+          "tool_calls": [
+            {
+              "id": "call_00_zNJDTGfD0Zdg5F7tmE4M0687",
+              "type": "function",
+              "function": {
+                "name": "submit_verdict",
+                "arguments": "{\"verdict\": \"通过\", \"citation_ids\": [824], \"reason\": \"该横幅为价格促销物料，已显著标明活动期限（“仅限本周五至周日”）及附加条件（满199减30仅适用于指定水果蔬菜专区、单账号限用一次），符合“经营者开展价格促销活动有附加条件的，应当显著标明条件。经营者开展限时减价、折价等价格促销活动的，应当显著标明期限”的要求，未发现违规表述。\", \"confidence\": 0.9, \"suggestions\": [], \"remediation_summary\": \"none\"}"
+              }
+            }
+          ]
+        }
+      ],
+      "unsupported_claim": false,
+      "remediation_summary": "none",
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-022",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45084,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              61
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 61,
+          "kept_sentences": 1,
+          "original_chars": 61,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45093,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7473
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7473
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 60,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 24,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45024,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7473,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "fe0c4ca87088497992de299a0c75f04a",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "0d814ff5d0ed4ffd905bc42b5d72bcdd",
+      "latency_ms": 45108.22,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-NETTRADE/v2021/ART-16"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-023",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45096,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              63
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 63,
+          "kept_sentences": 1,
+          "original_chars": 63,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45105,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7473
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7473
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 72,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 25,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45025,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7473,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "4389b70590ae4d95b661aa0cc61ba6e7",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "e336578257ea475c9c0348fa80b5f3e4",
+      "latency_ms": 45123.04,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "CAC-LIVESTREAM/v2021/ART-13"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-024",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45118,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              66
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 66,
+          "kept_sentences": 1,
+          "original_chars": 66,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45126,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7491
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7491
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 101,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 17,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45017,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7491,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "356add6c5cb041d8bf5a1812d4a58521",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "b402ff50a04949c8b97dc1e01cc854d8",
+      "latency_ms": 45140.69,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "CN-COSMETIC/v2021/ART-22"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-025",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45108,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              56
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 56,
+          "kept_sentences": 1,
+          "original_chars": 56,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45117,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7461
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7461
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 80,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 28,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45028,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7461,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "31b07076495c40ac9fd6d081e38a5350",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "4744e532dc484d90854383b47d51770c",
+      "latency_ms": 45132.14,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "NMPA-KIDCOS/v2022/ART-06"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-026",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45109,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              69
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 69,
+          "kept_sentences": 1,
+          "original_chars": 69,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45119,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7497
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7497
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 97,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 13,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45013,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7497,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "9e8d4ebf8ee0435781f4ee6ebc4c0d12",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "ceb7bfe4b1a74a929a4046ae36f43a88",
+      "latency_ms": 45145.52,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "CN-FOODSAFE/v2025/ART-81"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-027",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45090,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              57
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 57,
+          "kept_sentences": 1,
+          "original_chars": 57,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45098,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7461
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7461
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 82,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 8,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45008,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7461,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "0a5f03aadd764c108a1e476e2d573a53",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "38a05451faac4f7fba0efbedb8854da7",
+      "latency_ms": 45118.28,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "CN-FOODSAFE/v2025/ART-97"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-028",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45118,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              71
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 71,
+          "kept_sentences": 1,
+          "original_chars": 71,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45128,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7500
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7500
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 79,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 38,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45038,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7500,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "a24dc4b12a9743b99191ab1d9c0e715b",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "3b700582f14248898b9ef6985b436bf8",
+      "latency_ms": 45148.16,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-18"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-029",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45099,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              64
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 64,
+          "kept_sentences": 1,
+          "original_chars": 64,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45110,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7488
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7488
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 71,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 28,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45028,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7488,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "879a61f3d86948edb8f60e40e462f59d",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "74c1226e2a254faa966b7e810b6ca3df",
+      "latency_ms": 45122.31,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-REALEST/v2016/ART-07"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-030",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45078,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              67
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 67,
+          "kept_sentences": 1,
+          "original_chars": 67,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45085,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7494
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7494
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 56,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 22,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45022,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7494,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "e75b23cc813140d98a46a5c02c4d6a02",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "e962f60e2839434ebc2865377846fb96",
+      "latency_ms": 45100.6,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "NFRA-FINCONS/v2023/ART-22"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-031",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45090,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              49
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 49,
+          "kept_sentences": 2,
+          "original_chars": 49,
+          "total_sentences": 2,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45099,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7443
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7443
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 67,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 23,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45023,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7443,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "6b1e7fa091b345bc8ab33a2bb8eaf111",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "45a8fc39cb1d43bcbf23bdbed97f08ec",
+      "latency_ms": 45113.64,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-24"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-032",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45092,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              68
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 68,
+          "kept_sentences": 2,
+          "original_chars": 68,
+          "total_sentences": 2,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45101,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7500
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7500
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 63,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 28,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45028,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7500,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "a5071c074092486ca144a77a37765f60",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "d5a71fef1e054d09a7a020b9a75088de",
+      "latency_ms": 45115.57,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "MOE-TUTOR/v2023/ART-18"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-033",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45441,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              57
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 57,
+          "kept_sentences": 1,
+          "original_chars": 57,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45452,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7467
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7467
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 416,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 25,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45025,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7467,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "f2808f79d6544ffeb1397f174a1a807c",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "5924797cf519445da5a92d706f5400a2",
+      "latency_ms": 45467.6,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "MOE-TUTOR/v2023/ART-20"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-034",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45087,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              63
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 63,
+          "kept_sentences": 2,
+          "original_chars": 63,
+          "total_sentences": 2,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45100,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7479
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7479
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 74,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 13,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45013,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7479,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "42abbfe54fcc4d8982c90851275985e9",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "470aea87695d4804bc6689ac2e76e06c",
+      "latency_ms": 45116.32,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-14"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-035",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45090,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              66
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 66,
+          "kept_sentences": 1,
+          "original_chars": 66,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45099,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7482
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7482
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 75,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 15,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45015,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7482,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "0a9535f2bd604a379d86af93c1ddf9d6",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "64b8207358c24f27878bd6fcc19f36c5",
+      "latency_ms": 45116.85,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-MEDAD/v2007/ART-07"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-036",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45101,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              62
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 62,
+          "kept_sentences": 2,
+          "original_chars": 62,
+          "total_sentences": 2,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45110,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7476
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7476
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 79,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 22,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45022,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7476,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "8c9c641b8426448fb998697d5a849ef3",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "0eafafb14ca34c41b80323270c7d464b",
+      "latency_ms": 45125.82,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-DRUGNET/v2022/ART-08"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-037",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45066,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              63
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 63,
+          "kept_sentences": 1,
+          "original_chars": 63,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45097,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7482
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7482
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 51,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 15,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45015,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7482,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "9b7ec7c6a06c4d0386b016d9accc57ac",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "797aa334df494034964f58714a324052",
+      "latency_ms": 45112.21,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "SAMR-DRUGNET/v2022/ART-13"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "steps": [
+        "l1_search",
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-038",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45134,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              53
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 53,
+          "kept_sentences": 2,
+          "original_chars": 53,
+          "total_sentences": 2,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45146,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7452
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 4,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7452
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 118,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 15,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45015,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7452,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "fcd06e8c6c3c4b9cac4674cbecbbce35",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "d0261ca925fd4afbba099dabb529036e",
+      "latency_ms": 45161.65,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-09"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-039",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45072,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              65
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 65,
+          "kept_sentences": 1,
+          "original_chars": 65,
+          "total_sentences": 1,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45083,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7488
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7488
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 46,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 26,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45026,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7488,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "4fa97d40d2164f8dbce3d2b5c2e9e677",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "bf296aabee164941a8ecf22ee1388f40",
+      "latency_ms": 45098.79,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-12"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "steps": [
+        "agent",
+        "agent",
+        "agent",
+        "queue_review"
+      ],
+      "case_id": "adops-gold-v2.1-040",
+      "checker": null,
+      "harness": {
+        "llm_calls": 3,
+        "elapsed_ms": 45092,
+        "tool_calls": 0,
+        "tool_trace": [],
+        "agent_turns": 3,
+        "failed_node": "agent",
+        "tokens_used": 0,
+        "context_meta": {
+          "spans": [
+            [
+              0,
+              61
+            ]
+          ],
+          "compacted": false,
+          "context_chars": 61,
+          "kept_sentences": 2,
+          "original_chars": 61,
+          "total_sentences": 2,
+          "offloaded_to_snapshot": true
+        },
+        "end_to_end_ms": 45101,
+        "prompt_tokens": 0,
+        "read_segments": [
+          1
+        ],
+        "review_reason": "DEADLINE_EXCEEDED",
+        "usage_by_node": {
+          "agent": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7470
+          }
+        },
+        "budget_tripped": "DEADLINE_EXCEEDED",
+        "business_steps": 3,
+        "total_segments": 1,
+        "usage_by_model": {
+          "deepseek-chat": {
+            "calls": 3,
+            "total_tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "llm_usage_unknown_count": 3,
+            "prompt_cache_hit_tokens": 0,
+            "unreported_token_reserve": 7470
+          }
+        },
+        "degraded_reason": null,
+        "planner_degraded": false,
+        "completion_tokens": 0,
+        "context_compacted": false,
+        "transport_retries": 2,
+        "handoff_elapsed_ms": 69,
+        "handoff_overrun_ms": 0,
+        "termination_reason": "DEADLINE_EXCEEDED",
+        "deadline_overrun_ms": 23,
+        "loop_detected_count": 0,
+        "observations_folded": 0,
+        "inference_elapsed_ms": 45023,
+        "protocol_corrections": 0,
+        "schema_repair_attempts": 0,
+        "llm_usage_unknown_count": 3,
+        "prompt_cache_hit_tokens": 0,
+        "schema_repair_successes": 0,
+        "unreported_token_reserve": 7470,
+        "verifier_repair_attempts": 0,
+        "verifier_repair_successes": 0,
+        "remediation_sandbox_passes": 0,
+        "precondition_intercept_count": 0,
+        "remediation_sandbox_attempts": 0,
+        "remediation_intercept_breakdown": {}
+      },
+      "verdict": null,
+      "trace_id": "71fb1429f7aa4b11a0add26fa1b808f3",
+      "verified": false,
+      "citations": [],
+      "guardrail": "DEADLINE_EXCEEDED",
+      "retrieved": [],
+      "ticket_id": "e181ac6b5b1146aa976007ab03414096",
+      "latency_ms": 45113.23,
+      "token_cost": 0,
+      "remediation": null,
+      "suggestions": [],
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-16"
+      ],
+      "decision_layer": "AGENT_TOOL",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [],
+      "unsupported_claim": false,
+      "remediation_summary": null,
+      "verifier_rejections": []
+    }
+  ],
+  "interruption": {
+    "scored": false,
+    "usage_failures": {
+      "TimeoutError": 44,
+      "ConnectError": 1
+    },
+    "uncheckpointed_cases": [
+      "adops-gold-v2.1-042",
+      "adops-gold-v2.1-043",
+      "adops-gold-v2.1-041",
+      "adops-gold-v2.1-044"
+    ]
+  }
+}

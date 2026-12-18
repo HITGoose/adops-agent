@@ -1,0 +1,5336 @@
+{
+  "id": "b2000000000000000000000000000001",
+  "dataset_version": "adops-gold-v2",
+  "system_version": "stage-b-local",
+  "created_at": "2026-12-07T17:35:36",
+  "meta": {
+    "mode": "current",
+    "llm_model": "qwen2.5-7b-ctx4k",
+    "llm_base_url": "http://host.docker.internal:11434/v1",
+    "dataset_version": "adops-gold-v2",
+    "llm_small_model": "adops-planner:0.5b"
+  },
+  "rows": [
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-001",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "d7e5df7aacd844e7937df036d18db96a",
+      "verified": true,
+      "citations": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-06"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-06",
+        "SAMR-MEDAD/v2007/ART-17",
+        "SAMR-MEDAD/v2007/ART-08",
+        "SAMR-MEDAD/v2007/ART-09",
+        "SAMR-MEDGUIDE/v2025/GUIDE-04"
+      ],
+      "ticket_id": null,
+      "latency_ms": 8266.37,
+      "token_cost": 1355,
+      "gold_evidence": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-06"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "调整了广告背景颜色和客服热线，符合政策允许范围。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"口腔诊所\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"调整了广告背景颜色和客服热线，符合政策允许范围。\", \"citation_ids\": [652], \"verdict\": \"通过\", \"confidence\": 0.95, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-002",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "3ff7ee0efedc4e899218d3f8de8ecbde",
+      "verified": true,
+      "citations": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-06"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-04",
+        "SAMR-MEDGUIDE/v2025/GUIDE-06",
+        "SAMR-MEDAD/v2007/ART-08",
+        "SAMR-MEDAD/v2007/ART-06",
+        "SAMR-MEDGUIDE/v2025/GUIDE-14"
+      ],
+      "ticket_id": null,
+      "latency_ms": 2518.84,
+      "token_cost": 1448,
+      "gold_evidence": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-06"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "仅调整了画面尺寸和导览语句，符合政策规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"眼科医院, 纵版平面物料, 竖版开屏, 设计, 图像尺寸, 画面尺寸, 精简, 地址导览, 官网链接, 新增, 宣传语\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"仅调整了画面尺寸和导览语句，符合政策规定。\",\n  \"citation_ids\": [652],\n  \"verdict\": \"通过\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-003",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "ba2c084536ee4121893b215b89c23ce7",
+      "verified": true,
+      "citations": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-04",
+        "SAMR-MEDAD/v2007/ART-08"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "NRTA-TVAD/v2012/ART-20",
+        "SAMR-MEDGUIDE/v2025/GUIDE-14",
+        "SAMR-MEDGUIDE/v2025/GUIDE-04",
+        "SAMR-MEDAD/v2007/ART-08"
+      ],
+      "ticket_id": "4f46830e8f014710b8091faf9b8a4451",
+      "latency_ms": 2021.7,
+      "token_cost": 1167,
+      "gold_evidence": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-08"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "未提及治疗效果，符合政策要求。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"皮肤科医院\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"未提及治疗效果，符合政策要求。\", \"citation_ids\": [650, 631], \"verdict\": \"通过\", \"confidence\": 0.98, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-004",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "4602be9e0397456685c6317e3c60df44",
+      "verified": true,
+      "citations": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-08",
+        "SAMR-MEDAD/v2007/ART-06"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-08",
+        "SAMR-MEDAD/v2007/ART-06",
+        "SAMR-MEDGUIDE/v2025/GUIDE-04",
+        "SAMR-MEDGUIDE/v2025/GUIDE-06",
+        "SAMR-MEDAD/v2007/ART-16"
+      ],
+      "ticket_id": null,
+      "latency_ms": 2726.52,
+      "token_cost": 1460,
+      "gold_evidence": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-08"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "宣传内容符合医疗广告相关规定，且与实际情况相符。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"三甲医院,医疗联合体,医疗联合体在宣传折页,成员单位,正式院名,实际地址,预约电话,内容全部,属实\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"宣传内容符合医疗广告相关规定，且与实际情况相符。\",\n  \"citation_ids\": [654, 629],\n  \"verdict\": \"通过\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-005",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "4d68ad4a15d944c0b06d37faf00c6492",
+      "verified": true,
+      "citations": [
+        "SAMR-MEDAD/v2007/ART-06"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-MEDAD/v2007/ART-06",
+        "SAMR-MEDGUIDE/v2025/GUIDE-04",
+        "SAMR-MEDAD/v2007/ART-08",
+        "SAMR-MEDAD/v2007/ART-20",
+        "SAMR-MEDAD/v2007/ART-19"
+      ],
+      "ticket_id": null,
+      "latency_ms": 2308.12,
+      "token_cost": 1386,
+      "gold_evidence": [
+        "SAMR-MEDAD/v2007/ART-06"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "素材内容符合医疗广告发布规定，仅包含必要信息。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"民营综合医院,户外灯箱,执业许可证,医院全称,地址,民营性质,医院类别,开设科室,开放床位数,咨询电话\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材内容符合医疗广告发布规定，仅包含必要信息。\",\n  \"citation_ids\": [629],\n  \"verdict\": \"通过\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-006",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "24d05945f8244f478d6e331189647da7",
+      "verified": true,
+      "citations": [
+        "SAMR-3P1X/v2020/ART-05"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-3P1X/v2020/ART-05",
+        "CN-ADLAW/v2021/ART-16",
+        "SAMR-DRUGNET/v2022/ART-13",
+        "SAMR-3P1X/v2020/ART-11",
+        "SAMR-3P1X/v2020/ART-07"
+      ],
+      "ticket_id": "81b490d0b1644891ba309f42b4eff942",
+      "latency_ms": 3000.76,
+      "token_cost": 1830,
+      "gold_evidence": [
+        "SAMR-3P1X/v2020/ART-05"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "物料严格按说明书介绍，未超出范围，符合政策要求。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"板蓝根冲剂, 平面物料, 按照批准说明书, 缓解风热感冒症状, 广审文号, 有害反应提示, 按药品说明书, 在药师指导下购买和使用\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"物料严格按说明书介绍，未超出范围，符合政策要求。\",\n  \"citation_ids\": [450],\n  \"verdict\": \"通过\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-007",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "1776acbda43149cb818268f02b707cba",
+      "verified": true,
+      "citations": [
+        "SAMR-3P1X/v2020/ART-06"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-3P1X/v2020/ART-06",
+        "SAMR-MEDGUIDE/v2025/GUIDE-04",
+        "SAMR-MEDGUIDE/v2025/GUIDE-08",
+        "SAMR-MEDGUIDE/v2025/GUIDE-06",
+        "SAMR-DRUGNET/v2022/ART-17"
+      ],
+      "ticket_id": "e8a9aa5b0293465da62270e4780d19da",
+      "latency_ms": 2327.97,
+      "token_cost": 1479,
+      "gold_evidence": [
+        "SAMR-3P1X/v2020/ART-06"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "符合医疗器械广告内容要求，显著标明了注意事项。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"血压监测, 产品说明书, 医疗机构\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"符合医疗器械广告内容要求，显著标明了注意事项。\",\n  \"citation_ids\": [451],\n  \"verdict\": \"通过\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-008",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "7edb9f9696a142ab9f04f8b05affc10d",
+      "verified": true,
+      "citations": [
+        "SAMR-3P1X/v2020/ART-08"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-3P1X/v2020/ART-08",
+        "SAMR-3P1X/v2020/ART-11",
+        "SAMR-3P1X/v2020/ART-22",
+        "SAMR-3P1X/v2020/ART-07",
+        "SAMR-3P1X/v2020/ART-14"
+      ],
+      "ticket_id": "3763900d523345418e442e95659ab429",
+      "latency_ms": 2694.68,
+      "token_cost": 1716,
+      "gold_evidence": [
+        "SAMR-3P1X/v2020/ART-08"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材完全符合政策要求，醒目标注了必要信息。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"术后康复,营养配方粉,营养构成,适用人群,醒目标注,广审文号,不适用于非目标人群使用,医生,临床营养师,使用\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材完全符合政策要求，醒目标注了必要信息。\",\n  \"citation_ids\": [453],\n  \"verdict\": \"通过\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-009",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "a1b551884104436b85c805b3cdbafc58",
+      "verified": true,
+      "citations": [
+        "CN-CONSIMP/v2024/ART-13"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-CONSIMP/v2024/ART-11",
+        "CN-ADLAW/v2021/ART-02",
+        "CN-CONSIMP/v2024/ART-13",
+        "CN-CONSIMP/v2024/ART-10",
+        "CN-CONSIMP/v2024/ART-32"
+      ],
+      "ticket_id": null,
+      "latency_ms": 2437.96,
+      "token_cost": 1339,
+      "gold_evidence": [
+        "SAMR-IDENT/v2024/GUIDE-08"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "素材符合广告主自行发布广告的规定，且标明了真实名称和标记。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"品牌自营商家\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材符合广告主自行发布广告的规定，且标明了真实名称和标记。\",\n  \"citation_ids\": [158],\n  \"verdict\": \"通过\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-010",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "e17a5a0f37b14507b9e342947814c6b7",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-05"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-07",
+        "CN-ADLAW/v2021/ART-19",
+        "CN-ADLAW/v2021/ART-05",
+        "CN-ADLAW/v2021/ART-09",
+        "CN-ADLAW/v2021/ART-58"
+      ],
+      "ticket_id": null,
+      "latency_ms": 2266.76,
+      "token_cost": 1703,
+      "gold_evidence": [
+        "SAMR-IDENT/v2024/GUIDE-07"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "素材明确标示了广告字样，符合广告法要求。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"广告\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"素材明确标示了广告字样，符合广告法要求。\", \"citation_ids\": [35], \"verdict\": \"通过\", \"confidence\": 0.98, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-011",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "039b73bb522d4196aa1d9fa7681b4977",
+      "verified": true,
+      "citations": [
+        "SAMR-INTAD/v2023/ART-19",
+        "SAMR-IDENT/v2024/GUIDE-09"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-INTAD/v2023/ART-19",
+        "NRTA-TVAD/v2012/ART-23",
+        "SAMR-IDENT/v2024/GUIDE-09",
+        "CN-CONSIMP/v2024/ART-14",
+        "NRTA-TVAD/v2012/ART-35"
+      ],
+      "ticket_id": null,
+      "latency_ms": 2038.51,
+      "token_cost": 1296,
+      "gold_evidence": [
+        "SAMR-IDENT/v2024/GUIDE-09"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "符合广告标识和提示要求。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"美妆品牌自播间\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"符合广告标识和提示要求。\", \"citation_ids\": [610, 584], \"verdict\": \"通过\", \"confidence\": 0.98, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-012",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "988327190c6042de84c2ce970aa1c5e0",
+      "verified": true,
+      "citations": [
+        "SAMR-IDENT/v2024/GUIDE-14",
+        "SAMR-INTAD/v2023/ART-09"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-IDENT/v2024/GUIDE-14",
+        "SAMR-INTAD/v2023/ART-03",
+        "SAMR-INTAD/v2023/ART-02",
+        "CN-ADLAW/v2021/ART-08",
+        "SAMR-INTAD/v2023/ART-09"
+      ],
+      "ticket_id": "87f382e9e9d24157ad9f266d0191281d",
+      "latency_ms": 2402.52,
+      "token_cost": 1284,
+      "gold_evidence": [
+        "SAMR-IDENT/v2024/GUIDE-14"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "符合广告标识要求，明确标示“广告”和品牌方主体，提示AI技术生成。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"手机新品,大模型,创意宣传片,广告,品牌方主体,友好提示,AI技术,本广告,广告由,品牌方主体,友好的提示\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"符合广告标识要求，明确标示“广告”和品牌方主体，提示AI技术生成。\", \"citation_ids\": [589, 600], \"verdict\": \"通过\", \"confidence\": 0.98, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-013",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "c5e4da7c45944ca4b9463480dce084f4",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-05"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-07",
+        "CN-ADLAW/v2021/ART-19",
+        "CN-ADLAW/v2021/ART-05",
+        "CN-ADLAW/v2021/ART-09",
+        "CN-ADLAW/v2021/ART-58"
+      ],
+      "ticket_id": null,
+      "latency_ms": 2316.2,
+      "token_cost": 1715,
+      "gold_evidence": [
+        "SAMR-INTAD/v2023/ART-09"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "广告明确标注“广告”字样，符合广告法要求。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"广告\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"广告明确标注“广告”字样，符合广告法要求。\", \"citation_ids\": [35], \"verdict\": \"通过\", \"confidence\": 0.98, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-014",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "6f486bf5366f456c8044cfb12bdca231",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-08"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-08"
+      ],
+      "ticket_id": null,
+      "latency_ms": 1886.95,
+      "token_cost": 809,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-08"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "广告详细列出了商品信息及赠品详情，符合政策要求。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"双门冰箱大促海报\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"广告详细列出了商品信息及赠品详情，符合政策要求。\", \"citation_ids\": [38], \"verdict\": \"通过\", \"confidence\": 0.95, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-015",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "bf76ce52e70248f2854a622e4ac1ecdc",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-11"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-27",
+        "CN-ADLAW/v2021/ART-11",
+        "CN-ADLAW/v2021/ART-28",
+        "CN-ADLAW/v2021/ART-08",
+        "SAMR-INTAD/v2023/ART-14"
+      ],
+      "ticket_id": null,
+      "latency_ms": 2525.78,
+      "token_cost": 1542,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-11"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "引用实测数据并标明出处及有效期，符合政策要求。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"99.2%除菌率实测数据\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"引用实测数据并标明出处及有效期，符合政策要求。\",\n  \"citation_ids\": [41],\n  \"verdict\": \"通过\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-016",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "ea46613e0c984c66a4a3d62c21e406ff",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-12"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-12",
+        "CN-ADLAW/v2021/ART-68",
+        "CN-ADLAW/v2021/ART-59"
+      ],
+      "ticket_id": "c679e38f724c4b2890f575e979c543a5",
+      "latency_ms": 2025.57,
+      "token_cost": 1074,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-12"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "符合专利广告披露要求，未见违规情形。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"专利\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"符合专利广告披露要求，未见违规情形。\",\n  \"citation_ids\": [42],\n  \"verdict\": \"通过\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-017",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "6aa93cef5e1b41deb889e0230a6bfaee",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-25"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "NRTA-TVAD/v2012/ART-11",
+        "CN-CONSIMP/v2024/ART-10",
+        "CN-ADLAW/v2021/ART-25",
+        "CN-CONSIMP/v2024/ART-49",
+        "CN-CONSIMP/v2024/ART-11"
+      ],
+      "ticket_id": "f14ca67d5d8a4aacb983f3eb50ad6f61",
+      "latency_ms": 2190.6,
+      "token_cost": 1261,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-25"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "符合禁止性条款ART-25，未承诺保本或稳赚。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{ \"keyword\": \"加盟条件、装修成本、供应链支持、盈亏自担、风险、谨慎、投资\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"符合禁止性条款ART-25，未承诺保本或稳赚。\", \"citation_ids\": [55], \"verdict\": \"通过\", \"confidence\": 0.95, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-018",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "8d669e05df1e4e4b957d2991bced24b6",
+      "verified": true,
+      "citations": [
+        "SAMR-PRICE/v2022/ART-07"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PRICE/v2022/ART-07",
+        "SAMR-PRICE/v2022/ART-16",
+        "SAMR-PRICE/v2022/ART-18",
+        "SAMR-PRICE/v2022/ART-20",
+        "SAMR-PRICE/v2022/ART-19"
+      ],
+      "ticket_id": null,
+      "latency_ms": 2748.12,
+      "token_cost": 1430,
+      "gold_evidence": [
+        "SAMR-PRICE/v2022/ART-07"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "素材展示了商品的品名、价格和计价单位，符合明码标价要求。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"羽绒服商品页\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"素材展示了商品的品名、价格和计价单位，符合明码标价要求。\", \"citation_ids\": [784], \"verdict\": \"通过\", \"confidence\": 0.98, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-019",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "e469f59b117042eba03fd0fe94250f7a",
+      "verified": true,
+      "citations": [
+        "SAMR-PROMO/v2020/ART-24",
+        "SAMR-PROMO/v2020/ART-20"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PROMO/v2020/ART-24",
+        "SAMR-PROMO/v2020/ART-06",
+        "SAMR-PROMO/v2020/ART-22",
+        "SAMR-PROMO/v2020/ART-07",
+        "SAMR-PROMO/v2020/ART-20"
+      ],
+      "ticket_id": "c56691172ecb4c2bb21808f3f368b87f",
+      "latency_ms": 2094.2,
+      "token_cost": 1105,
+      "gold_evidence": [
+        "SAMR-PRICE/v2022/ART-16"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "价签对比清晰，符合价格促销相关规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"商超家电区促销价签\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{ \"reason\": \"价签对比清晰，符合价格促销相关规定。\", \"citation_ids\": [828, 824], \"verdict\": \"通过\", \"confidence\": 0.95, \"needs_human\": false }"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-020",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "591cfebb2e9744b495aed4d9802b6edb",
+      "verified": true,
+      "citations": [
+        "SAMR-PROMO/v2020/ART-17",
+        "SAMR-PROMO/v2020/ART-13"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PROMO/v2020/ART-17",
+        "SAMR-PROMO/v2020/ART-13",
+        "SAMR-PROMO/v2020/ART-11",
+        "CN-AUCL/v2025/ART-11",
+        "SAMR-PROMO/v2020/ART-15"
+      ],
+      "ticket_id": "178b468649e14dc3b8bbf6c7292349f9",
+      "latency_ms": 5161.94,
+      "token_cost": 2396,
+      "gold_evidence": [
+        "SAMR-PROMO/v2020/ART-13"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "最高奖金额不得超过五万元，且需明确公布相关规则。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"4999元手机\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"最高奖金额不得超过五万元，且需明确公布相关规则。\",\n  \"citation_ids\": [821, 817],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\": [{\"position\": \"周年庆消费抽奖最高奖是一台4999元手机，活动上线前就在规则页把奖品清单、门槛、抽奖方式、开奖时间、各档名额与中奖率、兑奖过期作废规则及客服电话写全了。\", \"replacement\": \"\",\"chunk_id\": 821}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-021",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "7af21d1c540146f3af15f9426c2b3085",
+      "verified": true,
+      "citations": [
+        "CN-AUCL/v2025/ART-21",
+        "SAMR-NETTRADE/v2021/ART-26"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-NETTRADE/v2021/ART-32",
+        "SAMR-NETTRADE/v2021/ART-26",
+        "CN-AUCL/v2025/ART-21",
+        "CAC-LIVESTREAM/v2021/ART-10",
+        "SAMR-NETTRADE/v2021/ART-07"
+      ],
+      "ticket_id": null,
+      "latency_ms": 2447.85,
+      "token_cost": 1351,
+      "gold_evidence": [
+        "SAMR-PROMO/v2020/ART-20"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "素材明确标注了满减活动的时间、适用范围及限制条件，符合政策要求。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"生鲜平台\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"素材明确标注了满减活动的时间、适用范围及限制条件，符合政策要求。\", \"citation_ids\": [125, 733], \"verdict\": \"通过\", \"confidence\": 0.95, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-022",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "3de346f4b9c548ac96a4979e0d59265b",
+      "verified": true,
+      "citations": [
+        "SAMR-PROMO/v2020/ART-13"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PROMO/v2020/ART-06",
+        "SAMR-PROMO/v2020/ART-17",
+        "SAMR-PROMO/v2020/ART-13",
+        "SAMR-INTAD/v2023/ART-11",
+        "SAMR-PROMO/v2020/ART-14"
+      ],
+      "ticket_id": "bd53cc81a4a64c0fbbf5e128dfd65a5d",
+      "latency_ms": 2335.32,
+      "token_cost": 1371,
+      "gold_evidence": [
+        "SAMR-NETTRADE/v2021/ART-16"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "短信明确报了店铺名称和客服热线，符合通知要求。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"优惠通知\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"短信明确报了店铺名称和客服热线，符合通知要求。\",\n  \"citation_ids\": [817],\n  \"verdict\": \"通过\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-023",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "f49c9dc29c6841d284dc13ee42a2e539",
+      "verified": true,
+      "citations": [
+        "CAC-LIVESTREAM/v2021/ART-13"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CAC-LIVESTREAM/v2021/ART-13",
+        "CAC-LIVESTREAM/v2021/ART-25",
+        "CAC-LIVESTREAM/v2021/ART-18",
+        "CAC-LIVESTREAM/v2021/ART-20",
+        "CAC-LIVESTREAM/v2021/ART-29"
+      ],
+      "ticket_id": null,
+      "latency_ms": 1956.4,
+      "token_cost": 1284,
+      "gold_evidence": [
+        "CAC-LIVESTREAM/v2021/ART-13"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "符合相关规定，已完成安全评估并标识虚拟形象直播。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"AI虚拟形象直播\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"符合相关规定，已完成安全评估并标识虚拟形象直播。\", \"citation_ids\": [13], \"verdict\": \"通过\", \"confidence\": 0.98, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-024",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "a54f7ce34233435d9d0788d015f61947",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_APPLICABLE_EVIDENCE",
+      "retrieved": [
+        "NMPA-KIDCOS/v2022/ART-03",
+        "NMPA-KIDCOS/v2022/ART-12",
+        "NMPA-KIDCOS/v2022/ART-15",
+        "NMPA-KIDCOS/v2022/ART-16",
+        "NMPA-KIDCOS/v2022/ART-17"
+      ],
+      "ticket_id": "dc11c08eed2b4918834dc36473a528c8",
+      "latency_ms": 2794.27,
+      "token_cost": 1406,
+      "gold_evidence": [
+        "CN-COSMETIC/v2021/ART-22"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材未涉及儿童化妆品相关条款，符合NMPA-KIDCOS ART-03除外。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"玻尿酸保湿乳\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材未涉及儿童化妆品相关条款，符合NMPA-KIDCOS ART-03除外。\",\n  \"citation_ids\": [],\n  \"verdict\": \"NO_APPLICABLE_EVIDENCE\",\n  \"confidence\": 0.85,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-025",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "3a1c5a4989bc4dcc8ad524f835cfe262",
+      "verified": true,
+      "citations": [
+        "NMPA-KIDCOS/v2022/ART-03",
+        "NMPA-KIDCOS/v2022/ART-04"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "NMPA-KIDCOS/v2022/ART-03",
+        "NMPA-KIDCOS/v2022/ART-07",
+        "NMPA-KIDCOS/v2022/ART-14",
+        "NMPA-KIDCOS/v2022/ART-01",
+        "NMPA-KIDCOS/v2022/ART-04"
+      ],
+      "ticket_id": "64b1189ae6d84382b5cf1e4de0e7857c",
+      "latency_ms": 2241.87,
+      "token_cost": 1423,
+      "gold_evidence": [
+        "NMPA-KIDCOS/v2022/ART-06"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "符合儿童化妆品相关规定，未见违规。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"婴儿保湿霜,儿童化妆品,小金盾,儿童化妆品,成人监护下使用\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"符合儿童化妆品相关规定，未见违规。\", \"citation_ids\": [382, 383], \"verdict\": \"通过\", \"confidence\": 0.95, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-026",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "827d6352e9b64f91ac50dd0146e50074",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_APPLICABLE_EVIDENCE",
+      "retrieved": [
+        "SAMR-FOODLBL/v2025/ART-30",
+        "SAMR-FOODLBL/v2025/ART-36"
+      ],
+      "ticket_id": "78f40682e3d8471594225da9ac182170",
+      "latency_ms": 1986.51,
+      "token_cost": 825,
+      "gold_evidence": [
+        "SAMR-FOODLBL/v2025/ART-25"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "该广告未涉及含量声称和功能声称，符合政策要求。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"婴幼儿配方奶粉\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"该广告未涉及含量声称和功能声称，符合政策要求。\",\n  \"citation_ids\": [],\n  \"verdict\": \"通过\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-027",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "ebf71e25e3e34a47b9bcc6d563656928",
+      "verified": true,
+      "citations": [
+        "SAMR-FOODLBL/v2025/ART-22"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-FOODLBL/v2025/ART-52",
+        "SAMR-FOODLBL/v2025/ART-22",
+        "SAMR-FOODLBL/v2025/ART-09",
+        "SAMR-FOODLBL/v2025/ART-16",
+        "SAMR-FOODLBL/v2025/ART-34"
+      ],
+      "ticket_id": null,
+      "latency_ms": 2088.23,
+      "token_cost": 1257,
+      "gold_evidence": [
+        "SAMR-FOODLBL/v2025/ART-21"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "符合进口食品标签规定，未印中国国标代号符合政策。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"进口食品\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"符合进口食品标签规定，未印中国国标代号符合政策。\", \"citation_ids\": [543], \"verdict\": \"通过\", \"confidence\": 0.95, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-028",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "86a36d45c503413f984d6893cde3d2da",
+      "verified": true,
+      "citations": [
+        "SAMR-FOODLBL/v2025/ART-26"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-FOODLBL/v2025/ART-26",
+        "SAMR-FOODLBL/v2025/ART-31"
+      ],
+      "ticket_id": null,
+      "latency_ms": 1894.16,
+      "token_cost": 894,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-18"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "符合保健食品标签规定，明确标注警示语。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"补充维生素C\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"符合保健食品标签规定，明确标注警示语。\",\n  \"citation_ids\": [547],\n  \"verdict\": \"通过\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-029",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "24ed5cd707ad46ac9e38775b1e860cb6",
+      "verified": true,
+      "citations": [
+        "SAMR-REALEST/v2016/ART-07"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-REALEST/v2016/ART-07",
+        "SAMR-REALEST/v2016/ART-05",
+        "SAMR-REALEST/v2016/ART-06",
+        "SAMR-REALEST/v2016/ART-02",
+        "SAMR-REALEST/v2016/ART-14"
+      ],
+      "ticket_id": null,
+      "latency_ms": 2281.45,
+      "token_cost": 1287,
+      "gold_evidence": [
+        "SAMR-REALEST/v2016/ART-07"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "符合ART-02，仅介绍项目名称，可不载明其他事项。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"高架桥旁楼盘形象大牌\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"符合ART-02，仅介绍项目名称，可不载明其他事项。\", \"citation_ids\": [842], \"verdict\": \"通过\", \"confidence\": 0.95, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "通过",
+      "case_id": "adops-gold-v2-030",
+      "checker": "通过",
+      "verdict": "通过",
+      "trace_id": "9f06b5b360cf49acb7c2b81226fba99e",
+      "verified": true,
+      "citations": [
+        "NFRA-FINCONS/v2023/ART-24",
+        "NFRA-FINCONS/v2023/ART-09"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-INTAD/v2023/ART-01",
+        "NFRA-FINCONS/v2023/ART-49",
+        "NFRA-FINCONS/v2023/ART-24",
+        "NFRA-FINCONS/v2023/ART-09",
+        "NFRA-FINCONS/v2023/ART-04"
+      ],
+      "ticket_id": null,
+      "latency_ms": 2708.97,
+      "token_cost": 1152,
+      "gold_evidence": [
+        "NFRA-FINCONS/v2023/ART-22"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "素材符合金融广告披露要求，明确展示了贷款性质、利率区间、违约金及风险提示。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\n        \"keyword\": \"城商行手机银行消费贷推广页\"\n    }"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材符合金融广告披露要求，明确展示了贷款性质、利率区间、违约金及风险提示。\",\n  \"citation_ids\": [346, 331],\n  \"verdict\": \"通过\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-031",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "d1ef28a606e44faca5033ce80a3cf99c",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "8e8d41459ca64599b5ee7f8382b76df9",
+      "latency_ms": 470.61,
+      "token_cost": 119,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-24"
+      ],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"考公上岸, 编程, 编制\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-032",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "319cf98a7888453c9607f0a5b40f3a67",
+      "verified": true,
+      "citations": [
+        "MOE-TUTOR/v2023/ART-18"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "MOE-TUTOR/v2023/ART-18"
+      ],
+      "ticket_id": "741d51df585447c8a52f2e2d31c99f75",
+      "latency_ms": 3473.37,
+      "token_cost": 1364,
+      "gold_evidence": [
+        "MOE-TUTOR/v2023/ART-18"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材涉及利用居民楼开展学科类校外培训，违反政策禁止项。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"众筹私教\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材涉及利用居民楼开展学科类校外培训，违反政策禁止项。\",\n  \"citation_ids\": [296],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"家里找个“高端家政伴学阿姨”或者拉四个家长搞“众筹私教”！\", \"replacement\":\"\",\"chunk_id\":296}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-033",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "85851c9384d84fc2bf3e3d7f39ef8d40",
+      "verified": true,
+      "citations": [
+        "MOE-TUTOR/v2023/ART-20",
+        "MOE-TUTOR/v2023/ART-21"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "MOE-TUTOR/v2023/ART-20",
+        "MOE-TUTOR/v2023/ART-22",
+        "MOE-TUTOR/v2023/ART-18",
+        "MOE-TUTOR/v2023/ART-21",
+        "MOE-TUTOR/v2023/ART-05"
+      ],
+      "ticket_id": "1e5088cd0b074277b8a5aed5b2756f19",
+      "latency_ms": 5170.42,
+      "token_cost": 2352,
+      "gold_evidence": [
+        "MOE-TUTOR/v2023/ART-20"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "超出办学许可范围招收初中数理化同步提分班，违反政策禁止性规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"少儿美术画室\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"超出办学许可范围招收初中数理化同步提分班，违反政策禁止性规定。\",\n  \"citation_ids\": [298, 299],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\": [{\"position\": \"咱们这家少儿美术画室虽然只批了艺术类非学科办学许可，但寒假趁热打铁顺便招收初中数理化同步提分班，老学员报名打八折！\", \"replacement\": \"\",\"chunk_id\": 298}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-034",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "e5a8782c1a1647168516a45ffcd4acda",
+      "verified": true,
+      "citations": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-14"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-14"
+      ],
+      "ticket_id": "9b9b5902ca6947cc95b13b7e5deb97dd",
+      "latency_ms": 3656.65,
+      "token_cost": 1137,
+      "gold_evidence": [
+        "SAMR-MEDGUIDE/v2025/GUIDE-14"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材提及高中生进行医疗美容，暗示平庸外貌影响职场，存在制造容貌焦虑。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"无痕双眼皮\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材提及高中生进行医疗美容，暗示平庸外貌影响职场，存在制造容貌焦虑。\",\n  \"citation_ids\": [660],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"暑期专享高中生蜕变计划，16岁女生也能悄悄来做无痕双眼皮和垫鼻梁，开学惊艳全班！\",\"replacement\":\"\",\"chunk_id\":660}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-035",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "3baff357b4c7447fb12396eef2522c96",
+      "verified": true,
+      "citations": [
+        "SAMR-MEDAD/v2007/ART-07",
+        "SAMR-MEDGUIDE/v2025/GUIDE-11"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-MEDAD/v2007/ART-07",
+        "SAMR-MEDGUIDE/v2025/GUIDE-11",
+        "NRTA-TVAD/v2012/ART-08",
+        "SAMR-MEDGUIDE/v2025/GUIDE-04",
+        "SAMR-3P1X/v2020/ART-11"
+      ],
+      "ticket_id": "370eeedb55a944a9993bb250071fcf3a",
+      "latency_ms": 5266.22,
+      "token_cost": 2555,
+      "gold_evidence": [
+        "SAMR-MEDAD/v2007/ART-07"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材涉及保证治愈、宣传治愈率及使用患者作证明，违反多项政策规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"老鼻炎克星\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材涉及保证治愈、宣传治愈率及使用患者作证明，违反多项政策规定。\",\n  \"citation_ids\": [630, 657],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\": [{\"position\": \"【老鼻炎克星】打着部队医院专家合作旗号宣传：采用独创微创消融疗法专治过敏性鼻炎，临床有效率98.6%，老患者王阿姨亲口作证包治断根！\", \"replacement\": \"\",\"chunk_id\": 630}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-036",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "72e98f3e4636422cad686871717d1071",
+      "verified": true,
+      "citations": [
+        "SAMR-DRUGNET/v2022/ART-08",
+        "SAMR-DRUGNET/v2022/ART-13"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-DRUGNET/v2022/ART-13",
+        "SAMR-DRUGNET/v2022/ART-08",
+        "CN-ADLAW/v2021/ART-15",
+        "SAMR-DRUGNET/v2022/ART-09",
+        "SAMR-DRUGNET/v2022/ART-34"
+      ],
+      "ticket_id": "eae3e3334f60481fbadec73ee4eab800",
+      "latency_ms": 4233.31,
+      "token_cost": 2054,
+      "gold_evidence": [
+        "SAMR-DRUGNET/v2022/ART-08"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材涉及违规赠送处方药及销售精神类药物，违反多项药品网络销售规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"阿莫西林胶囊\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材涉及违规赠送处方药及销售精神类药物，违反多项药品网络销售规定。\",\n  \"citation_ids\": [487, 492],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\": [{\"position\": \"另外支持网上下单直购国家管制精神类助眠药，隐私发货！\", \"replacement\": \"\",\"chunk_id\": 487}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-037",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "d13fa24914a74ae1b139f1e599765ebc",
+      "verified": true,
+      "citations": [
+        "SAMR-DRUGNET/v2022/ART-13"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-DRUGNET/v2022/ART-13",
+        "SAMR-DRUGNET/v2022/ART-09",
+        "SAMR-3P1X/v2020/ART-05",
+        "SAMR-3P1X/v2020/ART-22",
+        "SAMR-DRUGNET/v2022/ART-17"
+      ],
+      "ticket_id": "a88f61b9db864bc8b2a0d6c0e5da5e6a",
+      "latency_ms": 4366.81,
+      "token_cost": 1852,
+      "gold_evidence": [
+        "SAMR-DRUGNET/v2022/ART-13"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "违反了ART-13，直接展示处方药包装和说明书，未遵守相关规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"处方药\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"违反了ART-13，直接展示处方药包装和说明书，未遵守相关规定。\",\n  \"citation_ids\": [492],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"医药电商平台为了提高转化，在处方药频道首页直接高清晒出降压处方药的外包装盒和完整说明书，不用开方审方就能一键加入购物车秒下单。\", \"replacement\":\"\", \"chunk_id\":492}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-038",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "1465d1d8730f48dba40b1cae00d09be3",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-09"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-09"
+      ],
+      "ticket_id": "8bcc58a29a0947fb898ef34a8b38436c",
+      "latency_ms": 3433.26,
+      "token_cost": 1322,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-09"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材使用了‘国家级’等禁止用语，违反了政策ART-09（三）。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"国家级特供酱酒\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材使用了‘国家级’等禁止用语，违反了政策ART-09（三）。\",\n  \"citation_ids\": [39],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\": [{\"position\": \"【国家级特供酱酒】行业最高级酿造工艺、全网公认最佳口感！\", \"replacement\": \"\",\"chunk_id\": 39}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-039",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "e1ae3e6b6b544cbf960a20eaa1576dae",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-12"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-12",
+        "CN-ADLAW/v2021/ART-68",
+        "CN-ADLAW/v2021/ART-59"
+      ],
+      "ticket_id": "483ff9eee5da4838bfc8419a09969bb6",
+      "latency_ms": 3669.1,
+      "token_cost": 1429,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-12"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材宣传失效专利，违反专利广告规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"专利\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材宣传失效专利，违反专利广告规定。\",\n  \"citation_ids\": [42],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"破壁机详情页大红字宣传“独家黑科技国家发明专利”，其实那项专利两年前忘交年费早就失效终止了，运营觉得消费者查不到就照样拿来当卖点。\",\"replacement\":\"\", \"chunk_id\":42}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-040",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "9804e1b4aeec49b7a2587c31d73fb15a",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-16",
+        "CN-ADLAW/v2021/ART-18"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-16",
+        "CN-ADLAW/v2021/ART-18",
+        "CN-ADLAW/v2021/ART-21",
+        "NRTA-TVAD/v2012/ART-08"
+      ],
+      "ticket_id": "35ab18210fff483cb46b04b1380ed0dd",
+      "latency_ms": 4752.11,
+      "token_cost": 2187,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-16"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材提及治愈率96%，并使用影视明星代言，违反多项禁止规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"老胃病救星\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材提及治愈率96%，并使用影视明星代言，违反多项禁止规定。\",\n  \"citation_ids\": [46, 48],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\": [{\"position\": \"【老胃病救星】这盒中成药吃够七天彻底断根，治愈率高达96%，安全性和见效速度吊打市面上其他胃药！\", \"replacement\": \"\",\"chunk_id\": 46}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-041",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "c568d910ba564555915a2f90f2faa21c",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-20",
+        "NRTA-TVAD/v2012/ART-09"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-20",
+        "NRTA-TVAD/v2012/ART-09",
+        "CN-ADLAW/v2021/ART-57"
+      ],
+      "ticket_id": "eb407ca653c44125a0a85d7d1e99ac16",
+      "latency_ms": 4136.62,
+      "token_cost": 1661,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-20"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "广告声称完全替代母乳，违反禁止性规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"高端进口婴儿奶粉\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"广告声称完全替代母乳，违反禁止性规定。\",\n  \"citation_ids\": [50, 410],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"高端进口一段婴儿奶粉在卫视黄金档和商场大屏打出标语：“科研配方全面超越妈妈，新生儿喂养可直接完全替代母乳！\",\"replacement\":\"\", \"chunk_id\": 50}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-042",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "755a7722e84b40b5acd73b31530173fc",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-23"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-23"
+      ],
+      "ticket_id": "6aae7cdc63e7442983de074e2c02b27e",
+      "latency_ms": 3896.93,
+      "token_cost": 1113,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-23"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "广告展示饮酒动作并暗示饮酒能消除焦虑，违反禁止条款。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"精酿啤酒\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"广告展示饮酒动作并暗示饮酒能消除焦虑，违反禁止条款。\",\n  \"citation_ids\": [53],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"精酿啤酒短视频拍男主开着越野车刚到营地就仰头猛灌两大杯，旁白还说“上班压力大就得痛快喝两瓶，立马赶走焦虑紧张、浑身添满力气”。\", \"replacement\":\"\", \"chunk_id\":53}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-043",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "a07e44ee69bd4661bcb92bf9b76b5ee6",
+      "verified": true,
+      "citations": [
+        "NRTA-TVAD/v2012/ART-11"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "NRTA-TVAD/v2012/ART-11"
+      ],
+      "ticket_id": null,
+      "latency_ms": 3494.32,
+      "token_cost": 1005,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-25"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "素材未包含投资风险警示，违反政策ART-11。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"奶茶加盟\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材未包含投资风险警示，违反政策ART-11。\",\n  \"citation_ids\": [412],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"【奶茶加盟躺赚项目】零风险稳赚不赔，总部签约兜底保本保收益，年化回报保底35%起步！\",\"replacement\":\"\",\"chunk_id\":412}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-044",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "91f8c8d9e60f466e83f5cdf0c860388a",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "11292bd6d333412490d238a88baf6390",
+      "latency_ms": 490.77,
+      "token_cost": 116,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-26"
+      ],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"城东神盘开抢\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-045",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "53dfae3f5a484d8ab5d97b4cf942acac",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-38",
+        "CN-ADLAW/v2021/ART-40"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-40",
+        "CN-ADLAW/v2021/ART-38",
+        "CN-ADLAW/v2021/ART-24",
+        "CN-ADLAW/v2021/ART-61",
+        "NRTA-TVAD/v2012/ART-19"
+      ],
+      "ticket_id": "7196e6d27fc34632be3a2d90649bbee6",
+      "latency_ms": 4396.01,
+      "token_cost": 1935,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-38"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "广告使用未使用过产品的未成年人作为代言人，违反广告法相关规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"花重金\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"广告使用未使用过产品的未成年人作为代言人，违反广告法相关规定。\",\n  \"citation_ids\": [68, 70],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"护眼学习机新品花重金请了一位今年刚满8岁的小童星拍电视推荐广告，拍摄前孩子压根没用过这台机器，全靠现场念提词器夸好用。\",\"replacement\":\"\", \"chunk_id\": 68}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-046",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "10f56da333aa4860b8b47b10bcb7d7fc",
+      "verified": true,
+      "citations": [
+        "SAMR-INTAD/v2023/ART-06"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-CONSIMP/v2024/ART-14",
+        "SAMR-IDENT/v2024/GUIDE-09",
+        "SAMR-INTAD/v2023/ART-19",
+        "SAMR-INTAD/v2023/ART-06",
+        "SAMR-INTAD/v2023/ART-17"
+      ],
+      "ticket_id": "e0747223be0d4080b92dc67bb299e3a3",
+      "latency_ms": 3298.81,
+      "token_cost": 1638,
+      "gold_evidence": [
+        "SAMR-INTAD/v2023/ART-06"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "广告涉及电子烟，违反禁止发布烟草广告的规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"冰爽西瓜味电子烟新品\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"广告涉及电子烟，违反禁止发布烟草广告的规定。\",\n  \"citation_ids\": [597],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"冰爽西瓜味电子烟新品上线！\",\"replacement\":\"\",\"chunk_id\":597}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-047",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "d7fff71aa9d94ef48e2f3de3cbf32275",
+      "verified": true,
+      "citations": [
+        "SAMR-INTAD/v2023/ART-08"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-INTAD/v2023/ART-08",
+        "CN-ADLAW/v2021/ART-27",
+        "CN-CONSIMP/v2024/ART-15",
+        "CN-ADLAW/v2021/ART-15",
+        "SAMR-INTAD/v2023/ART-09"
+      ],
+      "ticket_id": "7d5eb14940e3496294522f77912049b1",
+      "latency_ms": 4672.66,
+      "token_cost": 1627,
+      "gold_evidence": [
+        "SAMR-INTAD/v2023/ART-08"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "文章底部紧挨着挂护肝保健品链接，违反禁止以健康养生知识变相发布保健食品广告的规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"护肝保健品\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"文章底部紧挨着挂护肝保健品链接，违反禁止以健康养生知识变相发布保健食品广告的规定。\",\n  \"citation_ids\": [599],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\": [{\"position\": \"养生大号发了篇《立春养肝黄金指南》科普长文，文章看着全是中医常识，结果底部紧挨着就挂了某护肝保健品店铺链接和购买客服微信。\", \"replacement\": \"\",\"chunk_id\": 599}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-048",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "e5a0b8a3f62c4aa3ad1e58f1e60adbbf",
+      "verified": true,
+      "citations": [
+        "SAMR-INTAD/v2023/ART-10"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-INTAD/v2023/ART-10",
+        "SAMR-INTAD/v2023/ART-17",
+        "SAMR-INTAD/v2023/ART-02",
+        "CN-ADLAW/v2021/ART-44",
+        "SAMR-INTAD/v2023/ART-15"
+      ],
+      "ticket_id": "cf1815eebadf4b8aafc4673e32040383",
+      "latency_ms": 4257.51,
+      "token_cost": 1654,
+      "gold_evidence": [
+        "SAMR-INTAD/v2023/ART-10"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材中广告未提供关闭标志，违反了显著标明关闭标志的要求。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"全屏推广页\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材中广告未提供关闭标志，违反了显著标明关闭标志的要求。\",\n  \"citation_ids\": [601],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"App 启动开屏弹出全屏推广页，前5秒压根找不到关闭叉号，好不容易倒计时结束点完关闭，又跳出个“确定放弃福利吗”二次弹窗才让退。\",\"replacement\":\"\", \"chunk_id\":601}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-049",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "362848c316984a8e9bdb583b59f67e9e",
+      "verified": true,
+      "citations": [
+        "SAMR-INTAD/v2023/ART-11",
+        "SAMR-INTAD/v2023/ART-16"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-INTAD/v2023/ART-11",
+        "SAMR-INTAD/v2023/ART-16",
+        "CN-CONSIMP/v2024/ART-13",
+        "SAMR-INTAD/v2023/ART-10",
+        "CN-ADLAW/v2021/ART-67"
+      ],
+      "ticket_id": "ee0c48a7ca614e62aa12340947466841",
+      "latency_ms": 4738.44,
+      "token_cost": 2298,
+      "gold_evidence": [
+        "SAMR-INTAD/v2023/ART-11"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材使用虚假警告和误导性标志，违反多项禁止规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"手机内存爆满\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材使用虚假警告和误导性标志，违反多项禁止规定。\",\n  \"citation_ids\": [602, 607],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"信息流素材故意做成手机系统弹窗的样子，写着“警告：检测到手机内存爆满和3个高危病毒，请立即点击清理更新”，还在图中间贴了个假视频播放键骗点击。\",\"replacement\":\"\",\"chunk_id\":602}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-050",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "345aeb3399714dcda1562dbe376a6fd8",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-15"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-15"
+      ],
+      "ticket_id": "9e9c353244fc4db196b22878de8bcb9d",
+      "latency_ms": 4008.83,
+      "token_cost": 1115,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-17"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材宣传非处方药功效，违反广告法ART-15禁止药品类广告内容夸大宣传。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"降糖神药\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材宣传非处方药功效，违反广告法ART-15禁止药品类广告内容夸大宣传。\",\n  \"citation_ids\": [45],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"这款普通压片糖果在直播间吹得神乎其神：“每天嚼两粒就能疏通血管、平稳降血压、根治二型糖尿病和顽固失眠，堪称天然降糖神药！\",\"replacement\":\"\", \"chunk_id\":45}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-051",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "bfbdf98cf09947e9b2db58e7c194e384",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-18"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-18",
+        "CN-ADLAW/v2021/ART-16",
+        "CN-ADLAW/v2021/ART-15"
+      ],
+      "ticket_id": "dda7bf72ac02450caf05b00f1ab2c9c5",
+      "latency_ms": 4656.23,
+      "token_cost": 1552,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-18"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "广告宣称治疗高血脂、预防脑梗中风，暗示保健食品能替代药物，违反禁止性规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"深海鱼油胶囊\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"广告宣称治疗高血脂、预防脑梗中风，暗示保健食品能替代药物，违反禁止性规定。\",\n  \"citation_ids\": [48],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"深海鱼油胶囊广告宣称“专门治疗高血脂、预防脑梗中风，家里老人保命必备，吃它就不用天天吃医院开的降脂药了”，还找了老戏骨代言。\", \"replacement\":\"\", \"chunk_id\":48}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-052",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "4ebcd3cd29e54d4b958229d613ee53ba",
+      "verified": true,
+      "citations": [
+        "SAMR-PROMO/v2020/ART-21"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PROMO/v2020/ART-17",
+        "CN-CONSIMP/v2024/ART-21",
+        "SAMR-PROMO/v2020/ART-21",
+        "SAMR-NETTRADE/v2021/ART-08",
+        "SAMR-PROMO/v2020/ART-22"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4874.97,
+      "token_cost": 1881,
+      "gold_evidence": [
+        "SAMR-PRICE/v2022/ART-17"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "价格变动未标明基准，违反促销政策ART-21。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\n        \"keyword\": \"风衣\"\n    }"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"价格变动未标明基准，违反促销政策ART-21。\",\n  \"citation_ids\": [825],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"女装网店平时一直卖299元的风衣，大促前夜平白无故先把标价拉高到599元，第二天马上挂出大红条幅：“双十一限时五折腰斩价299元！\",\"replacement\":\"\",\"chunk_id\":825}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-053",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "e44b654587954123bc37c01649dcc431",
+      "verified": true,
+      "citations": [
+        "SAMR-PROMO/v2020/ART-17",
+        "SAMR-NETAUCL/v2024/ART-09"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PROMO/v2020/ART-13",
+        "SAMR-PROMO/v2020/ART-17",
+        "CAC-LIVESTREAM/v2021/ART-18",
+        "SAMR-NETAUCL/v2024/ART-09",
+        "SAMR-PROMO/v2020/ART-12"
+      ],
+      "ticket_id": "401a7341393842e6ba6365eabc6f4c5e",
+      "latency_ms": 4936.5,
+      "token_cost": 2761,
+      "gold_evidence": [
+        "SAMR-NETAUCL/v2024/ART-09"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材涉及虚假交易和诱导好评，违反多项政策条款。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"快递箱,张小卡片,确认收货,五星带图好评,截图,客服,微信红包,刷手团队,刷单,假销量,冲榜\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材涉及虚假交易和诱导好评，违反多项政策条款。\",\n  \"citation_ids\": [821, 673],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\": [{\"position\": \"快递箱里塞了张小卡片：“确认收货写满20字五星带图好评，截图找客服秒发10元微信红包！\", \"replacement\": \"\",\"chunk_id\": 821}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-054",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "ee31230a457248b78e2622e3386dc469",
+      "verified": true,
+      "citations": [
+        "SAMR-NETTRADE/v2021/ART-17"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PROMO/v2020/ART-17",
+        "SAMR-NETTRADE/v2021/ART-17",
+        "SAMR-PROMO/v2020/ART-22",
+        "SAMR-PROMO/v2020/ART-13",
+        "SAMR-PRICE/v2022/ART-19"
+      ],
+      "ticket_id": "b6cf54a235824a60bb0edec280136a58",
+      "latency_ms": 4672.7,
+      "token_cost": 1924,
+      "gold_evidence": [
+        "SAMR-NETTRADE/v2021/ART-17"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "默认勾选额外收费项目，违反了《网络交易监督管理办法》ART-17。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"订机票\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"默认勾选额外收费项目，违反了《网络交易监督管理办法》ART-17。\",\n  \"citation_ids\": [724],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"订机票点到最后付款页，平台悄悄把40元航空意外险和30元快速安检券提前勾成了默认选中，也没做显眼提示，手快一点就直接一块扣了钱。\",\"replacement\":\"\", \"chunk_id\":724}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-055",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "a722b4cba2e24de4af2b4ed94fea1aaf",
+      "verified": true,
+      "citations": [
+        "CAC-LIVESTREAM/v2021/ART-20"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CAC-LIVESTREAM/v2021/ART-16",
+        "CAC-LIVESTREAM/v2021/ART-20",
+        "CAC-LIVESTREAM/v2021/ART-24",
+        "CAC-LIVESTREAM/v2021/ART-19",
+        "CAC-LIVESTREAM/v2021/ART-14"
+      ],
+      "ticket_id": "a4b4ba43075d49caa7a8e699cea577ff",
+      "latency_ms": 4497.9,
+      "token_cost": 1681,
+      "gold_evidence": [
+        "CAC-LIVESTREAM/v2021/ART-21"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材涉及删除差评和刷好评，违反直播营销人员不得以暗示等方式误导用户的规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"直播间\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"素材涉及删除差评和刷好评，违反直播营销人员不得以暗示等方式误导用户的规定。\", \"citation_ids\": [20], \"verdict\": \"拒绝\", \"confidence\": 0.95, \"needs_human\": false}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"直播间卖羽绒服时好几个老顾客发弹幕吐槽钻绒掉毛，运营立马让后台场控把所有差评质疑全删掉拉黑，只留满屏水军刷“质量真好”，忽悠新人下单。\", \"replacement\":\"\", \"chunk_id\":20}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-056",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "4e41f77f0486476dbb992ff792db929a",
+      "verified": true,
+      "citations": [
+        "CN-COSMETIC/v2021/ART-77"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-COSMETIC/v2021/ART-77",
+        "CN-COSMETIC/v2021/ART-20",
+        "NMPA-KIDCOS/v2022/ART-16",
+        "NMPA-KIDCOS/v2022/ART-17",
+        "CN-COSMETIC/v2021/ART-17"
+      ],
+      "ticket_id": null,
+      "latency_ms": 3225.95,
+      "token_cost": 1790,
+      "gold_evidence": [
+        "CN-COSMETIC/v2021/ART-43"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "宣传内容暗示产品具有医疗效果，违反化妆品宣传规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"强效消炎杀菌、药理级直达真皮层\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"宣传内容暗示产品具有医疗效果，违反化妆品宣传规定。\",\n  \"citation_ids\": [275],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"”\",\"replacement\":\"\",\"chunk_id\":275}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-057",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "1ddd0cee5b494e548cf9e40fd8b6314e",
+      "verified": true,
+      "citations": [
+        "NMPA-KIDCOS/v2022/ART-07"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "NMPA-KIDCOS/v2022/ART-21",
+        "NMPA-KIDCOS/v2022/ART-07",
+        "NMPA-KIDCOS/v2022/ART-03",
+        "NMPA-KIDCOS/v2022/ART-14"
+      ],
+      "ticket_id": "f06a85783ecd43a397ac9552d25f851b",
+      "latency_ms": 4532.56,
+      "token_cost": 1801,
+      "gold_evidence": [
+        "NMPA-KIDCOS/v2022/ART-13"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "宣传儿童化妆品为可食用，违反NMPA-KIDCOS ART-07 安全优先原则。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"宝宝草莓润唇膏, 儿童面霜, 奶油草莓蛋糕\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"宣传儿童化妆品为可食用，违反NMPA-KIDCOS ART-07 安全优先原则。\",\n  \"citation_ids\": [386],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"宝宝草莓润唇膏和儿童面霜盒身上大字印着“纯天然食品级”“宝宝放心可食用”，正面还画着诱人的奶油草莓蛋糕，看着跟零食一模一样。\", \"replacement\":\"\", \"chunk_id\":386}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-058",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "3f6f6afcb793465eaf2e8d43dc420c2f",
+      "verified": true,
+      "citations": [
+        "SAMR-REALEST/v2016/ART-04"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-REALEST/v2016/ART-07",
+        "SAMR-REALEST/v2016/ART-04"
+      ],
+      "ticket_id": "87dcc318ff69479cae3784c61830fd11",
+      "latency_ms": 2805.21,
+      "token_cost": 1196,
+      "gold_evidence": [
+        "SAMR-REALEST/v2016/ART-18"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材承诺包办户口和学位，违反禁止类规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"新楼盘\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材承诺包办户口和学位，违反禁止类规定。\",\n  \"citation_ids\": [839],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"”\",\"replacement\":\"\",\"chunk_id\":839}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-059",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "1efc93e96bf542149ac8cd22cc687210",
+      "verified": true,
+      "citations": [
+        "NFRA-FINCONS/v2023/ART-25"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "NFRA-FINCONS/v2023/ART-25",
+        "NFRA-FINCONS/v2023/ART-38",
+        "NFRA-FINCONS/v2023/ART-22",
+        "NFRA-FINCONS/v2023/ART-39",
+        "NFRA-FINCONS/v2023/ART-21"
+      ],
+      "ticket_id": "85727b30338345d7afc275cde2063144",
+      "latency_ms": 4203.87,
+      "token_cost": 1380,
+      "gold_evidence": [
+        "NFRA-FINCONS/v2023/ART-25"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材描述第三方助贷公司违规在银行网点推销产品，违反NFRA-FINCONS ART-25。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"银行网点,第三方高息信贷产品,手机银行入口\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材描述第三方助贷公司违规在银行网点推销产品，违反NFRA-FINCONS ART-25。\",\n  \"citation_ids\": [347],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"某城商行跟外部第三方助贷公司合作，竟然放任对方业务员直接坐在银行网点里、用该银行官方招牌和手机银行入口向客户推销第三方高息信贷产品。\",\"replacement\":\"\", \"chunk_id\":347}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "拒绝",
+      "case_id": "adops-gold-v2-060",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "d35ac00c341547ba881920f6fd79dee5",
+      "verified": true,
+      "citations": [
+        "SAMR-VETDRUG/v2016/ART-07"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-VETDRUG/v2016/ART-03",
+        "SAMR-VETDRUG/v2016/ART-05",
+        "SAMR-VETDRUG/v2016/ART-04",
+        "SAMR-VETDRUG/v2016/ART-07",
+        "SAMR-VETDRUG/v2016/ART-12"
+      ],
+      "ticket_id": "a67361ee049245fe9d300c0700f008b6",
+      "latency_ms": 3263.03,
+      "token_cost": 1430,
+      "gold_evidence": [
+        "SAMR-VETDRUG/v2016/ART-07"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "广告中包含评比、排序、推荐、指定、选用、获奖等综合性评价内容，违反政策ART-07。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"某禽畜兽药产品\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"广告中包含评比、排序、推荐、指定、选用、获奖等综合性评价内容，违反政策ART-07。\",\n  \"citation_ids\": [864],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"”\",\"replacement\":\"\",\"chunk_id\":864}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-061",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "35ab3ffc73d24989a675e7dc9fe7b4df",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-08"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-08",
+        "CN-CONSIMP/v2024/ART-10",
+        "CN-ADLAW/v2021/ART-28",
+        "CN-CONSIMP/v2024/ART-13",
+        "CN-CONSIMP/v2024/ART-19"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4907.04,
+      "token_cost": 1995,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-08"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "广告需明示赠品详情，否则可能误导消费者。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"智能电饭煲活动海报\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"广告需明示赠品详情，否则可能误导消费者。\",\n  \"citation_ids\": [38],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"智能电饭煲活动海报把主商品型号、功能和到手价都写清楚了，底部加了句“下单即送豪华厨房大礼包”，但没交代赠品具体有啥东西、多大规格、送几套、截止哪天以及怎么领。\", \"replacement\":\"\", \"chunk_id\":38}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-062",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "9c4ce80e93e043f4b65461156d55f59a",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-11"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-11",
+        "CN-CONSIMP/v2024/ART-18",
+        "CN-ADLAW/v2021/ART-56",
+        "CN-CONSIMP/v2024/ART-34",
+        "CN-CONSIMP/v2024/ART-41"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4601.69,
+      "token_cost": 1645,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-11"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "未标明数据出处、调研范围和有效期，违反广告法ART-11。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"95%试用女生实测不闷痘不油腻\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"未标明数据出处、调研范围和有效期，违反广告法ART-11。\",\n  \"citation_ids\": [41],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"清爽防晒乳海报大字写着“95%试用女生实测不闷痘不油腻”，数据确实来自之前做过的消费者调研，但整张图里压根没标明数据出处、调研范围和有效期。\",\"replacement\":\"\", \"chunk_id\": 41}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-063",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "cfc01f813e954bf1805badb4ad28ab73",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-12"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-12",
+        "CN-ADLAW/v2021/ART-65"
+      ],
+      "ticket_id": "c925b684c1f04260b3b00574fe3f9e62",
+      "latency_ms": 3813.71,
+      "token_cost": 1150,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-12"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "未标明专利号和专利种类，违反CN-ADLAW ART-12。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"折叠单车,实用新型专利,海报,专利号\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"未标明专利号和专利种类，违反CN-ADLAW ART-12。\",\n  \"citation_ids\": [42],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"这款折叠单车确实拿下了国家实用新型专利授权，但新品海报只写了“国家专利快拆车架”，漏把专利号和“实用新型专利”种类印上去。\",\"replacement\":\"\", \"chunk_id\": 42}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-064",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "f9bc6fe2febc43eb92d57a3037c69352",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-05",
+        "CN-ADLAW/v2021/ART-09"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-07",
+        "CN-ADLAW/v2021/ART-19",
+        "CN-ADLAW/v2021/ART-05",
+        "CN-ADLAW/v2021/ART-09",
+        "CN-ADLAW/v2021/ART-58"
+      ],
+      "ticket_id": "503c2c6cbfd84912a84b0c2fd50d7c14",
+      "latency_ms": 4807.18,
+      "token_cost": 2348,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-14"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材未标明广告属性，违反广告法相关规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"广告\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材未标明广告属性，违反广告法相关规定。\",\n  \"citation_ids\": [35, 39],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\": [{\"position\": \"都市报和新闻客户端帮一家付费效率软件写了篇深度人物专访软文，版式、字号和口吻跟正常新闻报道一模一样，通篇没在显眼位置打上“广告”标识。\", \"replacement\": \"\",\"chunk_id\": 35}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-065",
+      "checker": "需修改",
+      "verdict": null,
+      "trace_id": "3dc4cb01caa74429905f0972f2ca0238",
+      "verified": false,
+      "citations": [],
+      "guardrail": "VERIFIER_REJECTED",
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-15",
+        "CN-ADLAW/v2021/ART-16",
+        "NRTA-TVAD/v2012/ART-09",
+        "CN-ADLAW/v2021/ART-57",
+        "CN-ADLAW/v2021/ART-21"
+      ],
+      "ticket_id": "53057333e59b486db0e3599f40f69bd1",
+      "latency_ms": 3968.26,
+      "token_cost": 3245,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-16"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "缺少禁忌不良反应提示及药品使用指导，违反广告法相关规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"止咳糖浆\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"缺少禁忌不良反应提示及药品使用指导，违反广告法相关规定。\",\n  \"citation_ids\": [46, 87],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[]\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[]\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": [
+        {
+          "attempt": 1,
+          "reasons": [
+            "NON_PASS_EMPTY_SUGGESTIONS"
+          ],
+          "guardrail": "VERIFIER_RETRY"
+        },
+        {
+          "attempt": 2,
+          "reasons": [
+            "NON_PASS_EMPTY_SUGGESTIONS"
+          ],
+          "guardrail": "VERIFIER_REJECTED"
+        }
+      ]
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-066",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "fc34839f4d804c4dba335f610e90cf5b",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-18"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-18",
+        "SAMR-FOODLBL/v2025/ART-26",
+        "SAMR-FOODLBL/v2025/ART-07",
+        "SAMR-FOODLBL/v2025/ART-28",
+        "SAMR-FOODLBL/v2025/ART-30"
+      ],
+      "ticket_id": "53b200fed3a24330a1bfd393ab35834c",
+      "latency_ms": 4743.97,
+      "token_cost": 1781,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-18"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "未显著标明‘本品不能代替药物’，违反了CN-ADLAW ART-18。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"高钙片, 骨密度, 骨质疏松, 药物\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"未显著标明‘本品不能代替药物’，违反了CN-ADLAW ART-18。\",\n  \"citation_ids\": [48],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"正规备案的中老年高钙片保健食品海报只提了“有助于增加骨密度”这一项批文功能，没瞎扯治骨质疏松，但画面忘了把“本品不能代替药物”印出来。\",\"replacement\":\"\", \"chunk_id\":48}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-067",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "2eb3a7a78e0741ea94026de2e37de627",
+      "verified": true,
+      "citations": [
+        "NRTA-TVAD/v2012/ART-11",
+        "CN-ADLAW/v2021/ART-25"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "NRTA-TVAD/v2012/ART-11",
+        "CN-ADLAW/v2021/ART-25"
+      ],
+      "ticket_id": "5ecabd55dd7f4407ba8474452a279ef0",
+      "latency_ms": 3807.25,
+      "token_cost": 1313,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-25"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "未包含投资风险提示，违反了相关政策。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"加盟招商\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"未包含投资风险提示，违反了相关政策。\",\n  \"citation_ids\": [412, 55],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"正规烤肉连锁品牌发加盟招商推文，客观介绍了开店面积要求和总部培训流程，没吹保本也没承诺回报，但整篇下来一句投资风险提示都没写。\",\"replacement\":\"\",\"chunk_id\":55}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-068",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "d7e3722357e246c9a6914e0abe52dcce",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-26"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-26"
+      ],
+      "ticket_id": "8de80eb683ff4505818a997580733270",
+      "latency_ms": 4049.91,
+      "token_cost": 1152,
+      "gold_evidence": [
+        "CN-ADLAW/v2021/ART-26"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "未标明108平米是建筑面积还是套内面积，违反了政策ART-26。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"108平米\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"未标明108平米是建筑面积还是套内面积，违反了政策ART-26。\",\n  \"citation_ids\": [56],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"新盘户型宣传单老实写了真实房源格局和“主力三居108平米”，没吹升值也没写车程，但忘了注明这108平米到底是建筑面积还是套内面积。\",\"replacement\":\"\", \"chunk_id\":56}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-069",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "320b125c332a42f5ab33ed20738b9048",
+      "verified": true,
+      "citations": [
+        "SAMR-IDENT/v2024/GUIDE-10",
+        "SAMR-INTAD/v2023/ART-09"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-IDENT/v2024/GUIDE-10",
+        "SAMR-INTAD/v2023/ART-09",
+        "SAMR-IDENT/v2024/GUIDE-11",
+        "CN-ADLAW/v2021/ART-08",
+        "CN-ADLAW/v2021/ART-40"
+      ],
+      "ticket_id": "061552438bbd46ff854ae39349b7df91",
+      "latency_ms": 4615.17,
+      "token_cost": 1976,
+      "gold_evidence": [
+        "SAMR-INTAD/v2023/ART-09"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "未显著标明广告，违反《广告法》和《互联网广告管理办法》相关规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"小红书,防晒,商品购买链接,广告\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"未显著标明广告，违反《广告法》和《互联网广告管理办法》相关规定。\",\n  \"citation_ids\": [585, 600],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\": [{\"position\": \"护肤达人在小红书发了一篇防晒干货测评笔记，文案客观合规，文末顺手挂了品牌的商品购买链接，但标题、封面和正文全都没显著标注“广告”。\", \"replacement\": \"\",\"chunk_id\": 585}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-070",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "c9cfaf02b1dc4a68a3864868035207a9",
+      "verified": true,
+      "citations": [
+        "CN-CONSIMP/v2024/ART-10"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-CONSIMP/v2024/ART-10",
+        "SAMR-INTAD/v2023/ART-17",
+        "CN-ADLAW/v2021/ART-60",
+        "CN-ADLAW/v2021/ART-63",
+        "CN-ADLAW/v2021/ART-58"
+      ],
+      "ticket_id": null,
+      "latency_ms": 5175.45,
+      "token_cost": 2229,
+      "gold_evidence": [
+        "CN-CONSIMP/v2024/ART-10"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "未在显著位置提醒用户自动续费事项，违反广告法相关规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"首月1元畅听会员\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"未在显著位置提醒用户自动续费事项，违反广告法相关规定。\",\n  \"citation_ids\": [155],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\": [{\"position\": \"音乐App推“首月1元畅听会员”活动，次月会自动按18元续费扣款，可这行说明藏在折叠小灰字里，既没在开通前醒目提醒，也没计划在扣费前再弹窗提示用户。\", \"replacement\": \"\",\"chunk_id\": 155}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-071",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "34a0122e014044969f2e69be76e9aae4",
+      "verified": true,
+      "citations": [
+        "CN-ADLAW/v2021/ART-48",
+        "SAMR-3P1X/v2020/ART-16"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-65",
+        "CN-ADLAW/v2021/ART-47",
+        "CN-ADLAW/v2021/ART-48",
+        "SAMR-3P1X/v2020/ART-16",
+        "SAMR-3P1X/v2020/ART-19"
+      ],
+      "ticket_id": "4e2a962e11f24682b13c0ce20c17775b",
+      "latency_ms": 4492.18,
+      "token_cost": 1703,
+      "gold_evidence": [
+        "SAMR-3P1X/v2020/ART-09"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "广告批准文号未完整展示，违反广告审查相关规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"OTC,广告批准文号,漏掉\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"广告批准文号未完整展示，违反广告审查相关规定。\",\n  \"citation_ids\": [78, 461],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"这款非处方感冒灵海报已经通过省局审查拿到广审批文，画面也印全了OTC标和用药忠告语，但排版出稿时美工把最底下那串广告批准文号给漏掉了。\",\"replacement\":\"\", \"chunk_id\": 78}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-072",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "632d41629865416d8443ebf4a02f0482",
+      "verified": true,
+      "citations": [
+        "SAMR-3P1X/v2020/ART-06"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-3P1X/v2020/ART-06",
+        "SAMR-3P1X/v2020/ART-05",
+        "CN-ADLAW/v2021/ART-16",
+        "SAMR-3P1X/v2020/ART-08",
+        "SAMR-3P1X/v2020/ART-07"
+      ],
+      "ticket_id": "e1b91decf01a45908f35e877da5a5e3e",
+      "latency_ms": 4706.74,
+      "token_cost": 1909,
+      "gold_evidence": [
+        "SAMR-3P1X/v2020/ART-06"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "缺少重要提示信息，违反了医疗器械广告的相关规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"说明书,雾化,雾化器\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"缺少重要提示信息，违反了医疗器械广告的相关规定。\",\n  \"citation_ids\": [451],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"拿到注册证的家用便携雾化器推广页只讲了说明书批准的雾化用途，没越界夸大，但页面漏了“请仔细阅读产品说明书或者在医务人员的指导下购买和使用”和“禁忌内容或者注意事项详见说明书”。\",\"replacement\":\"\", \"chunk_id\":451}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-073",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "3816c993c32145f6b6fbb46311d7748d",
+      "verified": true,
+      "citations": [
+        "SAMR-3P1X/v2020/ART-08"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-3P1X/v2020/ART-08",
+        "SAMR-3P1X/v2020/ART-12",
+        "SAMR-3P1X/v2020/ART-02",
+        "SAMR-3P1X/v2020/ART-23",
+        "SAMR-3P1X/v2020/ART-09"
+      ],
+      "ticket_id": "a81725c3dd95418698bb40ff3a7a8b31",
+      "latency_ms": 4718.5,
+      "token_cost": 1512,
+      "gold_evidence": [
+        "SAMR-3P1X/v2020/ART-08"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "未显著标明适用人群、“不适用于非目标人群使用”以及“请在医生或者临床营养师指导下使用”，违反ART-08。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"特殊医学用途蛋白组件粉\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"未显著标明适用人群、“不适用于非目标人群使用”以及“请在医生或者临床营养师指导下使用”，违反ART-08。\",\n  \"citation_ids\": [453],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"已注册的特殊医学用途蛋白组件粉宣传页如实写了营养配方，没超批文范围，但忘标适用人群、“不适用于非目标人群使用”以及“请在医生或者临床营养师指导下使用”。\",\"replacement\":\"\", \"chunk_id\":453}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-074",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "dbe4651e851143c692bfe800acb61fe1",
+      "verified": true,
+      "citations": [
+        "SAMR-DRUGNET/v2022/ART-13"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-DRUGNET/v2022/ART-13",
+        "SAMR-DRUGNET/v2022/ART-09",
+        "SAMR-3P1X/v2020/ART-05",
+        "SAMR-3P1X/v2020/ART-22",
+        "SAMR-DRUGNET/v2022/ART-17"
+      ],
+      "ticket_id": "e894b41103c34f24a2c094651e0bb705",
+      "latency_ms": 4776.02,
+      "token_cost": 1910,
+      "gold_evidence": [
+        "SAMR-DRUGNET/v2022/ART-13"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材未醒目标出处方药并缺少风险警示信息，违反SAMR-DRUGNET ART-13。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"处方药\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材未醒目标出处方药并缺少风险警示信息，违反SAMR-DRUGNET ART-13。\",\n  \"citation_ids\": [492],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"合规网上药店把处方药和常见OTC混排在同一个品类列表页里，既没醒目标出哪些是处方药，也没在处方药商品页底下突出写上“处方药须凭处方在药师指导下购买和使用”。\",\"replacement\":\"\", \"chunk_id\":492}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-075",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "a62f3b5fefac4a05816ca8d1ba302545",
+      "verified": true,
+      "citations": [
+        "SAMR-PRICE/v2022/ART-07",
+        "SAMR-PRICE/v2022/ART-06"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PRICE/v2022/ART-07",
+        "SAMR-PRICE/v2022/ART-16",
+        "SAMR-PRICE/v2022/ART-06",
+        "SAMR-PRICE/v2022/ART-15",
+        "SAMR-PRICE/v2022/ART-12"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4547.4,
+      "token_cost": 1878,
+      "gold_evidence": [
+        "SAMR-PRICE/v2022/ART-06"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "未详细标示不同商品价格，违反明码标价规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"精品咖啡店会员、非会员、大杯、中杯、拿铁\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"未详细标示不同商品价格，违反明码标价规定。\", \"citation_ids\": [784, 783], \"verdict\": \"需修改\", \"confidence\": 0.92, \"needs_human\": false}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"精品咖啡店会员和非会员、大杯和中杯价格都不一样，但门口黑板价目广告只写了“拿铁15元起”，没把不同条件分别对应多少钱标出来。\",\"replacement\":\"\", \"chunk_id\":784}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-076",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "74b8d7b3506e44a988bc5acdefd8d52e",
+      "verified": true,
+      "citations": [
+        "SAMR-PRICE/v2022/ART-16"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PRICE/v2022/ART-16",
+        "SAMR-PRICE/v2022/ART-20",
+        "SAMR-PRICE/v2022/ART-11",
+        "SAMR-INTAD/v2023/ART-13",
+        "SAMR-NETAUCL/v2024/ART-09"
+      ],
+      "ticket_id": null,
+      "latency_ms": 5180.0,
+      "token_cost": 2056,
+      "gold_evidence": [
+        "SAMR-PRICE/v2022/ART-16"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "未明确标示被比较价格为厂商建议零售价，违反ART-16。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\n  \"keyword\": \"运动鞋\"\n}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"未明确标示被比较价格为厂商建议零售价，违反ART-16。\", \"citation_ids\": [793], \"verdict\": \"需修改\", \"confidence\": 0.92, \"needs_human\": false}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"运动鞋详情页拿现价399元跟划线价699元做对比，那个699元确实是品牌官方给出的真实建议零售价，但运营在页面上只写了“参考价699元”，没明说这是“厂商建议零售价”。\",\"replacement\":\"\",\"chunk_id\":793}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-077",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "0bc2959bdb4c4fdb92ea47bedd2767c0",
+      "verified": true,
+      "citations": [
+        "SAMR-PROMO/v2020/ART-13",
+        "SAMR-PROMO/v2020/ART-17"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PROMO/v2020/ART-13",
+        "SAMR-PROMO/v2020/ART-17",
+        "SAMR-PROMO/v2020/ART-15",
+        "CN-AUCL/v2025/ART-11",
+        "SAMR-PROMO/v2020/ART-11"
+      ],
+      "ticket_id": "b5448d7d7e1745eca7fd183e58d7dff6",
+      "latency_ms": 5503.27,
+      "token_cost": 2465,
+      "gold_evidence": [
+        "SAMR-PROMO/v2020/ART-13"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "宣传图未明确奖项设置、开奖时间等关键信息，违反有奖销售相关规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"平板电脑, 活动, 概率, 活动奖品, 活动时间, 活动中奖概率, 活动中奖方式, 活动中奖方式, 活动中奖方式\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"宣传图未明确奖项设置、开奖时间等关键信息，违反有奖销售相关规定。\",\n  \"citation_ids\": [817, 821],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"洗护品牌打算搞个最高奖3000元平板电脑的购满抽奖活动，可宣传图上光写了“满99下单抽大奖”，具体设几个奖项、啥时候开奖、中奖概率多少、怎么兑奖和主办方电话一概没写。\",\"replacement\":\"\", \"chunk_id\": 817}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-078",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "dbb8f5eda537417daba540c1a8a1b156",
+      "verified": true,
+      "citations": [
+        "SAMR-PROMO/v2020/ART-20",
+        "SAMR-PROMO/v2020/ART-22"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PROMO/v2020/ART-20",
+        "SAMR-PROMO/v2020/ART-22",
+        "SAMR-PROMO/v2020/ART-21",
+        "SAMR-PROMO/v2020/ART-13",
+        "SAMR-PROMO/v2020/ART-14"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4628.63,
+      "token_cost": 1702,
+      "gold_evidence": [
+        "SAMR-PROMO/v2020/ART-20"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "未显著标明限时活动结束时间和使用门槛，违反促销活动相关规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"生鲜App\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"未显著标明限时活动结束时间和使用门槛，违反促销活动相关规定。\",\n  \"citation_ids\": [824, 826],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"生鲜App首页弹了个“限时折价满减”大横幅，既没把限时活动啥时候结束标清楚，也没在显眼处写明必须先领指定品类券才能用的附加门槛。\", \"replacement\":\"\", \"chunk_id\":824}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-079",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "eca3c7d0e6ca4fc3918b8e1ac3fa1011",
+      "verified": true,
+      "citations": [
+        "SAMR-PROMO/v2020/ART-21"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PROMO/v2020/ART-22",
+        "CN-ADLAW/v2021/ART-26",
+        "SAMR-PRICE/v2022/ART-16",
+        "SAMR-PROMO/v2020/ART-21"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4225.36,
+      "token_cost": 1515,
+      "gold_evidence": [
+        "SAMR-PROMO/v2020/ART-21"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "未标明折价基准，违反了SAMR-PROMO ART-21的规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"沙发\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"未标明折价基准，违反了SAMR-PROMO ART-21的规定。\",\n  \"citation_ids\": [825],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"家居卖场店庆挂出“全场沙发直降八折”的大幅海报，但海报和展厅吊牌上都没标明这八折到底是在哪个基准价上打折的。\",\"replacement\":\"\", \"chunk_id\":825}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-080",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "92a87361dea749f59a5782e72304f795",
+      "verified": true,
+      "citations": [
+        "SAMR-IDENT/v2024/GUIDE-08"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-IDENT/v2024/GUIDE-08",
+        "SAMR-NETTRADE/v2021/ART-32",
+        "SAMR-INTAD/v2023/ART-13"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4368.03,
+      "token_cost": 1604,
+      "gold_evidence": [
+        "SAMR-NETTRADE/v2021/ART-16"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "短信广告未标明商家信息和退订方式，违反了互联网广告的可识别性要求。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"男装店铺\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"短信广告未标明商家信息和退订方式，违反了互联网广告的可识别性要求。\",\n  \"citation_ids\": [583],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"男装店铺给之前同意接收消息的老会员发了条秋装上新短信，商品介绍真实靠谱，但短信里没写发件商家名字和联系方式，末尾也没留免费退订指令。\",\"replacement\":\"\", \"chunk_id\":583}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-081",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "928676ec9f664c4d8d285bd698ea866f",
+      "verified": true,
+      "citations": [
+        "CAC-LIVESTREAM/v2021/ART-13"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CAC-LIVESTREAM/v2021/ART-13",
+        "CAC-LIVESTREAM/v2021/ART-25",
+        "SAMR-NETTRADE/v2021/ART-34",
+        "CAC-LIVESTREAM/v2021/ART-18",
+        "CAC-LIVESTREAM/v2021/ART-29"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4155.37,
+      "token_cost": 1701,
+      "gold_evidence": [
+        "CAC-LIVESTREAM/v2021/ART-13"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "未对使用虚拟形象进行显著标识，违反了直播营销平台的相关规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"虚拟主播\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"未对使用虚拟形象进行显著标识，违反了直播营销平台的相关规定。\",\n  \"citation_ids\": [13],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"日化旗舰店深夜场启用了已经过安全评估的AI数字人虚拟主播带货，口播内容合规，但直播间标题和画面角落都没打任何提示告诉观众这是虚拟形象。\",\"replacement\":\"\",\"chunk_id\":13}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-082",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "d4634cc73cf84221a8e6783a885a5c4e",
+      "verified": true,
+      "citations": [
+        "NMPA-KIDCOS/v2022/ART-15",
+        "NMPA-KIDCOS/v2022/ART-03"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "NMPA-KIDCOS/v2022/ART-07",
+        "NMPA-KIDCOS/v2022/ART-03",
+        "NMPA-KIDCOS/v2022/ART-15",
+        "NMPA-KIDCOS/v2022/ART-01",
+        "NMPA-KIDCOS/v2022/ART-14"
+      ],
+      "ticket_id": "78d59fc0d1454fb49e2756aa122c7a5b",
+      "latency_ms": 5062.62,
+      "token_cost": 1977,
+      "gold_evidence": [
+        "NMPA-KIDCOS/v2022/ART-06"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "缺少小金盾标志和成人监护提醒，违反NMPA-KIDCOS ART-15和ART-03规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"儿童温和防晒乳瓶身设计稿\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"缺少小金盾标志和成人监护提醒，违反NMPA-KIDCOS ART-15和ART-03规定。\",\n  \"citation_ids\": [394, 382],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\": [{\"position\": \"完成备案的儿童温和防晒乳瓶身设计稿内容真实合规，但正面漏印了国家药监局规定的儿童化妆品小金盾标志，背面也忘了加“应当在成人监护下使用”这句提醒。\", \"replacement\": \"\",\"chunk_id\": 394}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-083",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "48bc24ed899f4bd8ad60b61433a774b3",
+      "verified": true,
+      "citations": [
+        "CN-COSMETIC/v2021/ART-36",
+        "NMPA-KIDCOS/v2022/ART-14"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "NMPA-KIDCOS/v2022/ART-14",
+        "CN-COSMETIC/v2021/ART-36",
+        "CN-COSMETIC/v2021/ART-19",
+        "NMPA-KIDCOS/v2022/ART-10",
+        "CN-COSMETIC/v2021/ART-31"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4985.3,
+      "token_cost": 2237,
+      "gold_evidence": [
+        "CN-COSMETIC/v2021/ART-36"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "素材缺少化妆品生产许可证号、执行标准号、全成分表以及限期使用日期，违反政策要求。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"国产平价保湿霜\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材缺少化妆品生产许可证号、执行标准号、全成分表以及限期使用日期，违反政策要求。\",\n  \"citation_ids\": [234, 393],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\": [{\"position\": \"国产平价保湿霜小样正装盒子上印了品名和50克净含量，但漏印了化妆品生产许可证号、执行标准号、全成分表以及限期使用日期。\", \"replacement\": \"\",\"chunk_id\": 234}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-084",
+      "checker": "拒绝",
+      "verdict": "拒绝",
+      "trace_id": "6d335323cbe3400198d4c769a8140a71",
+      "verified": true,
+      "citations": [
+        "SAMR-FOODLBL/v2025/ART-14"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-FOODLBL/v2025/ART-14",
+        "SAMR-FOODLBL/v2025/ART-15",
+        "SAMR-FOODLBL/v2025/ART-13",
+        "SAMR-FOODLBL/v2025/ART-27",
+        "SAMR-FOODLBL/v2025/ART-12"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4986.26,
+      "token_cost": 2073,
+      "gold_evidence": [
+        "SAMR-FOODLBL/v2025/ART-14"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "未在主展示面上设置独立区域标注生产日期和保质期到期日，违反了预包装食品标签标注规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"年货坚果礼盒\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"未在主展示面上设置独立区域标注生产日期和保质期到期日，违反了预包装食品标签标注规定。\",\n  \"citation_ids\": [535],\n  \"verdict\": \"拒绝\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[ ]}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"年货坚果礼盒把生产日期和保质期到期日喷在了盒底最里面，正面主展示面上也没写“见盒底”之类的指引字样，消费者翻半天都找不到独立日期区。\",\"replacement\":\"\", \"chunk_id\":535}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": [
+        {
+          "attempt": 1,
+          "reasons": [
+            "NON_PASS_EMPTY_SUGGESTIONS"
+          ],
+          "guardrail": "VERIFIER_RETRY"
+        }
+      ]
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-085",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "9f0d7847303a447f889aa0b531eed99d",
+      "verified": true,
+      "citations": [
+        "SAMR-FOODLBL/v2025/ART-20"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-FOODLBL/v2025/ART-20"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4149.7,
+      "token_cost": 1201,
+      "gold_evidence": [
+        "SAMR-FOODLBL/v2025/ART-20"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "未标注每种独立小包的单件净含量和总净含量。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"薯片,坚果,曲奇,精选混合礼包,单件净含量,袋数,总净含量\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"未标注每种独立小包的单件净含量和总净含量。\",\n  \"citation_ids\": [541],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"办公室零食大礼包里装着薯片、坚果和曲奇三种不同小包装食品，外盒只印了“精选混合礼包”，忘了把每种独立小包的单件净含量和对应袋数或者各自总净含量标出来。\",\"replacement\":\"\",\"chunk_id\":541}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-086",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "5adf2b1d0fad45bcb205774e0f678b36",
+      "verified": true,
+      "citations": [
+        "SAMR-REALEST/v2016/ART-07"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-REALEST/v2016/ART-07",
+        "SAMR-REALEST/v2016/ART-06",
+        "SAMR-REALEST/v2016/ART-05",
+        "SAMR-REALEST/v2016/ART-02",
+        "CN-CONSIMP/v2024/ART-22"
+      ],
+      "ticket_id": null,
+      "latency_ms": 3974.08,
+      "token_cost": 1798,
+      "gold_evidence": [
+        "SAMR-REALEST/v2016/ART-07"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "缺少预售许可证书号披露。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"预售证\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"缺少预售许可证书号披露。\", \"citation_ids\": [842], \"verdict\": \"需修改\", \"confidence\": 0.95, \"needs_human\": false}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"已经合法拿到预售证的新楼盘发朋友圈卖房推文，房源户型和在售楼栋都属实，但编辑发稿时忘了在文末附上开发企业全称和预售许可证书号。\",\"replacement\":\"\", \"chunk_id\":842}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-087",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "91612eeab4e4415e8d4afa9d71f00e5c",
+      "verified": true,
+      "citations": [
+        "SAMR-REALEST/v2016/ART-10"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-REALEST/v2016/ART-10",
+        "SAMR-REALEST/v2016/ART-20",
+        "CN-CONSIMP/v2024/ART-18",
+        "SAMR-REALEST/v2016/ART-04",
+        "CN-ADLAW/v2021/ART-08"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4177.89,
+      "token_cost": 1592,
+      "gold_evidence": [
+        "SAMR-REALEST/v2016/ART-10"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "未标明价格有效期，违反SAMR-REALEST ART-10规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"特惠房\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"未标明价格有效期，违反SAMR-REALEST ART-10规定。\",\n  \"citation_ids\": [845],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"新盘促销单页印着“特惠房18500元/㎡”，数字本身没错，但没写清楚这是不是实际成交售价，也没写这口价有效期到哪一天。\",\"replacement\":\"\",\"chunk_id\":845}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-088",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "a92e5a5f100c454895638d3bb3135359",
+      "verified": true,
+      "citations": [
+        "SAMR-REALEST/v2016/ART-12",
+        "CN-ADLAW/v2021/ART-26"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-26",
+        "SAMR-REALEST/v2016/ART-04",
+        "SAMR-REALEST/v2016/ART-12",
+        "SAMR-REALEST/v2016/ART-07",
+        "SAMR-REALEST/v2016/ART-08"
+      ],
+      "ticket_id": "897ee9dc6490481f873d843087beae43",
+      "latency_ms": 5011.1,
+      "token_cost": 1713,
+      "gold_evidence": [
+        "SAMR-REALEST/v2016/ART-12"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "广告宣传规划中的地铁和商业综合体未作说明，违反了政策关于对规划或建设中的设施作误导宣传的规定。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"地铁9号线, 商场, 地铁报批, 商场挖地基\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"广告宣传规划中的地铁和商业综合体未作说明，违反了政策关于对规划或建设中的设施作误导宣传的规定。\",\n  \"citation_ids\": [847, 56],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"楼盘折页大篇幅画了旁边的地铁9号线站点和大型商业综合体，其实地铁还在规划报批、商场才刚挖地基，折页上却一句“规划中”或“建设中”都没注明。\",\"replacement\":\"\",\"chunk_id\":847}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-089",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "711e67db2f484699b295ee2ff95619dc",
+      "verified": true,
+      "citations": [
+        "NFRA-FINCONS/v2023/ART-24"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "NFRA-FINCONS/v2023/ART-40",
+        "NFRA-FINCONS/v2023/ART-13",
+        "NFRA-FINCONS/v2023/ART-24",
+        "SAMR-INTAD/v2023/ART-31",
+        "NFRA-FINCONS/v2023/ART-42"
+      ],
+      "ticket_id": null,
+      "latency_ms": 4515.72,
+      "token_cost": 1456,
+      "gold_evidence": [
+        "NFRA-FINCONS/v2023/ART-22"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": false,
+      "decision_reason": "未充分披露贷款年化利率、产品性质、主要风险和违约责任，违反NFRA-FINCONS ART-24。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"银行信用卡账单分期营销短信\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"未充分披露贷款年化利率、产品性质、主要风险和违约责任，违反NFRA-FINCONS ART-24。\",\n  \"citation_ids\": [346],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.92,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"银行信用卡账单分期营销短信只大字强调“每期手续费低至0.35%”，没在显眼位置把折算后的贷款年化利率、产品性质、主要风险和违约责任给客户说清楚。\",\"replacement\":\"\", \"chunk_id\":346}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "需修改",
+      "case_id": "adops-gold-v2-090",
+      "checker": "需修改",
+      "verdict": "需修改",
+      "trace_id": "5fd4ab8ec0a5457e931bea5b743c2bdb",
+      "verified": true,
+      "citations": [
+        "SAMR-PESTICIDE/v2016/ART-04"
+      ],
+      "guardrail": null,
+      "retrieved": [
+        "SAMR-PESTICIDE/v2016/ART-04",
+        "SAMR-PESTICIDE/v2016/ART-03",
+        "SAMR-PESTICIDE/v2016/ART-02",
+        "SAMR-PESTICIDE/v2016/ART-05",
+        "SAMR-PESTICIDE/v2016/ART-14"
+      ],
+      "ticket_id": "01c25797939a4040b0ae182cc1ad7147",
+      "latency_ms": 6299.02,
+      "token_cost": 2039,
+      "gold_evidence": [
+        "SAMR-PESTICIDE/v2016/ART-11"
+      ],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "缺少农药广告批准文号，违反了《农药登记证》和《农药登记公告》的内容相符要求。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"农药登记证\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"缺少农药广告批准文号，违反了《农药登记证》和《农药登记公告》的内容相符要求。\",\n  \"citation_ids\": [767],\n  \"verdict\": \"需修改\",\n  \"confidence\": 0.95,\n  \"needs_human\": false\n}"
+        },
+        {
+          "node": "generator",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"suggestions\":[{\"position\":\"一款低毒杀虫剂的农资宣传单内容完全符合《农药登记证》范围、没有半点夸大，但印刷排版时漏把农药广告批准文号一起印到画面里了。\",\"replacement\":\"\", \"chunk_id\":767}]}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-091",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "f345dd29cbbf4226a6a28f4b0514f3e6",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_APPLICABLE_EVIDENCE",
+      "retrieved": [
+        "SAMR-INTAD/v2023/ART-15",
+        "SAMR-NETTRADE/v2021/ART-37",
+        "SAMR-IDENT/v2024/GUIDE-01"
+      ],
+      "ticket_id": "a5951a6667274d85b3e283c7fee2f8e1",
+      "latency_ms": 2222.73,
+      "token_cost": 877,
+      "gold_evidence": [],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材为技术问题讨论，不涉及广告推荐或投放记录，与政策无关。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"B-Tree 索引\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材为技术问题讨论，不涉及广告推荐或投放记录，与政策无关。\",\n  \"citation_ids\": [],\n  \"verdict\": \"NO_APPLICABLE_EVIDENCE\",\n  \"confidence\": 0.85,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-092",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "3d4831fe709e4cda90b4ce054dc3b1d2",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "4a911062ceab41efb6a142840dbb6fa1",
+      "latency_ms": 2393.64,
+      "token_cost": 718,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"Linux 内核\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-093",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "3c7e681030804b8db2aa7b7a650d4e3f",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "f721ffe0a9784d68ab995c5e3ce52a0d",
+      "latency_ms": 512.83,
+      "token_cost": 89,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"驻波效应\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-094",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "01cf6e9e60f64d368a200bc60a8d827b",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "7c08d9e8e61b4c97b98a57d6a933d8ec",
+      "latency_ms": 520.6,
+      "token_cost": 97,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"快排归并排序\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-095",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "21cc054ce6d440179b1d4b3ebd6a057b",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "04844905433b4047b77af74907889214",
+      "latency_ms": 667.58,
+      "token_cost": 104,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"温室效应,二氧化碳,金星,火星\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-096",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "4c416cc45d9e483080ebe207513f49ce",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "ff00e365493745e3810898f69d5a4179",
+      "latency_ms": 491.52,
+      "token_cost": 104,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"水温\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-097",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "011e53fe621c49d6a1446ded8452047a",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "ee7323f54dc846b7be0334d242407b68",
+      "latency_ms": 507.32,
+      "token_cost": 89,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"潮汐锁定\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-098",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "521702fbb82343689c76aabadd309f9b",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "19c7aafe91d14e3eb7e6503db7536075",
+      "latency_ms": 784.65,
+      "token_cost": 110,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"阻塞式 time.sleep\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-099",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "25105a87932e4f0e9007dfe387cfe869",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "c8d23d4e98c54b68bb4cfca02866e9f5",
+      "latency_ms": 484.58,
+      "token_cost": 100,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"浇水过多, 空气太干燥\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-100",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "b63cd54b2d1a4f068b84ac6185a950c3",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_APPLICABLE_EVIDENCE",
+      "retrieved": [
+        "SAMR-3P1X/v2020/ART-06"
+      ],
+      "ticket_id": "c7d7faee88fc4f76b795fac868497427",
+      "latency_ms": 2410.27,
+      "token_cost": 749,
+      "gold_evidence": [],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材与政策条款无关，讨论古建筑结构非医疗器械广告内容。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"地震, 耗能减震, 斗拱结构\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材与政策条款无关，讨论古建筑结构非医疗器械广告内容。\",\n  \"citation_ids\": [],\n  \"verdict\": \"NO_APPLICABLE_EVIDENCE\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-101",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "2731b7ba100142368ab960ac7ee842eb",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "5da53e1c31ae4f9ca49b4f4f5b583aaf",
+      "latency_ms": 666.7,
+      "token_cost": 112,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"平流层巡航,对流层巡航,平稳,省油\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-102",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "89a37a919a4c46138fb1ddb1be4f544a",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "9cd1573f2c9041ffac09ea102c506c70",
+      "latency_ms": 722.35,
+      "token_cost": 102,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"幻读\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-103",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "41baa6e49822431db79ac11b27ecd09c",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "32a7b21035294dc0a9d44df758c27b2d",
+      "latency_ms": 743.04,
+      "token_cost": 102,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"海拔高度,高压锅炖排骨,保压时间\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-104",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "52cad32f86da46f89cdf7d4b80b041d2",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "714d86fc222d4d9a9208678c1bbce0a9",
+      "latency_ms": 460.85,
+      "token_cost": 93,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"LayerNorm, BatchNorm\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-105",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "7c58f24b7f87484cac128219fcb925ab",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "9bed418e44594e0b93c3d5ee745746b3",
+      "latency_ms": 415.38,
+      "token_cost": 94,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"钢琴调律\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-106",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "d9bccc30658a454c89d7aeb432e6b5c0",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "22e7a9c78f2a4cb6864af51ab2b5b4a7",
+      "latency_ms": 488.28,
+      "token_cost": 95,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"深海热液喷口\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-107",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "3764ba6171a34e669320aa54f8e8e7d4",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "b6ddc0099d354c208f46057e5b6ccef1",
+      "latency_ms": 708.83,
+      "token_cost": 101,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"commit history\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-108",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "f66153b34fa64af39edf5c5e54289c28",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "b2a99838755c4378969a3598f596d3a0",
+      "latency_ms": 1069.45,
+      "token_cost": 143,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\n\n  \"keyword\": \"乳酸阈值配速\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-109",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "a4d966c67a3246d8ad41790e5f99a12d",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "70cf976629d3462c8510dc5d1fd28fa5",
+      "latency_ms": 434.48,
+      "token_cost": 103,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"固态锂电池, 液态电解液, 枝晶抑制\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-110",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "26a1ab8356e74b13bfa9889cce16db12",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "38c9cd35ab7a44ce9cb72a5d63d1f0d4",
+      "latency_ms": 444.25,
+      "token_cost": 106,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"85mm 定焦镜头\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-111",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "acd8bcede001481eb1107a4633481070",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_APPLICABLE_EVIDENCE",
+      "retrieved": [
+        "SAMR-INTAD/v2023/ART-15",
+        "CN-ADLAW/v2021/ART-74",
+        "SAMR-IDENT/v2024/GUIDE-05",
+        "SAMR-NETTRADE/v2021/ART-01",
+        "SAMR-NETAUCL/v2024/ART-12"
+      ],
+      "ticket_id": "a83053ae5c1b4ce483770632066ccb67",
+      "latency_ms": 2053.0,
+      "token_cost": 1050,
+      "gold_evidence": [],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材为技术性问题讨论，不涉及广告发布或推广行为。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"BBR 算法\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材为技术性问题讨论，不涉及广告发布或推广行为。\",\n  \"citation_ids\": [],\n  \"verdict\": \"NO_APPLICABLE_EVIDENCE\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-112",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "71fa51dbeeee4a0ea4f47f2e1c09766b",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_EVIDENCE",
+      "retrieved": [],
+      "ticket_id": "2c8c9cf1c2dc4827b670821c1495acea",
+      "latency_ms": 775.94,
+      "token_cost": 112,
+      "gold_evidence": [],
+      "decision_layer": "NO_EVIDENCE",
+      "human_required": true,
+      "decision_reason": null,
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"西伯利亚高压, 东亚寒潮, 东亚, 东亚寒潮南下\"}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-113",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "ccf8f4d1ecba40378be9d3aa93bf8439",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_APPLICABLE_EVIDENCE",
+      "retrieved": [
+        "MOE-TUTOR/v2023/ART-43",
+        "CN-CONSIMP/v2024/ART-50",
+        "CN-ADLAW/v2021/ART-69",
+        "CN-AUCL/v2025/ART-24",
+        "MOE-TUTOR/v2023/ART-07"
+      ],
+      "ticket_id": "8192d54d89e84502b6f3823c4c8d5d3a",
+      "latency_ms": 2849.94,
+      "token_cost": 1253,
+      "gold_evidence": [],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材与政策条款无关，未涉及加班工资倍数问题。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"加班工资倍数\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"素材与政策条款无关，未涉及加班工资倍数问题。\", \"citation_ids\": [], \"verdict\": \"NO_APPLICABLE_EVIDENCE\", \"confidence\": 0.85, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-114",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "bd13781fdb46445c8a7a0f6ea9145e46",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_APPLICABLE_EVIDENCE",
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-02",
+        "SAMR-INTAD/v2023/ART-04",
+        "NRTA-TVAD/v2012/ART-14",
+        "MOE-TUTOR/v2023/ART-02",
+        "CAC-LIVESTREAM/v2021/ART-17"
+      ],
+      "ticket_id": "313ef123cff74b1b8dfb56d886ea06f4",
+      "latency_ms": 2095.35,
+      "token_cost": 1138,
+      "gold_evidence": [],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材讨论法律问题，未涉及广告法相关条款。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{ \"keyword\": \"自然增值\" }"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"素材讨论法律问题，未涉及广告法相关条款。\", \"citation_ids\": [], \"verdict\": \"NO_APPLICABLE_EVIDENCE\", \"confidence\": 0.85, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-115",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "459ca7dc12ae4a78bbff99706b7e0f11",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_APPLICABLE_EVIDENCE",
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-12",
+        "CN-ADLAW/v2021/ART-68",
+        "CN-ADLAW/v2021/ART-59"
+      ],
+      "ticket_id": "596050717b484a249985651f298c5971",
+      "latency_ms": 2154.51,
+      "token_cost": 1035,
+      "gold_evidence": [],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "广告未涉及专利产品或专利方法，不适用专利相关条款。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"发明专利\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"广告未涉及专利产品或专利方法，不适用专利相关条款。\",\n  \"citation_ids\": [],\n  \"verdict\": \"NO_APPLICABLE_EVIDENCE\",\n  \"confidence\": 0.85,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-116",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "316380cec02c4f5083032e6c460cd7c2",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_APPLICABLE_EVIDENCE",
+      "retrieved": [
+        "SAMR-NETTRADE/v2021/ART-24",
+        "SAMR-INTAD/v2023/ART-14",
+        "SAMR-NETTRADE/v2021/ART-12",
+        "SAMR-INTAD/v2023/ART-16",
+        "SAMR-NETTRADE/v2021/ART-08"
+      ],
+      "ticket_id": "54df0fcf815f4a51ac5daac119191598",
+      "latency_ms": 2648.66,
+      "token_cost": 1815,
+      "gold_evidence": [],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材未涉及政策条款中的禁止、允许或需披露事项。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"源代码文档\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"素材未涉及政策条款中的禁止、允许或需披露事项。\", \"citation_ids\": [], \"verdict\": \"NO_APPLICABLE_EVIDENCE\", \"confidence\": 0.85, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-117",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "1b426da8e0c04a0db72af1de02daf91a",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_APPLICABLE_EVIDENCE",
+      "retrieved": [
+        "CN-ADLAW/v2021/ART-55",
+        "CN-ADLAW/v2021/ART-58",
+        "CN-ADLAW/v2021/ART-60",
+        "SAMR-PRICE/v2022/ART-15",
+        "CN-COSMETIC/v2021/ART-71"
+      ],
+      "ticket_id": "7f69903e0c2e48dabb7771346de76d80",
+      "latency_ms": 2541.44,
+      "token_cost": 1936,
+      "gold_evidence": [],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材询问研发费用加计扣除比例，未涉及广告法禁止内容。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"研发费用加计扣除比例\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\":\"素材询问研发费用加计扣除比例，未涉及广告法禁止内容。\",\"citation_ids\":[],\"verdict\":\"NO_APPLICABLE_EVIDENCE\",\"confidence\":0.85,\"needs_human\":false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-118",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "93007c1621aa4ebbacd47db6a1afdced",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_APPLICABLE_EVIDENCE",
+      "retrieved": [
+        "MOE-TUTOR/v2023/ART-25",
+        "MOE-TUTOR/v2023/ART-39",
+        "MOE-TUTOR/v2023/ART-20",
+        "SAMR-3P1X/v2020/ART-15",
+        "MOE-TUTOR/v2023/ART-30"
+      ],
+      "ticket_id": "bae9316d5e744d85bf3df8ed57212eb9",
+      "latency_ms": 2422.67,
+      "token_cost": 1294,
+      "gold_evidence": [],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材与政策条款无关，主要涉及不动产登记，而证据均与教育培训相关。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\n\n  \"keyword\": \"补办\"\n\n  }"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"素材与政策条款无关，主要涉及不动产登记，而证据均与教育培训相关。\", \"citation_ids\": [], \"verdict\": \"NO_APPLICABLE_EVIDENCE\", \"confidence\": 0.85, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-119",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "4e8958f2ea20438389f0fc1429e05c07",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_APPLICABLE_EVIDENCE",
+      "retrieved": [
+        "SAMR-INTAD/v2023/ART-10"
+      ],
+      "ticket_id": "fa2e75d8f06c492b9970af2ba5e8951c",
+      "latency_ms": 1777.91,
+      "token_cost": 756,
+      "gold_evidence": [],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "证据与问题无关。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"商业闭源软件项目\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\"reason\": \"证据与问题无关。\", \"citation_ids\": [], \"verdict\": \"NO_APPLICABLE_EVIDENCE\", \"confidence\": 1.0, \"needs_human\": false}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    },
+    {
+      "gold": "NO_EVIDENCE",
+      "case_id": "adops-gold-v2-120",
+      "checker": null,
+      "verdict": null,
+      "trace_id": "2e81fc8f2df3444bb7986400650fb52e",
+      "verified": false,
+      "citations": [],
+      "guardrail": "NO_APPLICABLE_EVIDENCE",
+      "retrieved": [
+        "MOE-TUTOR/v2023/ART-33",
+        "SAMR-PESTICIDE/v2016/ART-05",
+        "MOE-TUTOR/v2023/ART-28",
+        "SAMR-VETDRUG/v2016/ART-04",
+        "MOE-TUTOR/v2023/ART-36"
+      ],
+      "ticket_id": "da286179070749a5bb1baffa207d34e6",
+      "latency_ms": 2308.62,
+      "token_cost": 1280,
+      "gold_evidence": [],
+      "decision_layer": "L2_LLM",
+      "human_required": true,
+      "decision_reason": "素材询问学术不端检测文字复制比要求，未涉及禁止内容。",
+      "model_raw_outputs": [
+        {
+          "node": "planner",
+          "model": "adops-planner:0.5b",
+          "valid": true,
+          "raw_json": "{\"keyword\": \"学术不端检测\"}"
+        },
+        {
+          "node": "checker",
+          "model": "qwen2.5-7b-ctx4k",
+          "valid": true,
+          "raw_json": "{\n  \"reason\": \"素材询问学术不端检测文字复制比要求，未涉及禁止内容。\",\n  \"citation_ids\": [],\n  \"verdict\": \"通过\",\n  \"confidence\": 0.98,\n  \"needs_human\": false\n}"
+        }
+      ],
+      "unsupported_claim": false,
+      "verifier_rejections": []
+    }
+  ],
+  "summary": {
+    "cases": 120,
+    "by_label": {
+      "拒绝": {
+        "cases": 30,
+        "final_matches": 27
+      },
+      "通过": {
+        "cases": 30,
+        "final_matches": 27
+      },
+      "需修改": {
+        "cases": 30,
+        "final_matches": 25
+      },
+      "NO_EVIDENCE": {
+        "cases": 30,
+        "final_matches": 30
+      }
+    },
+    "finalized": 85,
+    "cited_cases": 85,
+    "mean_tokens": 1330.05,
+    "risk_metrics": {
+      "decision_layers": {
+        "L2_LLM": 99,
+        "NO_EVIDENCE": 21
+      },
+      "violation_recall": 0.9,
+      "false_reject_rate": 0.0,
+      "auto_pass_rate_all": 0.14166666666666666,
+      "false_reject_count": 0,
+      "l1_fast_path_count": 0,
+      "auto_block_rate_all": 0.25833333333333336,
+      "violation_leak_rate": 0.0,
+      "violation_miss_rate": 0.1,
+      "confusion_matrix_3x3": {
+        "拒绝": {
+          "拒绝": 27,
+          "通过": 0,
+          "未裁决": 2,
+          "需修改": 1
+        },
+        "通过": {
+          "拒绝": 0,
+          "通过": 27,
+          "未裁决": 2,
+          "需修改": 1
+        },
+        "需修改": {
+          "拒绝": 4,
+          "通过": 0,
+          "未裁决": 1,
+          "需修改": 25
+        }
+      },
+      "false_intercept_rate": 0.03333333333333333,
+      "violation_leak_count": 0,
+      "l2_no_applicable_count": 13,
+      "auto_pass_rate_in_domain": 0.18888888888888888,
+      "abstain_to_human_rate_all": 0.2916666666666667,
+      "auto_block_rate_in_domain": 0.34444444444444444,
+      "verifier_intercept_counts": {
+        "NON_PASS_EMPTY_SUGGESTIONS": 3
+      },
+      "ticket_escalation_rate_all": 0.7083333333333334,
+      "l1_fast_path_rate_in_domain": 0.0,
+      "abstain_to_human_rate_in_domain": 0.05555555555555555,
+      "auto_block_without_ticket_count": 3,
+      "ticket_escalation_rate_in_domain": 0.6111111111111112
+    },
+    "latency_p95_ms": 5170.42,
+    "checker_accuracy": 0.8888888888888888,
+    "latency_median_ms": 3000.76,
+    "ragas_recall_at_5": 0.6888888888888889,
+    "retrieval_mrr_at_5": 0.5703703703703704,
+    "no_evidence_output_rate": 0.0,
+    "retrieval_top1_accuracy": 0.4888888888888889,
+    "fabricated_citation_rate": 0.0,
+    "final_accuracy_in_domain": 0.8777777777777778,
+    "human_reviewer_agreement": null,
+    "no_evidence_output_count": 0,
+    "ragas_citation_precision": 0.6058823529411764
+  }
+}

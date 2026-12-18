@@ -1,0 +1,332 @@
+{
+  "total_documents": 25,
+  "total_chunks": 880,
+  "included_sources": [
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "CN-ADLAW",
+      "version": "v2021",
+      "category": "general",
+      "effective_from": "2021-04-29",
+      "title": "中华人民共和国广告法（2021年修正）",
+      "issuer": "全国人民代表大会常务委员会",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 行政法/广告法(2021-04-29).md",
+      "output_file": "general/CN-ADLAW-v2021.md",
+      "chunks": 74
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "SAMR-INTAD",
+      "version": "v2023",
+      "category": "general",
+      "effective_from": "2023-05-01",
+      "title": "互联网广告管理办法（市场监管总局令第72号）",
+      "issuer": "国家市场监督管理总局",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 部门规章/市场监督管理总局/互联网广告管理办法(2023-02-25).md",
+      "output_file": "general/SAMR-INTAD-v2023.md",
+      "chunks": 32
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "CN-CONSIMP",
+      "version": "v2024",
+      "category": "general",
+      "effective_from": "2024-07-01",
+      "title": "中华人民共和国消费者权益保护法实施条例（国务院令第778号）",
+      "issuer": "国务院",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 行政法规/消费者权益保护法实施条例(2024-03-15).md",
+      "output_file": "general/CN-CONSIMP-v2024.md",
+      "chunks": 53
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "CN-AUCL",
+      "version": "v2025",
+      "category": "general",
+      "effective_from": "2025-10-15",
+      "title": "中华人民共和国反不正当竞争法（2025年修订）",
+      "issuer": "全国人民代表大会常务委员会",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 经济法/反不正当竞争法(2025-06-27).md",
+      "output_file": "general/CN-AUCL-v2025.md",
+      "chunks": 41
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "NRTA-TVAD",
+      "version": "v2012",
+      "category": "general",
+      "effective_from": "2012-01-01",
+      "title": "广播电视广告播出管理办法（广电总局令）",
+      "issuer": "国家广播电视总局",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 部门规章/国家广播电视总局/广播电视广告播出管理办法(2011-11-25).md",
+      "output_file": "general/NRTA-TVAD-v2012.md",
+      "chunks": 44
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "SAMR-3P1X",
+      "version": "v2020",
+      "category": "medical",
+      "effective_from": "2020-03-01",
+      "title": "药品、医疗器械、保健食品、特殊医学用途配方食品广告审查管理暂行办法（市场监管总局令第21号）",
+      "issuer": "国家市场监督管理总局",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 部门规章/市场监督管理总局/药品、医疗器械、保健食品、特殊医学用途配方食品广告审查管理暂行办法(2019-12-24).md",
+      "output_file": "medical/SAMR-3P1X-v2020.md",
+      "chunks": 34
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "SAMR-MEDAD",
+      "version": "v2007",
+      "category": "medical",
+      "effective_from": "2007-01-01",
+      "title": "医疗广告管理办法（工商总局、卫生部令第26号）",
+      "issuer": "国家市场监督管理总局/国家卫健委",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 部门规章/市场监督管理总局/医疗广告管理办法(2006-11-10).md",
+      "output_file": "medical/SAMR-MEDAD-v2007.md",
+      "chunks": 23
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "SAMR-DRUGNET",
+      "version": "v2022",
+      "category": "medical",
+      "effective_from": "2022-12-01",
+      "title": "药品网络销售监督管理办法（市场监管总局令第58号）",
+      "issuer": "国家市场监督管理总局",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 部门规章/市场监督管理总局/药品网络销售监督管理办法(2022-08-03).md",
+      "output_file": "medical/SAMR-DRUGNET-v2022.md",
+      "chunks": 42
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "SAMR-PRICE",
+      "version": "v2022",
+      "category": "retail",
+      "effective_from": "2022-07-01",
+      "title": "明码标价和禁止价格欺诈规定（市场监管总局令第56号）",
+      "issuer": "国家市场监督管理总局",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 部门规章/市场监督管理总局/明码标价和禁止价格欺诈规定(2022-04-14).md",
+      "output_file": "retail/SAMR-PRICE-v2022.md",
+      "chunks": 27
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "SAMR-PROMO",
+      "version": "v2020",
+      "category": "retail",
+      "effective_from": "2020-12-01",
+      "title": "规范促销行为暂行规定（市场监管总局令第32号）",
+      "issuer": "国家市场监督管理总局",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 部门规章/市场监督管理总局/规范促销行为暂行规定(2020-10-29).md",
+      "output_file": "retail/SAMR-PROMO-v2020.md",
+      "chunks": 31
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "SAMR-NETTRADE",
+      "version": "v2021",
+      "category": "retail",
+      "effective_from": "2021-05-01",
+      "title": "网络交易监督管理办法（市场监管总局令第37号）",
+      "issuer": "国家市场监督管理总局",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 部门规章/市场监督管理总局/网络交易监督管理办法(2021-03-15).md",
+      "output_file": "retail/SAMR-NETTRADE-v2021.md",
+      "chunks": 56
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "SAMR-NETAUCL",
+      "version": "v2024",
+      "category": "retail",
+      "effective_from": "2024-09-01",
+      "title": "网络反不正当竞争暂行规定（市场监管总局令第91号）",
+      "issuer": "国家市场监督管理总局",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 部门规章/市场监督管理总局/网络反不正当竞争暂行规定(2024-05-06).md",
+      "output_file": "retail/SAMR-NETAUCL-v2024.md",
+      "chunks": 43
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "CN-COSMETIC",
+      "version": "v2021",
+      "category": "beauty",
+      "effective_from": "2021-01-01",
+      "title": "化妆品监督管理条例（国务院令第727号）",
+      "issuer": "国务院",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 行政法规/化妆品监督管理条例(2020-06-16).md",
+      "output_file": "beauty/CN-COSMETIC-v2021.md",
+      "chunks": 80
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "NMPA-KIDCOS",
+      "version": "v2022",
+      "category": "beauty",
+      "effective_from": "2022-01-01",
+      "title": "儿童化妆品监督管理规定（国家药监局公告2021年第123号）",
+      "issuer": "国家药品监督管理局",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 部门规章/市场监督管理总局/儿童化妆品监督管理规定(2021-09-30).md",
+      "output_file": "beauty/NMPA-KIDCOS-v2022.md",
+      "chunks": 22
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "SAMR-FOODLBL",
+      "version": "v2025",
+      "category": "food",
+      "effective_from": "2027-03-16",
+      "title": "食品标识监督管理办法（市场监管总局令第100号）",
+      "issuer": "国家市场监督管理总局",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 部门规章/市场监督管理总局/食品标识监督管理办法(2025-03-14).md",
+      "output_file": "food/SAMR-FOODLBL-v2025.md",
+      "chunks": 54
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "MOE-TUTOR",
+      "version": "v2023",
+      "category": "education",
+      "effective_from": "2023-10-15",
+      "title": "校外培训行政处罚暂行办法（教育部令第53号）",
+      "issuer": "中华人民共和国教育部",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 部门规章/教育部/校外培训行政处罚暂行办法(2023-08-23).md",
+      "output_file": "education/MOE-TUTOR-v2023.md",
+      "chunks": 44
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "SAMR-REALEST",
+      "version": "v2016",
+      "category": "realestate",
+      "effective_from": "2016-02-01",
+      "title": "房地产广告发布规定（工商总局令第80号）",
+      "issuer": "国家市场监督管理总局",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 部门规章/市场监督管理总局/房地产广告发布规定(2015-12-24).md",
+      "output_file": "realestate/SAMR-REALEST-v2016.md",
+      "chunks": 22
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "NFRA-FINCONS",
+      "version": "v2023",
+      "category": "finance",
+      "effective_from": "2023-03-01",
+      "title": "银行保险机构消费者权益保护管理办法（银保监会令2022年第9号）",
+      "issuer": "国家金融监督管理总局",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 部门规章/国家金融监督管理总局/银行保险机构消费者权益保护管理办法(2022-12-26).md",
+      "output_file": "finance/NFRA-FINCONS-v2023.md",
+      "chunks": 57
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "SAMR-PESTICIDE",
+      "version": "v2016",
+      "category": "agriculture",
+      "effective_from": "2016-02-01",
+      "title": "农药广告审查发布标准（工商总局令第81号）",
+      "issuer": "国家市场监督管理总局",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 部门规章/市场监督管理总局/农药广告审查发布标准(2015-12-24).md",
+      "output_file": "agriculture/SAMR-PESTICIDE-v2016.md",
+      "chunks": 14
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "SAMR-VETDRUG",
+      "version": "v2016",
+      "category": "agriculture",
+      "effective_from": "2016-02-01",
+      "title": "兽药广告审查发布标准（工商总局令第82号）",
+      "issuer": "国家市场监督管理总局",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 部门规章/市场监督管理总局/兽药广告审查发布标准(2015-12-24).md",
+      "output_file": "agriculture/SAMR-VETDRUG-v2016.md",
+      "chunks": 13
+    },
+    {
+      "priority": "P1_SAMR_GUIDELINE",
+      "policy_code": "SAMR-IDENT",
+      "version": "v2024",
+      "category": "general",
+      "effective_from": "2024-08-22",
+      "title": "互联网广告可识别性执法指南（市场监管总局公告，2024年8月22日）",
+      "issuer": "国家市场监督管理总局",
+      "source_origin": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/ggjgs/art/2024/art_89824524f2804c5594e95408fbdf8602.html",
+      "output_file": "general/SAMR-IDENT-v2024.md",
+      "chunks": 16
+    },
+    {
+      "priority": "P1_SAMR_GUIDELINE",
+      "policy_code": "SAMR-MEDGUIDE",
+      "version": "v2025",
+      "category": "medical",
+      "effective_from": "2025-05-09",
+      "title": "医疗广告监管工作指南（市场监管总局公告，2025年5月9日）",
+      "issuer": "国家市场监督管理总局",
+      "source_origin": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/ggjgs/art/2025/art_cd56662cf13b4ad59eabfe31cb1122e1.html",
+      "output_file": "medical/SAMR-MEDGUIDE-v2025.md",
+      "chunks": 18
+    },
+    {
+      "priority": "P1_DEPARTMENTAL_RULE",
+      "policy_code": "CAC-LIVESTREAM",
+      "version": "v2021",
+      "category": "retail",
+      "effective_from": "2021-05-25",
+      "title": "网络直播营销管理办法（试行）（国信办发文〔2021〕3号）",
+      "issuer": "国家网信办、公安部、商务部、文化和旅游部、税务总局、市场监管总局、广电总局",
+      "source_origin": "https://zh.wikisource.org/wiki/%E7%BD%91%E7%BB%9C%E7%9B%B4%E6%92%AD%E8%90%A5%E9%94%80%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95%EF%BC%88%E8%AF%95%E8%A1%8C%EF%BC%89",
+      "output_file": "retail/CAC-LIVESTREAM-v2021.md",
+      "chunks": 30
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "CN-FOODSAFE",
+      "version": "v2021",
+      "category": "food",
+      "effective_from": "2021-04-29",
+      "title": "中华人民共和国食品安全法（2021年修正，食品标签及配方食品相关条款节选）",
+      "issuer": "全国人民代表大会常务委员会",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 行政法/食品安全法(2021-04-29).md",
+      "output_file": "food/CN-FOODSAFE-v2021.md",
+      "chunks": 5
+    },
+    {
+      "priority": "P1_STATUTE_OR_REGULATION",
+      "policy_code": "CN-FOODSAFE",
+      "version": "v2025",
+      "category": "food",
+      "effective_from": "2025-12-01",
+      "title": "中华人民共和国食品安全法（2025年修正，食品标签及配方食品相关条款节选）",
+      "issuer": "全国人民代表大会常务委员会",
+      "source_origin": "LawRefBook/Laws (mirror of flk.npc.gov.cn & SAMR): 行政法/食品安全法(2025-09-12).md",
+      "output_file": "food/CN-FOODSAFE-v2025.md",
+      "chunks": 5
+    }
+  ],
+  "abandoned_sources": [
+    {
+      "priority": "P2_PLATFORM_RULES",
+      "source": "巨量引擎广告审核规则中心 (https://ad.oceanengine.com/)",
+      "status": "abandoned",
+      "reason": "客户端 JS SPA 动态渲染且部分行业细则需登录态，静态抓取仅得 157 中文字符，按规则放弃不强绕。"
+    },
+    {
+      "priority": "P2_PLATFORM_RULES",
+      "source": "腾讯广告/微信广告帮助中心 (https://e.qq.com/ads/, https://support.e.qq.com/, https://ad.weixin.qq.com/)",
+      "status": "abandoned",
+      "reason": "Next.js/前端 SPA 渲染（support.e.qq.com 仅返回 RSC 脚本壳，0 静态条款），按规则放弃。"
+    },
+    {
+      "priority": "P1_SAMR_GUIDELINE_LEGACY",
+      "source": "2021版《医疗美容广告执法指南》旧目录 (http://gkml.samr.gov.cn/nsjg/ggjgs/202111/t20211102_336335.html)",
+      "status": "abandoned",
+      "reason": "旧目录返回 HTTP 502 Bad Gateway，且核心规范已被 2025-05-09 发布的《医疗广告监管工作指南》吸收替代。"
+    },
+    {
+      "priority": "P3_ENFORCEMENT_CASES",
+      "source": "市场监管总局及各省市监局公开违法广告行政处罚案例通报",
+      "status": "abandoned",
+      "reason": "分散在各省局新闻公告与非统一格式正文中、无结构化批量公开接口；Priority 1 国家法律法规与总局执法指南已稳定达到 600-900 条目标区间，按进度红线放弃抓取零散新闻页。"
+    }
+  ]
+}

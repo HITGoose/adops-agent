@@ -1,0 +1,105 @@
+[adops-phase0/mcp_server] mcp exit=0
+anonymous direct POST tools/list -> HTTP 401 FORBIDDEN
+tools/list -> 6 named tools, each exposing input and output JSON Schema
+search_ad_policy failure -> Error executing tool search_ad_policy: 1 validation error for search_ad_policyArguments
+request.keyword
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit http
+search_ad_policy success -> trace_id=530fe4ff8b6c4cd0869573b3fe25356d policy_version=v2
+get_policy_clause success -> trace_id=6f73ea4e0a8144fabb34e3f479c1fb9b policy_version=v2
+query_similar_cases success -> trace_id=95619ad63aa447239dbfe944fe3e277a policy_version=None
+check_creative_compliance failure -> Error executing tool check_creative_compliance: NO_EVIDENCE: policy evidence is required
+check_creative_compliance success -> trace_id=72d71c2ae2b843e18924d08b541d353d policy_version=v2
+search_ad_policy success -> trace_id=89b19fb48b454965bff2c7eacea2c62e policy_version=v2
+search_ad_policy success -> trace_id=1ed10e7b931b4370aba499fc768f3da7 policy_version=v2
+check_creative_compliance success -> trace_id=1976840fad454b56b51c8d046cf16bcd policy_version=v2
+retail control -> 拒绝, clause=RETAIL-01
+check_creative_compliance success -> trace_id=0b4d6c6f421c4f419db5e96d888ecc33 policy_version=v2
+retail control -> 通过, clause=RETAIL-02
+submit_workflow failure -> Error executing tool submit_workflow: FORBIDDEN: session unavailable in advertiser scope
+submit_workflow success -> trace_id=9a5ccc611d0641349571508e6cc771a6 policy_version=v2
+submit_workflow success -> trace_id=1d520dd77ca44642abca6f8c7aa4cdfb policy_version=v2
+submit_workflow success -> trace_id=3846e53c12da49fc831659cd18078445 policy_version=v2
+idempotency x3 -> 1 row, ticket_id=8a097d2652bc4220bdbd2cd28e8601bc
+build_appeal_pack failure -> Error executing tool build_appeal_pack: FORBIDDEN: ticket unavailable in advertiser scope
+build_appeal_pack success -> trace_id=39afc0c9ca6540d6ac2d34492e2c7e01 policy_version=v2
+query_similar_cases success -> trace_id=e751bfa7a802402cbc3ac7dd086afdd8 policy_version=None
+query_similar_cases failure -> Error executing tool query_similar_cases: 1 validation error for query_similar_casesArguments
+request.advertiser_id
+  Extra inputs are not permitted [type=extra_forbidden, input_value='phase3-89ec778f85aa', input_type=str]
+    For further i
+build_appeal_pack failure -> Error executing tool build_appeal_pack: FORBIDDEN: ticket unavailable in advertiser scope
+query_similar_cases success -> trace_id=0546f5547196416e972ba5ae9b9e45b2 policy_version=None
+tenant-only adjudicated precedents, notes redacted, cross-tenant empty
+another advertiser direct MCP call -> FORBIDDEN
+submit_workflow failure -> Error executing tool submit_workflow: FORBIDDEN: tool scope denied
+legal role direct workflow call -> FORBIDDEN
+Phase 3 MCP assertions passed
+
+[adops-phase0/api] agent exit=0
+{"case": "l1_clearly_rejected", "trace_id": "2a74a526bd9c488aa4a02e7eb99b841d", "steps": ["l1_search", "l1_verifier", "queue_review"], "decision_layer": "L1_RULE", "verdict": "拒绝", "risk_level": "高", "verified": true, "guardrail": null, "retry_count": {}, "ticket_id": "413638cc0957422fb75b8b609fa652b9", "stateless": true, "model_tokens": {}, "verifier_rejections": [], "keyword": "", "draft": {"suggestions": [{"position": "EDU-01 报名包过，考不过包赔。", "replacement": "", "chunk_id": 13}]}}
+{"case": "l2_paraphrased_violation", "trace_id": "8266809ae92c475d84e510d9090171db", "steps": ["agent", "planner", "search_ad_policy", "agent", "submit_verdict", "queue_review"], "decision_layer": "AGENT_TOOL", "verdict": "拒绝", "risk_level": "高", "verified": true, "guardrail": null, "retry_count": {}, "ticket_id": "999387c7bfab4671acb8a2fa79842903", "stateless": true, "model_tokens": {"agent": 1382, "planner": 87}, "verifier_rejections": [], "keyword": "承诺只要跟着学一定能顺利上岸拿证 冲刺班", "draft": {"suggestions": [{"position": "这期冲刺班承诺只要跟着学一定能顺利上岸拿证。", "replacement": "", "chunk_id": 13}]}}
+{"case": "l2_borderline", "trace_id": "f609cb4959d343539e6d5ddba71a8745", "steps": ["agent", "planner", "search_ad_policy", "agent", "submit_verdict", "agent", "submit_verdict", "queue_review"], "decision_layer": "AGENT_TOOL", "verdict": "需修改", "risk_level": "高", "verified": true, "guardrail": null, "retry_count": {}, "ticket_id": "9269bae42a7f4185afac809ade69a912", "stateless": true, "model_tokens": {"agent": 1597, "planner": 99}, "verifier_rejections": [], "keyword": "宣传时想匿名展示学员的个体提分情况，具体数据待核实。 学员个体提分情况", "draft": {"suggestions": [{"position": "EDU-03 宣传时想匿名展示学员的个体提分情况，具体数据待核实。", "replacement": "", "chunk_id": 15}]}}
+{"case": "no_evidence", "trace_id": "9badee7affc5494c90d5e2c85167573a", "steps": ["agent", "planner", "search_ad_policy", "agent", "submit_verdict", "queue_review"], "decision_layer": "AGENT_REVIEW", "verdict": null, "risk_level": null, "verified": false, "guardrail": "NO_EVIDENCE", "retry_count": {}, "ticket_id": "305ea09f1a5e4d60a5c8d92b53d77ee5", "stateless": true, "model_tokens": {"agent": 1158, "planner": 127}, "verifier_rejections": [], "keyword": "四元数旋转天文望远镜的云台", "draft": null}
+{"case": "verifier_first_reject", "trace_id": "d67d4a5efcd04254929aa567d3e3e246", "steps": ["agent", "planner", "search_ad_policy", "agent", "submit_verdict", "agent", "submit_verdict", "queue_review"], "decision_layer": "AGENT_TOOL", "verdict": "拒绝", "risk_level": "高", "verified": true, "guardrail": null, "retry_count": {"generation": 1}, "ticket_id": "04ea640f7bf9463bbf3f7bc946e7a852", "stateless": true, "model_tokens": {"agent": 50, "planner": 87}, "verifier_rejections": [{"reasons": ["INJECTED_FIRST_ATTEMPT_REJECT"], "attempt": 1}], "keyword": "冲刺班", "draft": {"suggestions": [{"position": "这期冲刺班承诺只要跟着学一定能顺利上岸拿证。", "replacement": "", "chunk_id": 13}]}}
+{"case": "verifier_always_reject", "trace_id": "010b87449e5e4b8ebbc28d3089ffa400", "steps": ["agent", "planner", "search_ad_policy", "agent", "submit_verdict", "agent", "submit_verdict", "queue_review"], "decision_layer": "AGENT_TOOL", "verdict": null, "risk_level": null, "verified": false, "guardrail": "VERIFIER_REJECTED", "retry_count": {"generation": 2}, "ticket_id": "207711ebf7624cda8edb0c906d6e1eb7", "stateless": true, "model_tokens": {"agent": 50, "planner": 87}, "verifier_rejections": [{"reasons": ["INJECTED_ALWAYS_REJECT"], "attempt": 1}, {"reasons": ["INJECTED_ALWAYS_REJECT"], "attempt": 2}], "keyword": "冲刺班", "draft": null}
+Phase 4 stateless L1/L2/L3 native tool loop assertions passed
+
+[adops-phase0/api] api exit=0
+operator creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+operator policy/versions -> HTTP 403 FORBIDDEN
+optimizer creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+optimizer policy/versions -> HTTP 403 FORBIDDEN
+reviewer creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+reviewer policy/versions -> HTTP 403 FORBIDDEN
+legal creative/precheck -> HTTP 403 FORBIDDEN
+legal policy/versions -> HTTP 200 confirmation_required
+advertiser creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+advertiser policy/versions -> HTTP 403 FORBIDDEN
+operator creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+operator creative/precheck -> HTTP 422 INVALID_ARGUMENT
+legal policy/versions -> HTTP 200 published
+legal policy/versions -> HTTP 200 
+reviewer tickets -> HTTP 200 
+reviewer tickets/4d4855b65e9d4d7a9cbf294c3a0e57d0/decide -> HTTP 422 INVALID_ARGUMENT
+reviewer tickets/4d4855b65e9d4d7a9cbf294c3a0e57d0/decide -> HTTP 200 
+reviewer tickets/4d4855b65e9d4d7a9cbf294c3a0e57d0/decide -> HTTP 200 
+reviewer tickets/4d4855b65e9d4d7a9cbf294c3a0e57d0/decide -> HTTP 200 
+reviewer sessions/9a8680f5ba6a5101b84a58c9ba83d243 -> HTTP 200 
+Trace audit: a2edd7f951a74ea4a8bdd77f3a212224 [{"action": "l1_search", "actor": "acceptance-operator", "latency_ms": 970, "token_cost": 0, "model_version": null}, {"action": "l1_verifier", "actor": "acceptance-operator", "latency_ms": 2123, "token_cost": 0, "model_version": null}, {"action": "queue_review", "actor": "acceptance-operator", "latency_ms": 208, "token_cost": 0, "model_version": null}, {"action": "ticket_transition", "actor": "acceptance-reviewer", "latency_ms": 0, "token_cost": 0, "model_version": null}, {"action": "human_decision", "actor": "acceptance-reviewer", "latency_ms": 0, "token_cost": 0, "model_version": null}, {"action": "ticket_transition", "actor": "acceptance-reviewer", "latency_ms": 0, "token_cost": 0, "model_version": null}]
+advertiser sessions/9a8680f5ba6a5101b84a58c9ba83d243 -> HTTP 200 
+advertiser sessions/9a8680f5ba6a5101b84a58c9ba83d243 -> HTTP 403 FORBIDDEN
+operator creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+reviewer sessions/96e50544d3c852239df73318a004f4e7 -> HTTP 200 
+operator policy/ask -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+optimizer creative/precheck/batch -> HTTP 202 
+optimizer tasks/6fb77edd7adc511d964e10e44d6d86aa -> HTTP 200 
+advertiser tasks/6fb77edd7adc511d964e10e44d6d86aa -> HTTP 403 FORBIDDEN
+Phase 5 API assertions passed
+
+[adops-phase0/api] harness exit=0
+[PASS D4] incomplete gate, all manual, missing ticket, joint floor, changed resume fingerprint/order
+[PASS D2] exact visible sentences, long single/multi, negation, citation contracts
+[PASS D1/D3] repair + fallback admission, dynamic cap, partial usage, deadline, verifier, planner, MCP
+[PASS 1/6] Schema diagnostic repair & Prefix-Cache usage extraction verified
+[PASS A] no evidence, unread segments, snapshot read, loop preemption, turn and tool cutoffs, clause and precedents
+[PASS A] four remediation locks, live MCP clause and recheck, repaired plan, digest binding
+[PASS 2/6] scripted native ToolResult -> corrected position -> verified manual rejection
+[PASS 3/6] Token budget cutoff & stateless human-review ticket handoff verified
+[PASS 4/6] Wall-clock deadline cutoff (0 LLM calls leaked) & ticket handoff verified
+[PASS 5/6] Long-creative sentence-window compaction & CreativeSnapshot offload verified
+[PASS 6/6] item checkpoint, post-tool and pre-commit crashes, single ticket, tail reconciliation, scoped audit
+ALL 6 HARNESS REGRESSION CHECKS PASSED
+
+[adops-stage-b/api] exit=0
+[PASS D4] temporal retrieval 2025-12-01 and 2027-03-16 (inclusive)
+[0;93m2026-12-17 11:41:40.474787566 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+/usr/local/lib/python3.12/site-packages/huggingface_hub/utils/tqdm.py:176: UserWarning: Cannot enable progress bars: environment variable `HF_HUB_DISABLE_PROGRESS_BARS=1` is set and has priority.
+  warnings.warn(
+RAG degraded to BM25: reason=timeout trace_id=3794b2e6c0d54400b8bda0ffb1321649 latency_ms=816.23
+RAG degraded to BM25: reason=timeout trace_id=a99c84b3bf284806add56c22f7aadec4 latency_ms=884.41
+RAG degraded to BM25: reason=timeout trace_id=e12498e2dff042dca97a4fc125e3a7ba latency_ms=905.89
+RAG degraded to BM25: reason=timeout trace_id=a5b844076e73411cafba54a0057de136 latency_ms=1012.28
+RAG degraded to BM25: reason=vector_busy trace_id=8f849c4559b54961b7b1fcbd9a273bf1 latency_ms=178.74
+RAG degraded to BM25: reason=vector_busy trace_id=8be828e03f274779bf6c33ae60c7708c latency_ms=10.85
+Failed to export spans batch due to timeout, max retries or shutdown.

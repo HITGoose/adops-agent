@@ -1,0 +1,202 @@
+name: adops
+
+x-policy-services: &policy-environment
+  MYSQL_DATABASE: ${MYSQL_DATABASE:?set MYSQL_DATABASE in .env}
+  MYSQL_USER: ${MYSQL_USER:?set MYSQL_USER in .env}
+  MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+  POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+  POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+  VECTOR_BACKEND: ${VECTOR_BACKEND:?set VECTOR_BACKEND in .env}
+  MILVUS_URI: ${MILVUS_URI:-}
+  MILVUS_TOKEN: ${MILVUS_TOKEN:-}
+  MILVUS_COLLECTION: ${MILVUS_COLLECTION:-adops_policy_embedding}
+  RAG_TIMEOUT_MS: ${RAG_TIMEOUT_MS:?set RAG_TIMEOUT_MS in .env}
+  RAG_MIN_VECTOR_SIMILARITY: ${RAG_MIN_VECTOR_SIMILARITY:?set RAG_MIN_VECTOR_SIMILARITY in .env}
+  RAG_MIN_BM25_SCORE: ${RAG_MIN_BM25_SCORE:?set RAG_MIN_BM25_SCORE in .env}
+  RAG_MIN_TERM_COVERAGE: ${RAG_MIN_TERM_COVERAGE:?set RAG_MIN_TERM_COVERAGE in .env}
+  LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL:-}
+  LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+  LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+  HF_HOME: /tmp/adops-embeddings/hf
+  HF_HUB_DISABLE_PROGRESS_BARS: '1'
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?set MYSQL_DATABASE in .env}
+      MYSQL_USER: ${MYSQL_USER:?set MYSQL_USER in .env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$${MYSQL_PASSWORD}" mysql --protocol=TCP --host=127.0.0.1
+          --user="$${MYSQL_USER}" --database="$${MYSQL_DATABASE}" --execute='SELECT 1'
+      interval: 5s
+      timeout: 5s
+      start_period: 30s
+      retries: 15
+
+  redis:
+    image: redis:7.4-alpine
+    command: [redis-server, --appendonly, 'yes']
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  pgvector:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgvector_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          PGPASSWORD="$${POSTGRES_PASSWORD}" psql --host=127.0.0.1
+          --username="$${POSTGRES_USER}" --dbname="$${POSTGRES_DB}"
+          --no-align --tuples-only --set=ON_ERROR_STOP=1
+          --command="SELECT 1 FROM pg_available_extensions WHERE name = 'vector'"
+          | grep -qx 1
+      interval: 5s
+      timeout: 5s
+      start_period: 20s
+      retries: 15
+
+  api:
+    build: ./backend
+    environment:
+      <<: *policy-environment
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_SMALL_BASE_URL: ${LLM_SMALL_BASE_URL:-}
+      LLM_SMALL_MODEL: ${LLM_SMALL_MODEL:-}
+      LLM_JSON_MODE: ${LLM_JSON_MODE:-}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:?set LLM_TIMEOUT_SECONDS in .env}
+      RAG_MIN_TOP1_SCORE: ${RAG_MIN_TOP1_SCORE:-0.25}
+      MCP_SERVER_URL: ${MCP_SERVER_URL:-http://mcp_server:8001/mcp}
+      CONFIDENCE_THRESHOLD: ${CONFIDENCE_THRESHOLD:?set CONFIDENCE_THRESHOLD in .env}
+      JWT_SECRET: ${JWT_SECRET:-}
+      API_RATE_PER_MINUTE: ${API_RATE_PER_MINUTE:?set API_RATE_PER_MINUTE in .env}
+      API_REDIS_URL: ${CELERY_BROKER_URL:?set CELERY_BROKER_URL in .env}
+      CELERY_BROKER_URL: ${CELERY_BROKER_URL:?set CELERY_BROKER_URL in .env}
+    volumes:
+      - ./data/policies:/srv/adops/data/policies:ro
+      - ./data/policies_real:/srv/adops/data/policies_real:ro
+      - ./data/eval:/srv/adops/data/eval:ro
+      - ./scripts:/srv/adops/scripts:ro
+      - embedding_cache:/tmp/adops-embeddings
+      - creative_snapshots:/srv/adops/snapshots
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      pgvector:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:${API_PORT:-8000}:8000'
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  worker:
+    build: ./backend
+    command: [celery, -A, app.tasks.worker, worker, --loglevel=INFO, --concurrency=1, '--hostname=adops-worker@%h']
+    environment:
+      <<: *policy-environment
+      CELERY_BROKER_URL: ${CELERY_BROKER_URL:?set CELERY_BROKER_URL in .env}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_SMALL_BASE_URL: ${LLM_SMALL_BASE_URL:-}
+      LLM_SMALL_MODEL: ${LLM_SMALL_MODEL:-}
+      LLM_JSON_MODE: ${LLM_JSON_MODE:-}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:?set LLM_TIMEOUT_SECONDS in .env}
+      RAG_MIN_TOP1_SCORE: ${RAG_MIN_TOP1_SCORE:-0.25}
+      CONFIDENCE_THRESHOLD: ${CONFIDENCE_THRESHOLD:?set CONFIDENCE_THRESHOLD in .env}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+    volumes:
+      - embedding_cache:/tmp/adops-embeddings
+      - creative_snapshots:/srv/adops/snapshots:ro
+      - ./data/eval:/srv/adops/data/eval:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+      pgvector:
+        condition: service_healthy
+      mcp_server:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          celery -A app.tasks.worker inspect --timeout=3
+          --destination="adops-worker@$$(hostname)" ping
+      interval: 10s
+      timeout: 7s
+      start_period: 15s
+      retries: 8
+
+  mcp_server:
+    build:
+      context: ./mcp_server
+      additional_contexts:
+        backend: service:api
+    environment:
+      <<: *policy-environment
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      MCP_TIMEOUT_SECONDS: ${MCP_TIMEOUT_SECONDS:?set MCP_TIMEOUT_SECONDS in .env}
+      MCP_RATE_PER_MINUTE: ${MCP_RATE_PER_MINUTE:?set MCP_RATE_PER_MINUTE in .env}
+      MCP_REDIS_URL: ${CELERY_BROKER_URL:?set CELERY_BROKER_URL in .env}
+    volumes:
+      - embedding_cache:/tmp/adops-embeddings
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      pgvector:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8001/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:${FRONTEND_PORT:-8080}:80'
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1/']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  mysql_data:
+  pgvector_data:
+  embedding_cache:
+  redis_data:
+  creative_snapshots:

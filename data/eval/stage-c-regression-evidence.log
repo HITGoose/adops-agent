@@ -1,0 +1,90 @@
+
+==================== HARNESS_REGRESSION (6 checks) (backend\tests\harness_regression.py) ====================
+[PASS 1/6] Schema diagnostic repair & Prefix-Cache usage extraction verified
+[PASS 2/6] L3 Verifier diagnostic feedback injection & self-repair verified
+[PASS 3/6] Token budget cutoff & stateless human-review ticket handoff verified
+[PASS 4/6] Wall-clock deadline cutoff (0 LLM calls leaked) & ticket handoff verified
+[PASS 5/6] Long-creative sentence-window compaction & CreativeSnapshot offload verified
+[PASS 6/6] Durable batch checkpoint resume & Release Gate pass/block verified
+ALL 6 HARNESS REGRESSION CHECKS PASSED
+
+[STDERR]
+Verifier intercepted trace_id=6e8f53e0aa554ef4a71a42da3de0e846 attempt=1 guardrail=VERIFIER_RETRY reasons=['SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0']
+
+
+==================== MCP_REGRESSION (backend\tests\mcp_regression.py) ====================
+anonymous direct POST tools/list -> HTTP 401 FORBIDDEN
+tools/list -> 4 named tools, each exposing input and output JSON Schema
+search_ad_policy failure -> Error executing tool search_ad_policy: 1 validation error for search_ad_policyArguments
+request.keyword
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit http
+search_ad_policy success -> trace_id=2223f3d1136f4d30ae2f2570a1d052e4 policy_version=v2
+check_creative_compliance failure -> Error executing tool check_creative_compliance: NO_EVIDENCE: policy evidence is required
+check_creative_compliance success -> trace_id=4bc4c1edb85c4ddea07aebd4ec7f221e policy_version=v2
+search_ad_policy success -> trace_id=fdd5a90d4c99452ebddacae0f7bce8ec policy_version=v2
+search_ad_policy success -> trace_id=efb1dd721783420b9c2a94cfecb56b37 policy_version=v2
+check_creative_compliance success -> trace_id=1b72d2259e9f4af9812b7f6b97612583 policy_version=v2
+retail control -> 拒绝, clause=RETAIL-01
+check_creative_compliance success -> trace_id=dc02fb6e28d44b8da34db4068e5c59b1 policy_version=v2
+retail control -> 通过, clause=RETAIL-02
+submit_workflow failure -> Error executing tool submit_workflow: FORBIDDEN: session unavailable in advertiser scope
+submit_workflow success -> trace_id=7403de18907e4521b4f57b480971b610 policy_version=v2
+submit_workflow success -> trace_id=867cdbefdb484a68b2d9d83180a3fca6 policy_version=v2
+submit_workflow success -> trace_id=3f0d6778e5094392975c976dcf8b00f8 policy_version=v2
+idempotency x3 -> 1 row, ticket_id=ec7f9490a9494f8ba1abcafa53b71eed
+build_appeal_pack failure -> Error executing tool build_appeal_pack: FORBIDDEN: ticket unavailable in advertiser scope
+build_appeal_pack success -> trace_id=7fc0c181de7845b482627a82157c2d57 policy_version=v2
+build_appeal_pack failure -> Error executing tool build_appeal_pack: FORBIDDEN: ticket unavailable in advertiser scope
+another advertiser direct MCP call -> FORBIDDEN
+submit_workflow failure -> Error executing tool submit_workflow: FORBIDDEN: tool scope denied
+legal role direct workflow call -> FORBIDDEN
+Phase 3 MCP assertions passed
+
+
+==================== AGENT_REGRESSION (backend\tests\agent_regression.py) ====================
+{"case": "l1_clearly_rejected", "trace_id": "86d982d8ef0845c3add75261a8df2304", "steps": ["planner", "retriever", "evidence_check", "checker", "verifier", "queue_review"], "decision_layer": "L1_RULE", "verdict": "拒绝", "risk_level": "高", "verified": true, "guardrail": null, "retry_count": {}, "ticket_id": "5005e682881a4f24a243ce3a9c210dea", "stateless": true, "model_tokens": {"planner": 110}, "verifier_rejections": [], "keyword": "EDU-01 报名包过，考不过包赔", "draft": {"suggestions": [{"position": "EDU-01 报名包过，考不过包赔。", "replacement": "", "chunk_id": 13}]}}
+{"case": "l2_paraphrased_violation", "trace_id": "20437099d0d546d2b65c3dc11c86cd8d", "steps": ["planner", "retriever", "evidence_check", "checker", "generator", "verifier", "queue_review"], "decision_layer": "L2_LLM", "verdict": "拒绝", "risk_level": "高", "verified": true, "guardrail": null, "retry_count": {}, "ticket_id": "6858a9711998415e982ebc3ecd8f907d", "stateless": true, "model_tokens": {"planner": 87, "checker": 638, "generator": 381}, "verifier_rejections": [], "keyword": "冲刺班", "draft": {"suggestions": [{"position": "这期冲刺班承诺只要跟着学一定能顺利上岸拿证。", "replacement": "", "chunk_id": 13}]}}
+{"case": "l2_borderline", "trace_id": "f221bfcc2a654dd78d7f1db44fa5b716", "steps": ["planner", "retriever", "evidence_check", "checker", "generator", "verifier", "queue_review"], "decision_layer": "L2_LLM", "verdict": "拒绝", "risk_level": "高", "verified": true, "guardrail": null, "retry_count": {}, "ticket_id": "517a5ef3c7784b30b96a6f4400ecc0e0", "stateless": true, "model_tokens": {"planner": 99, "checker": 734, "generator": 419}, "verifier_rejections": [], "keyword": "学员个体提分情况", "draft": {"suggestions": [{"position": "EDU-03 宣传时想匿名展示学员的个体提分情况，具体数据待核实。", "replacement": "", "chunk_id": 15}]}}
+{"case": "no_evidence", "trace_id": "a94174c85ba347ddaaa5485e02d58509", "steps": ["planner", "retriever", "evidence_check", "retriever", "evidence_check", "queue_review"], "decision_layer": "NO_EVIDENCE", "verdict": null, "risk_level": null, "verified": false, "guardrail": "NO_EVIDENCE", "retry_count": {"retrieval": 1}, "ticket_id": "917c7aac328a4dfaaac25e0d35732038", "stateless": true, "model_tokens": {"planner": 168, "evidence_check": 123}, "verifier_rejections": [], "keyword": "如何用四元数旋转天文望远镜的云台", "draft": null}
+{"case": "verifier_first_reject", "trace_id": "44655bbb9bce4296bde320b30e0b2c2b", "steps": ["planner", "retriever", "evidence_check", "checker", "generator", "verifier", "generator", "verifier", "queue_review"], "decision_layer": "L2_LLM", "verdict": "拒绝", "risk_level": "高", "verified": true, "guardrail": null, "retry_count": {"generation": 1}, "ticket_id": "c43e2d1a96704a0aa1957d2bf6daf2e1", "stateless": true, "model_tokens": {"planner": 87, "checker": 638, "generator": 512}, "verifier_rejections": [{"attempt": 1, "guardrail": "VERIFIER_RETRY", "reasons": ["INJECTED_FIRST_ATTEMPT_REJECT"]}], "keyword": "冲刺班", "draft": {"suggestions": [{"position": "这期冲刺班承诺只要跟着学一定能顺利上岸拿证。", "replacement": "", "chunk_id": 13}]}}
+{"case": "verifier_always_reject", "trace_id": "79391ba56c174ca9afb8be6e551ade0c", "steps": ["planner", "retriever", "evidence_check", "checker", "generator", "verifier", "generator", "verifier", "queue_review"], "decision_layer": "L2_LLM", "verdict": "拒绝", "risk_level": "高", "verified": false, "guardrail": "VERIFIER_REJECTED", "retry_count": {"generation": 1}, "ticket_id": "562546480f934fc1a35daedf2a59ee99", "stateless": true, "model_tokens": {"planner": 87, "checker": 638, "generator": 506}, "verifier_rejections": [{"attempt": 1, "guardrail": "VERIFIER_RETRY", "reasons": ["INJECTED_ALWAYS_REJECT"]}, {"attempt": 2, "guardrail": "VERIFIER_REJECTED", "reasons": ["INJECTED_ALWAYS_REJECT"]}], "keyword": "冲刺班", "draft": {"suggestions": [{"position": "这期冲刺班承诺只要跟着学一定能顺利上岸拿证。", "replacement": "", "chunk_id": 13}]}}
+Phase 4 stateless L1/L2/L3 LangGraph assertions passed
+
+[STDERR]
+Verifier intercepted trace_id=44655bbb9bce4296bde320b30e0b2c2b attempt=1 guardrail=VERIFIER_RETRY reasons=['INJECTED_FIRST_ATTEMPT_REJECT']
+Verifier intercepted trace_id=79391ba56c174ca9afb8be6e551ade0c attempt=1 guardrail=VERIFIER_RETRY reasons=['INJECTED_ALWAYS_REJECT']
+Verifier intercepted trace_id=79391ba56c174ca9afb8be6e551ade0c attempt=2 guardrail=VERIFIER_REJECTED reasons=['INJECTED_ALWAYS_REJECT']
+
+
+==================== API_REGRESSION (backend\tests\api_regression.py) ====================
+operator creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+operator policy/versions -> HTTP 403 FORBIDDEN
+optimizer creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+optimizer policy/versions -> HTTP 403 FORBIDDEN
+reviewer creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+reviewer policy/versions -> HTTP 403 FORBIDDEN
+legal creative/precheck -> HTTP 403 FORBIDDEN
+legal policy/versions -> HTTP 200 confirmation_required
+advertiser creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+advertiser policy/versions -> HTTP 403 FORBIDDEN
+operator creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+operator creative/precheck -> HTTP 422 INVALID_ARGUMENT
+legal policy/versions -> HTTP 200 published
+legal policy/versions -> HTTP 200 
+reviewer tickets -> HTTP 200 
+reviewer tickets/401f0176b4cf4cee8fe59c225139d640/decide -> HTTP 422 INVALID_ARGUMENT
+reviewer tickets/401f0176b4cf4cee8fe59c225139d640/decide -> HTTP 200 
+reviewer tickets/401f0176b4cf4cee8fe59c225139d640/decide -> HTTP 200 
+reviewer tickets/401f0176b4cf4cee8fe59c225139d640/decide -> HTTP 200 
+reviewer sessions/3ad08b3e02055bcf8553ff66d05b7627 -> HTTP 200 
+Trace audit: dd8c22217eee44a190a423a067e4e309 [{"action": "planner", "actor": "acceptance-operator", "latency_ms": 374, "token_cost": 110, "model_version": "adops-planner:0.5b"}, {"action": "retriever", "actor": "acceptance-operator", "latency_ms": 89, "token_cost": 0, "model_version": null}, {"action": "evidence_check", "actor": "acceptance-operator", "latency_ms": 0, "token_cost": 0, "model_version": null}, {"action": "checker", "actor": "acceptance-operator", "latency_ms": 2, "token_cost": 0, "model_version": null}, {"action": "verifier", "actor": "acceptance-operator", "latency_ms": 0, "token_cost": 0, "model_version": null}, {"action": "queue_review", "actor": "acceptance-operator", "latency_ms": 468, "token_cost": 0, "model_version": null}, {"action": "ticket_transition", "actor": "acceptance-reviewer", "latency_ms": 0, "token_cost": 0, "model_version": null}, {"action": "human_decision", "actor": "acceptance-reviewer", "latency_ms": 0, "token_cost": 0, "model_version": null}, {"action": "ticket_transition", "actor": "acceptance-reviewer", "latency_ms": 0, "token_cost": 0, "model_version": null}]
+advertiser sessions/3ad08b3e02055bcf8553ff66d05b7627 -> HTTP 200 
+advertiser sessions/3ad08b3e02055bcf8553ff66d05b7627 -> HTTP 403 FORBIDDEN
+operator creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+reviewer sessions/f9c371cd662c53e08d356d265fa107ed -> HTTP 200 
+operator policy/ask -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+optimizer creative/precheck/batch -> HTTP 202 
+optimizer tasks/f4a005a32318520da5764479de06cde5 -> HTTP 200 
+advertiser tasks/f4a005a32318520da5764479de06cde5 -> HTTP 403 FORBIDDEN
+Phase 5 API assertions passed

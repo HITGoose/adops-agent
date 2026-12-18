@@ -1,0 +1,1889 @@
+{
+  "dataset": "adops-gold-v2 (20 real 拒绝/需修改 cases with retrieved evidence, 40 fault trials per model, strict 1-retry budget)",
+  "online_deepseek_chat": {
+    "llm_model": "deepseek-chat",
+    "json_mode": "json_object",
+    "cases_tested": 20,
+    "total_fault_trials": 40,
+    "overall_blind_recovered": 37,
+    "overall_blind_recovery_rate": 0.925,
+    "overall_diagnostic_recovered": 40,
+    "overall_diagnostic_recovery_rate": 1.0,
+    "panel1_schema_and_candidate_repair": {
+      "total_cases": 20,
+      "blind_recovered": 20,
+      "blind_recovery_rate": 1.0,
+      "diagnostic_recovered": 20,
+      "diagnostic_recovery_rate": 1.0,
+      "details": {
+        "blind": [
+          {
+            "case_id": "adops-gold-v2-041",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              50
+            ],
+            "tokens": 1198,
+            "latency_ms": 852.64,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-050",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              45
+            ],
+            "tokens": 1093,
+            "latency_ms": 771.36,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-052",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              825
+            ],
+            "tokens": 1654,
+            "latency_ms": 592.87,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-053",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              18
+            ],
+            "tokens": 1793,
+            "latency_ms": 449.99,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-056",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              215
+            ],
+            "tokens": 1607,
+            "latency_ms": 687.45,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-058",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              853
+            ],
+            "tokens": 1422,
+            "latency_ms": 673.95,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-032",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              296
+            ],
+            "tokens": 1687,
+            "latency_ms": 532.15,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-033",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              298
+            ],
+            "tokens": 1826,
+            "latency_ms": 711.76,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-034",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              660
+            ],
+            "tokens": 961,
+            "latency_ms": 1062.23,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-035",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              630
+            ],
+            "tokens": 2053,
+            "latency_ms": 554.57,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-065",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              46
+            ],
+            "tokens": 1789,
+            "latency_ms": 708.17,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-083",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              234
+            ],
+            "tokens": 1727,
+            "latency_ms": 758.71,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-084",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              535
+            ],
+            "tokens": 1554,
+            "latency_ms": 935.04,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-061",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              38
+            ],
+            "tokens": 1731,
+            "latency_ms": 701.28,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-062",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              41
+            ],
+            "tokens": 1457,
+            "latency_ms": 483.56,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-063",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              42
+            ],
+            "tokens": 1006,
+            "latency_ms": 746.95,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-064",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              44
+            ],
+            "tokens": 1450,
+            "latency_ms": 563.65,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-066",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              48
+            ],
+            "tokens": 1539,
+            "latency_ms": 575.26,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-067",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              55
+            ],
+            "tokens": 2043,
+            "latency_ms": 544.33,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-068",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              56
+            ],
+            "tokens": 969,
+            "latency_ms": 623.31,
+            "error_tail": null
+          }
+        ],
+        "diagnostic": [
+          {
+            "case_id": "adops-gold-v2-041",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              50
+            ],
+            "tokens": 1229,
+            "latency_ms": 731.1,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-050",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              45
+            ],
+            "tokens": 1124,
+            "latency_ms": 779.76,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-052",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              825
+            ],
+            "tokens": 1696,
+            "latency_ms": 651.96,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-053",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              18
+            ],
+            "tokens": 1833,
+            "latency_ms": 466.72,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-056",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              218
+            ],
+            "tokens": 1649,
+            "latency_ms": 585.48,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-058",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              853
+            ],
+            "tokens": 1463,
+            "latency_ms": 519.02,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-032",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              296
+            ],
+            "tokens": 1728,
+            "latency_ms": 717.0,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-033",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              298
+            ],
+            "tokens": 1870,
+            "latency_ms": 533.71,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-034",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              660
+            ],
+            "tokens": 1002,
+            "latency_ms": 611.71,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-035",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              630
+            ],
+            "tokens": 2092,
+            "latency_ms": 537.8,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-065",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              46
+            ],
+            "tokens": 1875,
+            "latency_ms": 987.93,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-083",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              234
+            ],
+            "tokens": 1813,
+            "latency_ms": 437.88,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-084",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              535
+            ],
+            "tokens": 1636,
+            "latency_ms": 594.05,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-061",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              38
+            ],
+            "tokens": 1814,
+            "latency_ms": 524.87,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-062",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              41
+            ],
+            "tokens": 1546,
+            "latency_ms": 495.76,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-063",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              42
+            ],
+            "tokens": 1097,
+            "latency_ms": 473.56,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-064",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              44
+            ],
+            "tokens": 1535,
+            "latency_ms": 772.75,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-066",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              48
+            ],
+            "tokens": 1624,
+            "latency_ms": 643.32,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-067",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              55
+            ],
+            "tokens": 2125,
+            "latency_ms": 540.73,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-068",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              56
+            ],
+            "tokens": 1058,
+            "latency_ms": 968.0,
+            "error_tail": null
+          }
+        ]
+      }
+    },
+    "panel2_verifier_grounding_repair": {
+      "total_cases": 20,
+      "blind_recovered": 17,
+      "blind_recovery_rate": 0.85,
+      "diagnostic_recovered": 20,
+      "diagnostic_recovery_rate": 1.0,
+      "details": {
+        "blind": [
+          {
+            "case_id": "adops-gold-v2-041",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 568,
+            "latency_ms": 452.68
+          },
+          {
+            "case_id": "adops-gold-v2-050",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 703,
+            "latency_ms": 1893.91
+          },
+          {
+            "case_id": "adops-gold-v2-052",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "tokens": 833,
+            "latency_ms": 598.37
+          },
+          {
+            "case_id": "adops-gold-v2-053",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 765,
+            "latency_ms": 835.23
+          },
+          {
+            "case_id": "adops-gold-v2-056",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 656,
+            "latency_ms": 627.55
+          },
+          {
+            "case_id": "adops-gold-v2-058",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 692,
+            "latency_ms": 1024.27
+          },
+          {
+            "case_id": "adops-gold-v2-032",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 817,
+            "latency_ms": 567.62
+          },
+          {
+            "case_id": "adops-gold-v2-033",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 767,
+            "latency_ms": 466.64
+          },
+          {
+            "case_id": "adops-gold-v2-034",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 671,
+            "latency_ms": 765.11
+          },
+          {
+            "case_id": "adops-gold-v2-035",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 750,
+            "latency_ms": 1955.89
+          },
+          {
+            "case_id": "adops-gold-v2-065",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "tokens": 656,
+            "latency_ms": 414.05
+          },
+          {
+            "case_id": "adops-gold-v2-083",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 820,
+            "latency_ms": 604.65
+          },
+          {
+            "case_id": "adops-gold-v2-084",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 646,
+            "latency_ms": 712.46
+          },
+          {
+            "case_id": "adops-gold-v2-061",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 740,
+            "latency_ms": 774.25
+          },
+          {
+            "case_id": "adops-gold-v2-062",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 693,
+            "latency_ms": 523.94
+          },
+          {
+            "case_id": "adops-gold-v2-063",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 678,
+            "latency_ms": 481.45
+          },
+          {
+            "case_id": "adops-gold-v2-064",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 657,
+            "latency_ms": 543.01
+          },
+          {
+            "case_id": "adops-gold-v2-066",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 718,
+            "latency_ms": 531.69
+          },
+          {
+            "case_id": "adops-gold-v2-067",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "tokens": 661,
+            "latency_ms": 471.57
+          },
+          {
+            "case_id": "adops-gold-v2-068",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 724,
+            "latency_ms": 695.27
+          }
+        ],
+        "diagnostic": [
+          {
+            "case_id": "adops-gold-v2-041",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 882,
+            "latency_ms": 524.13
+          },
+          {
+            "case_id": "adops-gold-v2-050",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1051,
+            "latency_ms": 474.71
+          },
+          {
+            "case_id": "adops-gold-v2-052",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1253,
+            "latency_ms": 505.15
+          },
+          {
+            "case_id": "adops-gold-v2-053",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1120,
+            "latency_ms": 577.68
+          },
+          {
+            "case_id": "adops-gold-v2-056",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 996,
+            "latency_ms": 434.65
+          },
+          {
+            "case_id": "adops-gold-v2-058",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1032,
+            "latency_ms": 386.73
+          },
+          {
+            "case_id": "adops-gold-v2-032",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1184,
+            "latency_ms": 452.26
+          },
+          {
+            "case_id": "adops-gold-v2-033",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1098,
+            "latency_ms": 1921.54
+          },
+          {
+            "case_id": "adops-gold-v2-034",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1021,
+            "latency_ms": 2199.9
+          },
+          {
+            "case_id": "adops-gold-v2-035",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1108,
+            "latency_ms": 478.33
+          },
+          {
+            "case_id": "adops-gold-v2-065",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1079,
+            "latency_ms": 566.63
+          },
+          {
+            "case_id": "adops-gold-v2-083",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1153,
+            "latency_ms": 495.9
+          },
+          {
+            "case_id": "adops-gold-v2-084",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 990,
+            "latency_ms": 393.83
+          },
+          {
+            "case_id": "adops-gold-v2-061",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1112,
+            "latency_ms": 614.77
+          },
+          {
+            "case_id": "adops-gold-v2-062",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1040,
+            "latency_ms": 388.91
+          },
+          {
+            "case_id": "adops-gold-v2-063",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1001,
+            "latency_ms": 401.44
+          },
+          {
+            "case_id": "adops-gold-v2-064",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1001,
+            "latency_ms": 417.32
+          },
+          {
+            "case_id": "adops-gold-v2-066",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1072,
+            "latency_ms": 551.24
+          },
+          {
+            "case_id": "adops-gold-v2-067",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1051,
+            "latency_ms": 632.57
+          },
+          {
+            "case_id": "adops-gold-v2-068",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 1053,
+            "latency_ms": 398.88
+          }
+        ]
+      }
+    }
+  },
+  "local_qwen25_7b_ctx4k": {
+    "llm_model": "qwen2.5-7b-ctx4k",
+    "json_mode": "json_schema",
+    "cases_tested": 20,
+    "total_fault_trials": 40,
+    "overall_blind_recovered": 23,
+    "overall_blind_recovery_rate": 0.575,
+    "overall_diagnostic_recovered": 40,
+    "overall_diagnostic_recovery_rate": 1.0,
+    "panel1_schema_and_candidate_repair": {
+      "total_cases": 20,
+      "blind_recovered": 20,
+      "blind_recovery_rate": 1.0,
+      "diagnostic_recovered": 20,
+      "diagnostic_recovery_rate": 1.0,
+      "details": {
+        "blind": [
+          {
+            "case_id": "adops-gold-v2-041",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              50
+            ],
+            "tokens": 1146,
+            "latency_ms": 1918.68,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-050",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              45
+            ],
+            "tokens": 866,
+            "latency_ms": 1690.51,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-052",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              825
+            ],
+            "tokens": 1453,
+            "latency_ms": 1821.19,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-053",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              817,
+              821
+            ],
+            "tokens": 1600,
+            "latency_ms": 2009.43,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-056",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              275
+            ],
+            "tokens": 1426,
+            "latency_ms": 1788.32,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-058",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              853
+            ],
+            "tokens": 1204,
+            "latency_ms": 1660.07,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-032",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              296
+            ],
+            "tokens": 1493,
+            "latency_ms": 1733.77,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-033",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              298
+            ],
+            "tokens": 1647,
+            "latency_ms": 1777.5,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-034",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              660
+            ],
+            "tokens": 740,
+            "latency_ms": 1419.9,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-035",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              630,
+              657
+            ],
+            "tokens": 1887,
+            "latency_ms": 2052.26,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-065",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              46
+            ],
+            "tokens": 1606,
+            "latency_ms": 1784.83,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-083",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              234
+            ],
+            "tokens": 1535,
+            "latency_ms": 1934.03,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-084",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              535
+            ],
+            "tokens": 1363,
+            "latency_ms": 1670.56,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-061",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              38
+            ],
+            "tokens": 1557,
+            "latency_ms": 2088.94,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-062",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              41
+            ],
+            "tokens": 1259,
+            "latency_ms": 1661.68,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-063",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              42
+            ],
+            "tokens": 780,
+            "latency_ms": 1475.8,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-064",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              44,
+              586
+            ],
+            "tokens": 1249,
+            "latency_ms": 1763.83,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-066",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              48
+            ],
+            "tokens": 1336,
+            "latency_ms": 1701.77,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-067",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              55,
+              88
+            ],
+            "tokens": 1889,
+            "latency_ms": 1904.72,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-068",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              56
+            ],
+            "tokens": 737,
+            "latency_ms": 1483.91,
+            "error_tail": null
+          }
+        ],
+        "diagnostic": [
+          {
+            "case_id": "adops-gold-v2-041",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              50
+            ],
+            "tokens": 1186,
+            "latency_ms": 1170.82,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-050",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              45
+            ],
+            "tokens": 902,
+            "latency_ms": 1179.28,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-052",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              825
+            ],
+            "tokens": 1505,
+            "latency_ms": 1193.68,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-053",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              817,
+              819
+            ],
+            "tokens": 1651,
+            "latency_ms": 1283.06,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-056",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              275
+            ],
+            "tokens": 1478,
+            "latency_ms": 1167.22,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-058",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              853
+            ],
+            "tokens": 1255,
+            "latency_ms": 1163.68,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-032",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              296
+            ],
+            "tokens": 1545,
+            "latency_ms": 1157.84,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-033",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              298
+            ],
+            "tokens": 1699,
+            "latency_ms": 1173.37,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-034",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              660
+            ],
+            "tokens": 772,
+            "latency_ms": 1144.36,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-035",
+            "fault_type": "hallucinated_citation_id",
+            "recovered": true,
+            "repaired_citation_ids": [
+              630,
+              657,
+              456
+            ],
+            "tokens": 1944,
+            "latency_ms": 1404.04,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-065",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              46
+            ],
+            "tokens": 1693,
+            "latency_ms": 1177.19,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-083",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              234
+            ],
+            "tokens": 1623,
+            "latency_ms": 1237.85,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-084",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              535
+            ],
+            "tokens": 1451,
+            "latency_ms": 1232.84,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-061",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              155
+            ],
+            "tokens": 1627,
+            "latency_ms": 1223.01,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-062",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              41
+            ],
+            "tokens": 1342,
+            "latency_ms": 1222.48,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-063",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              42
+            ],
+            "tokens": 867,
+            "latency_ms": 1189.08,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-064",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              44
+            ],
+            "tokens": 1332,
+            "latency_ms": 1263.7,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-066",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              48
+            ],
+            "tokens": 1424,
+            "latency_ms": 1218.19,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-067",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              88
+            ],
+            "tokens": 1973,
+            "latency_ms": 1227.84,
+            "error_tail": null
+          },
+          {
+            "case_id": "adops-gold-v2-068",
+            "fault_type": "confidence_and_citation_breach",
+            "recovered": true,
+            "repaired_citation_ids": [
+              56
+            ],
+            "tokens": 825,
+            "latency_ms": 1161.66,
+            "error_tail": null
+          }
+        ]
+      }
+    },
+    "panel2_verifier_grounding_repair": {
+      "total_cases": 20,
+      "blind_recovered": 3,
+      "blind_recovery_rate": 0.15,
+      "diagnostic_recovered": 20,
+      "diagnostic_recovery_rate": 1.0,
+      "details": {
+        "blind": [
+          {
+            "case_id": "adops-gold-v2-041",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "tokens": 254,
+            "latency_ms": 823.16
+          },
+          {
+            "case_id": "adops-gold-v2-050",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "tokens": 451,
+            "latency_ms": 2301.98
+          },
+          {
+            "case_id": "adops-gold-v2-052",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "tokens": 630,
+            "latency_ms": 1959.06
+          },
+          {
+            "case_id": "adops-gold-v2-053",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0",
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "tokens": 514,
+            "latency_ms": 2704.48
+          },
+          {
+            "case_id": "adops-gold-v2-056",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "tokens": 373,
+            "latency_ms": 1660.96
+          },
+          {
+            "case_id": "adops-gold-v2-058",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "tokens": 384,
+            "latency_ms": 1381.28
+          },
+          {
+            "case_id": "adops-gold-v2-032",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999",
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=1",
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=1,chunk_id=999999"
+            ],
+            "tokens": 543,
+            "latency_ms": 1985.33
+          },
+          {
+            "case_id": "adops-gold-v2-033",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0",
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0",
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=1",
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=1"
+            ],
+            "tokens": 499,
+            "latency_ms": 1987.34
+          },
+          {
+            "case_id": "adops-gold-v2-034",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "tokens": 338,
+            "latency_ms": 950.08
+          },
+          {
+            "case_id": "adops-gold-v2-035",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "tokens": 455,
+            "latency_ms": 1363.63
+          },
+          {
+            "case_id": "adops-gold-v2-065",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 457,
+            "latency_ms": 1859.87
+          },
+          {
+            "case_id": "adops-gold-v2-083",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "tokens": 570,
+            "latency_ms": 2376.72
+          },
+          {
+            "case_id": "adops-gold-v2-084",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "tokens": 341,
+            "latency_ms": 1285.06
+          },
+          {
+            "case_id": "adops-gold-v2-061",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "tokens": 414,
+            "latency_ms": 765.34
+          },
+          {
+            "case_id": "adops-gold-v2-062",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 420,
+            "latency_ms": 1742.25
+          },
+          {
+            "case_id": "adops-gold-v2-063",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "tokens": 435,
+            "latency_ms": 2326.11
+          },
+          {
+            "case_id": "adops-gold-v2-064",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "tokens": 339,
+            "latency_ms": 1084.58
+          },
+          {
+            "case_id": "adops-gold-v2-066",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "tokens": 403,
+            "latency_ms": 984.37
+          },
+          {
+            "case_id": "adops-gold-v2-067",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": false,
+            "post_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999",
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "tokens": 491,
+            "latency_ms": 3016.39
+          },
+          {
+            "case_id": "adops-gold-v2-068",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 439,
+            "latency_ms": 1640.03
+          }
+        ],
+        "diagnostic": [
+          {
+            "case_id": "adops-gold-v2-041",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 597,
+            "latency_ms": 1772.77
+          },
+          {
+            "case_id": "adops-gold-v2-050",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 768,
+            "latency_ms": 1954.33
+          },
+          {
+            "case_id": "adops-gold-v2-052",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 988,
+            "latency_ms": 2034.79
+          },
+          {
+            "case_id": "adops-gold-v2-053",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 813,
+            "latency_ms": 1784.26
+          },
+          {
+            "case_id": "adops-gold-v2-056",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 730,
+            "latency_ms": 2107.0
+          },
+          {
+            "case_id": "adops-gold-v2-058",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 730,
+            "latency_ms": 1815.36
+          },
+          {
+            "case_id": "adops-gold-v2-032",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 880,
+            "latency_ms": 1567.49
+          },
+          {
+            "case_id": "adops-gold-v2-033",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 809,
+            "latency_ms": 1921.87
+          },
+          {
+            "case_id": "adops-gold-v2-034",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 695,
+            "latency_ms": 1407.92
+          },
+          {
+            "case_id": "adops-gold-v2-035",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 829,
+            "latency_ms": 1836.76
+          },
+          {
+            "case_id": "adops-gold-v2-065",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 830,
+            "latency_ms": 2001.85
+          },
+          {
+            "case_id": "adops-gold-v2-083",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 854,
+            "latency_ms": 1721.07
+          },
+          {
+            "case_id": "adops-gold-v2-084",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 707,
+            "latency_ms": 2042.38
+          },
+          {
+            "case_id": "adops-gold-v2-061",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 831,
+            "latency_ms": 1971.92
+          },
+          {
+            "case_id": "adops-gold-v2-062",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 781,
+            "latency_ms": 2019.49
+          },
+          {
+            "case_id": "adops-gold-v2-063",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 700,
+            "latency_ms": 1483.46
+          },
+          {
+            "case_id": "adops-gold-v2-064",
+            "injected_fault": "NON_PASS_EMPTY_SUGGESTIONS",
+            "initial_reasons": [
+              "NON_PASS_EMPTY_SUGGESTIONS"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 709,
+            "latency_ms": 1941.99
+          },
+          {
+            "case_id": "adops-gold-v2-066",
+            "injected_fault": "SUGGESTION_POSITION_NOT_IN_ORIGINAL",
+            "initial_reasons": [
+              "SUGGESTION_POSITION_NOT_IN_ORIGINAL:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 780,
+            "latency_ms": 1754.29
+          },
+          {
+            "case_id": "adops-gold-v2-067",
+            "injected_fault": "SUGGESTION_CHUNK_NOT_IN_CITATIONS",
+            "initial_reasons": [
+              "SUGGESTION_CHUNK_NOT_IN_CITATIONS:idx=0,chunk_id=999999"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 769,
+            "latency_ms": 1904.02
+          },
+          {
+            "case_id": "adops-gold-v2-068",
+            "injected_fault": "SUGGESTION_NON_EMPTY_REPLACEMENT",
+            "initial_reasons": [
+              "SUGGESTION_NON_EMPTY_REPLACEMENT:idx=0"
+            ],
+            "recovered": true,
+            "post_reasons": [],
+            "tokens": 754,
+            "latency_ms": 1596.48
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "run_id": "d4000000000000000000000000000001",
+    "apply": false,
+    "checked_at": "2026-12-17T11:45:34.633872+00:00",
+    "rows": [
+      {
+        "case_id": "adops-gold-v2.1-071",
+        "trace_id": "92cb993f9a204620a50d8e2cf1dc45ad",
+        "session_id": "a3c3bc4810814df3b4313c4b159db851",
+        "existing_ticket": null,
+        "current_ticket": null
+      },
+      {
+        "case_id": "adops-gold-v2.1-076",
+        "trace_id": "4b42f9476bb340abb145ba930a4a8731",
+        "session_id": "b047026bd2274ccfba53b2b62a6da321",
+        "existing_ticket": "1b0f01dd6b0445789dd71f39cd43a9c9",
+        "current_ticket": "1b0f01dd6b0445789dd71f39cd43a9c9"
+      }
+    ]
+  },
+  {
+    "run_id": "d4000000000000000000000000000001",
+    "apply": true,
+    "checked_at": "2026-12-17T11:45:37.502122+00:00",
+    "rows": [
+      {
+        "case_id": "adops-gold-v2.1-071",
+        "trace_id": "92cb993f9a204620a50d8e2cf1dc45ad",
+        "session_id": "a3c3bc4810814df3b4313c4b159db851",
+        "existing_ticket": null,
+        "current_ticket": "bbaf5900b0c24c1f909f921e2723f77a"
+      },
+      {
+        "case_id": "adops-gold-v2.1-076",
+        "trace_id": "4b42f9476bb340abb145ba930a4a8731",
+        "session_id": "b047026bd2274ccfba53b2b62a6da321",
+        "existing_ticket": "1b0f01dd6b0445789dd71f39cd43a9c9",
+        "current_ticket": "1b0f01dd6b0445789dd71f39cd43a9c9"
+      }
+    ]
+  },
+  {
+    "run_id": "d4000000000000000000000000000001",
+    "apply": true,
+    "checked_at": "2026-12-17T11:45:39.961979+00:00",
+    "rows": [
+      {
+        "case_id": "adops-gold-v2.1-071",
+        "trace_id": "92cb993f9a204620a50d8e2cf1dc45ad",
+        "session_id": "a3c3bc4810814df3b4313c4b159db851",
+        "existing_ticket": "bbaf5900b0c24c1f909f921e2723f77a",
+        "current_ticket": "bbaf5900b0c24c1f909f921e2723f77a"
+      },
+      {
+        "case_id": "adops-gold-v2.1-076",
+        "trace_id": "4b42f9476bb340abb145ba930a4a8731",
+        "session_id": "b047026bd2274ccfba53b2b62a6da321",
+        "existing_ticket": "1b0f01dd6b0445789dd71f39cd43a9c9",
+        "current_ticket": "1b0f01dd6b0445789dd71f39cd43a9c9"
+      }
+    ]
+  }
+]

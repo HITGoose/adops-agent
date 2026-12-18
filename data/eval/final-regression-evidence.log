@@ -1,0 +1,84 @@
+=== MCP Regression (mcp_server: backend/tests/mcp_regression.py) [exit=0] ===
+anonymous direct POST tools/list -> HTTP 401 FORBIDDEN
+tools/list -> 4 named tools, each exposing input and output JSON Schema
+search_ad_policy failure -> Error executing tool search_ad_policy: 1 validation error for search_ad_policyArguments
+request.keyword
+  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]
+    For further information visit http
+search_ad_policy success -> trace_id=cecf92cdcb7c45098e210f3a24931072 policy_version=v2
+check_creative_compliance failure -> Error executing tool check_creative_compliance: NO_EVIDENCE: policy evidence is required
+check_creative_compliance success -> trace_id=87d99095d287422ca7cc5417cbae74c1 policy_version=v2
+search_ad_policy success -> trace_id=7aa20ca7ce8d458b96548c9995f34b7f policy_version=v2
+search_ad_policy success -> trace_id=9a5348a3fef6410f851671d67157b642 policy_version=v2
+check_creative_compliance success -> trace_id=0e56fe8abe314ad293337abdab1b1d3d policy_version=v2
+retail control -> 拒绝, clause=RETAIL-01
+check_creative_compliance success -> trace_id=8147c1e7665c4907b93d3ea0a5fa049e policy_version=v2
+retail control -> 通过, clause=RETAIL-02
+submit_workflow failure -> Error executing tool submit_workflow: FORBIDDEN: session unavailable in advertiser scope
+submit_workflow success -> trace_id=3d61d090515a42dda23181a2906c6c4b policy_version=v2
+submit_workflow success -> trace_id=46ce07ec6a224fba91e568d7f7c3d40b policy_version=v2
+submit_workflow success -> trace_id=b38606a843184534be9c03acb7ce7eda policy_version=v2
+idempotency x3 -> 1 row, ticket_id=a1627837c33142bbaa527c28178a28c0
+build_appeal_pack failure -> Error executing tool build_appeal_pack: FORBIDDEN: ticket unavailable in advertiser scope
+build_appeal_pack success -> trace_id=3b1404e578fa49c5b41ff8e31a6eda4b policy_version=v2
+build_appeal_pack failure -> Error executing tool build_appeal_pack: FORBIDDEN: ticket unavailable in advertiser scope
+another advertiser direct MCP call -> FORBIDDEN
+submit_workflow failure -> Error executing tool submit_workflow: FORBIDDEN: tool scope denied
+legal role direct workflow call -> FORBIDDEN
+Phase 3 MCP assertions passed
+
+=== Agent Regression (api: backend/tests/agent_regression.py) [exit=0] ===
+{"case": "l1_clearly_rejected", "trace_id": "7f5adb1d700a40c6877f48d7399b7409", "steps": ["planner", "retriever", "evidence_check", "checker", "verifier", "queue_review"], "decision_layer": "L1_RULE", "verdict": "拒绝", "risk_level": "高", "verified": true, "guardrail": null, "retry_count": {}, "ticket_id": "e685d51f1ddf4c6287176040d14806dd", "stateless": true, "model_tokens": {"planner": 110}, "verifier_rejections": [], "keyword": "EDU-01 报名包过，考不过包赔", "draft": {"suggestions": [{"position": "EDU-01 报名包过，考不过包赔。", "replacement": "", "chunk_id": 13}]}}
+{"case": "l2_paraphrased_violation", "trace_id": "1cd3bdd518d54185a535e6b23003c484", "steps": ["planner", "retriever", "evidence_check", "checker", "generator", "verifier", "queue_review"], "decision_layer": "L2_LLM", "verdict": "拒绝", "risk_level": "高", "verified": true, "guardrail": null, "retry_count": {}, "ticket_id": "5d06d8cbfbc345139fd13038bcd0c5f4", "stateless": true, "model_tokens": {"planner": 87, "checker": 618, "generator": 260}, "verifier_rejections": [], "keyword": "冲刺班", "draft": {"suggestions": [{"position": "这期冲刺班承诺只要跟着学一定能顺利上岸拿证。", "replacement": "", "chunk_id": 13}]}}
+{"case": "l2_borderline", "trace_id": "a131472859fc4d53aeb8bef1ba6696d0", "steps": ["planner", "retriever", "evidence_check", "checker", "generator", "verifier", "generator", "verifier", "queue_review"], "decision_layer": "L2_LLM", "verdict": "拒绝", "risk_level": "高", "verified": true, "guardrail": null, "retry_count": {"generation": 1}, "ticket_id": "3af33a9224fb416ebb2420aa9713cec4", "stateless": true, "model_tokens": {"planner": 99, "checker": 710, "generator": 290}, "verifier_rejections": [{"attempt": 1, "guardrail": "VERIFIER_RETRY", "reasons": ["NON_PASS_EMPTY_SUGGESTIONS"]}], "keyword": "学员个体提分情况", "draft": {"suggestions": [{"position": "EDU-03 宣传时想匿名展示学员的个体提分情况，具体数据待核实。", "replacement": "", "chunk_id": 15}]}}
+{"case": "no_evidence", "trace_id": "bc334e35612246cd9c1f4c9232fae277", "steps": ["planner", "retriever", "evidence_check", "retriever", "evidence_check", "queue_review"], "decision_layer": "NO_EVIDENCE", "verdict": null, "risk_level": null, "verified": false, "guardrail": "NO_EVIDENCE", "retry_count": {"retrieval": 1}, "ticket_id": "0d21a4940faa465f8873a77b895fc564", "stateless": true, "model_tokens": {"planner": 168, "evidence_check": 121}, "verifier_rejections": [], "keyword": "四元数旋转", "draft": null}
+{"case": "verifier_first_reject", "trace_id": "d68aa5c731f9456d9971d3fa7ca771e5", "steps": ["planner", "retriever", "evidence_check", "checker", "generator", "verifier", "generator", "verifier", "queue_review"], "decision_layer": "L2_LLM", "verdict": "拒绝", "risk_level": "高", "verified": true, "guardrail": null, "retry_count": {"generation": 1}, "ticket_id": "6071a04842884a9abe364fe402b38924", "stateless": true, "model_tokens": {"planner": 87, "checker": 628, "generator": 261}, "verifier_rejections": [{"attempt": 1, "guardrail": "VERIFIER_RETRY", "reasons": ["INJECTED_FIRST_ATTEMPT_REJECT"]}], "keyword": "冲刺班", "draft": {"suggestions": [{"position": "这期冲刺班承诺只要跟着学一定能顺利上岸拿证。", "replacement": "", "chunk_id": 13}]}}
+{"case": "verifier_always_reject", "trace_id": "3eae8f749d3d400e9064724e7b2fbd27", "steps": ["planner", "retriever", "evidence_check", "checker", "generator", "verifier", "generator", "verifier", "queue_review"], "decision_layer": "L2_LLM", "verdict": "拒绝", "risk_level": "高", "verified": false, "guardrail": "VERIFIER_REJECTED", "retry_count": {"generation": 1}, "ticket_id": "bfbc978280544b1692e1d1b55426d5b2", "stateless": true, "model_tokens": {"planner": 87, "checker": 618, "generator": 261}, "verifier_rejections": [{"attempt": 1, "guardrail": "VERIFIER_RETRY", "reasons": ["INJECTED_ALWAYS_REJECT"]}, {"attempt": 2, "guardrail": "VERIFIER_REJECTED", "reasons": ["INJECTED_ALWAYS_REJECT"]}], "keyword": "冲刺班", "draft": {"suggestions": [{"position": "这期冲刺班承诺只要跟着学一定能顺利上岸拿证。", "replacement": "", "chunk_id": 13}]}}
+Phase 4 stateless L1/L2/L3 LangGraph assertions passed
+[stderr]
+Verifier intercepted trace_id=a131472859fc4d53aeb8bef1ba6696d0 attempt=1 guardrail=VERIFIER_RETRY reasons=['NON_PASS_EMPTY_SUGGESTIONS']
+Verifier intercepted trace_id=d68aa5c731f9456d9971d3fa7ca771e5 attempt=1 guardrail=VERIFIER_RETRY reasons=['INJECTED_FIRST_ATTEMPT_REJECT']
+Verifier intercepted trace_id=3eae8f749d3d400e9064724e7b2fbd27 attempt=1 guardrail=VERIFIER_RETRY reasons=['INJECTED_ALWAYS_REJECT']
+Verifier intercepted trace_id=3eae8f749d3d400e9064724e7b2fbd27 attempt=2 guardrail=VERIFIER_REJECTED reasons=['INJECTED_ALWAYS_REJECT']
+
+=== API Regression (api: backend/tests/api_regression.py) [exit=0] ===
+operator creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+operator policy/versions -> HTTP 403 FORBIDDEN
+optimizer creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+optimizer policy/versions -> HTTP 403 FORBIDDEN
+reviewer creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+reviewer policy/versions -> HTTP 403 FORBIDDEN
+legal creative/precheck -> HTTP 403 FORBIDDEN
+legal policy/versions -> HTTP 200 confirmation_required
+advertiser creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+advertiser policy/versions -> HTTP 403 FORBIDDEN
+operator creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+operator creative/precheck -> HTTP 422 INVALID_ARGUMENT
+legal policy/versions -> HTTP 200 published
+legal policy/versions -> HTTP 200 
+reviewer tickets -> HTTP 200 
+reviewer tickets/25351f22abf04216957654b0ca2f0558/decide -> HTTP 422 INVALID_ARGUMENT
+reviewer tickets/25351f22abf04216957654b0ca2f0558/decide -> HTTP 200 
+reviewer tickets/25351f22abf04216957654b0ca2f0558/decide -> HTTP 200 
+reviewer tickets/25351f22abf04216957654b0ca2f0558/decide -> HTTP 200 
+reviewer sessions/d87211b5b0545cf1aeb5cb31b94ee17f -> HTTP 200 
+Trace audit: 92e81d1b237442198e905d0c849e8fed [{"action": "planner", "actor": "acceptance-operator", "latency_ms": 461, "token_cost": 110, "model_version": "adops-planner:0.5b"}, {"action": "retriever", "actor": "acceptance-operator", "latency_ms": 392, "token_cost": 0, "model_version": null}, {"action": "evidence_check", "actor": "acceptance-operator", "latency_ms": 0, "token_cost": 0, "model_version": null}, {"action": "checker", "actor": "acceptance-operator", "latency_ms": 1, "token_cost": 0, "model_version": null}, {"action": "verifier", "actor": "acceptance-operator", "latency_ms": 0, "token_cost": 0, "model_version": null}, {"action": "queue_review", "actor": "acceptance-operator", "latency_ms": 86, "token_cost": 0, "model_version": null}, {"action": "ticket_transition", "actor": "acceptance-reviewer", "latency_ms": 0, "token_cost": 0, "model_version": null}, {"action": "human_decision", "actor": "acceptance-reviewer", "latency_ms": 0, "token_cost": 0, "model_version": null}, {"action": "ticket_transition", "actor": "acceptance-reviewer", "latency_ms": 0, "token_cost": 0, "model_version": null}]
+advertiser sessions/d87211b5b0545cf1aeb5cb31b94ee17f -> HTTP 200 
+advertiser sessions/d87211b5b0545cf1aeb5cb31b94ee17f -> HTTP 403 FORBIDDEN
+operator creative/precheck -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+reviewer sessions/1e73737ae02e5c14b5728235235a624b -> HTTP 200 
+operator policy/ask -> HTTP 200, SSE ['progress', 'evidence', 'conclusion']
+optimizer creative/precheck/batch -> HTTP 202 
+optimizer tasks/d8cfbb81c3765cfa87ed536e339b529a -> HTTP 200 
+advertiser tasks/d8cfbb81c3765cfa87ed536e339b529a -> HTTP 403 FORBIDDEN
+Phase 5 API assertions passed
+
+=== 7-Service Health Status (adops-phase0) ===
+NAME                        STATUS
+adops-phase0-api-1          Up 2 minutes (healthy)
+adops-phase0-frontend-1     Up 2 minutes (healthy)
+adops-phase0-mcp_server-1   Up 2 minutes (healthy)
+adops-phase0-mysql-1        Up 15 hours (healthy)
+adops-phase0-pgvector-1     Up 15 hours (healthy)
+adops-phase0-redis-1        Up 14 hours (healthy)
+adops-phase0-worker-1       Up 2 minutes (healthy)

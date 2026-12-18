@@ -1,0 +1,571 @@
+{
+  "environment": {
+    "host_os": "Windows 11 + Docker Desktop (WSL2 Linux engine)",
+    "cpu": "Intel Core Ultra 7 255HX (20 cores)",
+    "ram_gb": 15.4,
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU (8,151 MiB)",
+    "compose_project": "adops-stage-b",
+    "corpus_chunks": 870,
+    "vector_backend": "pgvector 0.8.7 (PostgreSQL 17)",
+    "rag_timeout_ms": 800,
+    "api_rate_per_minute": 120,
+    "mcp_rate_per_minute": 60,
+    "scope_warning": "Local single-machine concurrency verification only; must NOT be extrapolated to production QPS."
+  },
+  "test_1_idempotency": {
+    "endpoint": "POST /api/v1/policy/ask",
+    "concurrency_race": 16,
+    "concurrency_replay": 16,
+    "concurrency_tamper": 10,
+    "request_id": "idem-83116f10319c4a20",
+    "phase_1a_inflight_race_statuses": {
+      "503": 15,
+      "200": 1
+    },
+    "phase_1a_sample_503": {
+      "error": {
+        "code": "SYSTEM_BUSY",
+        "message": "系统繁忙"
+      },
+      "trace_id": "2cdd472785b8429aa69f0be0a077ed43",
+      "policy_version": null
+    },
+    "phase_1b_replay_statuses": {
+      "200": 16
+    },
+    "phase_1b_consistent_session_id": "b098f6b4d36d5fc281116983b93c70be",
+    "phase_1b_consistent_trace_id": "0658466a15d040519f103db8cebc3e73",
+    "phase_1c_tamper_statuses": {
+      "422": 10
+    },
+    "phase_1c_sample_422": {
+      "error": {
+        "code": "INVALID_ARGUMENT",
+        "message": "X-Request-ID 已用于不同的请求内容"
+      },
+      "trace_id": "555fd99fc12c4e2f94c98eb9fe6e1474",
+      "policy_version": null
+    },
+    "mysql_api_request_rows": 1,
+    "mysql_session_record_rows": 1,
+    "passed": true
+  },
+  "test_2_redis_rate_limit_429": {
+    "endpoint": "GET /api/v1/policy/versions",
+    "concurrency": 20,
+    "configured_api_rate_per_minute": 120,
+    "total_requests_sent": 150,
+    "status_counts": {
+      "200": 120,
+      "429": 30
+    },
+    "wall_time_ms": 647.93,
+    "latency_stats": {
+      "n": 150,
+      "min_ms": 12.97,
+      "p50_ms": 66.65,
+      "mean_ms": 84.46,
+      "p95_ms": 331.72,
+      "max_ms": 404.28
+    },
+    "sample_429_body": {
+      "trace_id": "a194c524721c4405b5a762c395f7352c",
+      "policy_version": null,
+      "error": {
+        "code": "SYSTEM_BUSY",
+        "message": "请求过多，请稍后再试"
+      }
+    },
+    "redis_key": "adops:api:rate:e7429720aa2124fe89c5f91e60af6bd7926891ed07253d4cfd78bfa4b11c1946:29944926",
+    "redis_counter_value": 150,
+    "redis_key_ttl_seconds": 119,
+    "passed": true
+  },
+  "test_3_vector_timeout_bm25_fallback": {
+    "fault_injection": "docker pause adops-stage-b-pgvector-1 (real cgroup freeze, zero Python mocks)",
+    "baseline_10_conc": {
+      "phase": "baseline",
+      "concurrency": 10,
+      "rag_timeout_ms_configured": 800,
+      "http_200_count": 10,
+      "non_empty_evidence_count": 10,
+      "bm25_only_degraded_count": 1,
+      "vector_active_count": 9,
+      "latency_stats": {
+        "n": 10,
+        "min_ms": 133.19,
+        "p50_ms": 248.21,
+        "mean_ms": 250.05,
+        "p95_ms": 362.23,
+        "max_ms": 362.23
+      },
+      "trace_ids": [
+        "9c78722e1a464bd580d169714f17887d",
+        "e8b55bb4260c41979888122f4b077e75",
+        "c27a81a2bcd14414bda5196e458bba12",
+        "a49322793ef945a8be493d5e9e625a61",
+        "7ac88d9616a34b399716f76d54712a4c",
+        "98003eb608704b06bcc6a5fffb75a797",
+        "954964c818eb4d5bae0885f85901077e",
+        "51af855ae6c6405d98b2bfcbb980dcbb",
+        "6bcb24fb3d104e26b82b63456a5daa5e",
+        "f6f0bf1e72fb467eaa9578a9cfdac608"
+      ],
+      "rows": [
+        {
+          "idx": 0,
+          "category": "medical",
+          "trace_id": "9c78722e1a464bd580d169714f17887d",
+          "latency_ms": 141.03,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-MEDGUIDE/GUIDE-14",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        },
+        {
+          "idx": 1,
+          "category": "retail",
+          "trace_id": "e8b55bb4260c41979888122f4b077e75",
+          "latency_ms": 157.03,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-PRICE/ART-17",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        },
+        {
+          "idx": 2,
+          "category": "beauty",
+          "trace_id": "c27a81a2bcd14414bda5196e458bba12",
+          "latency_ms": 154.15,
+          "evidence_count": 5,
+          "top1_clause": "NMPA-KIDCOS/ART-13",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        },
+        {
+          "idx": 3,
+          "category": "realestate",
+          "trace_id": "a49322793ef945a8be493d5e9e625a61",
+          "latency_ms": 352.96,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-REALEST/ART-07",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        },
+        {
+          "idx": 4,
+          "category": "general",
+          "trace_id": "7ac88d9616a34b399716f76d54712a4c",
+          "latency_ms": 133.19,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-INTAD/ART-10",
+          "all_bm25_only": true,
+          "any_vector_route": false
+        },
+        {
+          "idx": 5,
+          "category": "food",
+          "trace_id": "98003eb608704b06bcc6a5fffb75a797",
+          "latency_ms": 339.39,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-FOODLBL/ART-14",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        },
+        {
+          "idx": 6,
+          "category": "education",
+          "trace_id": "954964c818eb4d5bae0885f85901077e",
+          "latency_ms": 362.23,
+          "evidence_count": 5,
+          "top1_clause": "MOE-TUTOR/ART-20",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        },
+        {
+          "idx": 7,
+          "category": "finance",
+          "trace_id": "51af855ae6c6405d98b2bfcbb980dcbb",
+          "latency_ms": 357.46,
+          "evidence_count": 5,
+          "top1_clause": "NFRA-FINCONS/ART-22",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        },
+        {
+          "idx": 8,
+          "category": "retail",
+          "trace_id": "6bcb24fb3d104e26b82b63456a5daa5e",
+          "latency_ms": 355.94,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-PROMO/ART-17",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        },
+        {
+          "idx": 9,
+          "category": "general",
+          "trace_id": "f6f0bf1e72fb467eaa9578a9cfdac608",
+          "latency_ms": 147.13,
+          "evidence_count": 5,
+          "top1_clause": "CN-ADLAW/ART-18",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        }
+      ]
+    },
+    "pgvector_paused_10_conc": {
+      "phase": "paused",
+      "concurrency": 10,
+      "rag_timeout_ms_configured": 800,
+      "http_200_count": 10,
+      "non_empty_evidence_count": 10,
+      "bm25_only_degraded_count": 10,
+      "vector_active_count": 0,
+      "latency_stats": {
+        "n": 10,
+        "min_ms": 98.86,
+        "p50_ms": 190.25,
+        "mean_ms": 460.82,
+        "p95_ms": 900.29,
+        "max_ms": 900.29
+      },
+      "trace_ids": [
+        "33aead69b3f749838c62fe2271401c52",
+        "634d71b894b34e8293e51d51ce2b3230",
+        "d52fcec1d3c148b8957433e85893a031",
+        "8523e5a7729544f49676f5db825816b1",
+        "3d180a2716914666aa8b838b8794f417",
+        "87b2712f256a4b24891374f855a4ca70",
+        "e31af7455db14a79b0cc6cea61e92b2b",
+        "e6f948a8d27243e5a5598b5fb2736422",
+        "2321a1418e484fdaa36db1dc8c02a891",
+        "ddc0d0f6907a4b1c8497e1d543db1955"
+      ],
+      "rows": [
+        {
+          "idx": 0,
+          "category": "medical",
+          "trace_id": "33aead69b3f749838c62fe2271401c52",
+          "latency_ms": 888.37,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-MEDGUIDE/GUIDE-14",
+          "all_bm25_only": true,
+          "any_vector_route": false
+        },
+        {
+          "idx": 1,
+          "category": "retail",
+          "trace_id": "634d71b894b34e8293e51d51ce2b3230",
+          "latency_ms": 98.86,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-PRICE/ART-17",
+          "all_bm25_only": true,
+          "any_vector_route": false
+        },
+        {
+          "idx": 2,
+          "category": "beauty",
+          "trace_id": "d52fcec1d3c148b8957433e85893a031",
+          "latency_ms": 888.2,
+          "evidence_count": 5,
+          "top1_clause": "NMPA-KIDCOS/ART-13",
+          "all_bm25_only": true,
+          "any_vector_route": false
+        },
+        {
+          "idx": 3,
+          "category": "realestate",
+          "trace_id": "8523e5a7729544f49676f5db825816b1",
+          "latency_ms": 893.61,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-REALEST/ART-07",
+          "all_bm25_only": true,
+          "any_vector_route": false
+        },
+        {
+          "idx": 4,
+          "category": "general",
+          "trace_id": "3d180a2716914666aa8b838b8794f417",
+          "latency_ms": 900.29,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-INTAD/ART-10",
+          "all_bm25_only": true,
+          "any_vector_route": false
+        },
+        {
+          "idx": 5,
+          "category": "food",
+          "trace_id": "87b2712f256a4b24891374f855a4ca70",
+          "latency_ms": 188.42,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-FOODLBL/ART-14",
+          "all_bm25_only": true,
+          "any_vector_route": false
+        },
+        {
+          "idx": 6,
+          "category": "education",
+          "trace_id": "e31af7455db14a79b0cc6cea61e92b2b",
+          "latency_ms": 183.27,
+          "evidence_count": 5,
+          "top1_clause": "MOE-TUTOR/ART-20",
+          "all_bm25_only": true,
+          "any_vector_route": false
+        },
+        {
+          "idx": 7,
+          "category": "finance",
+          "trace_id": "e6f948a8d27243e5a5598b5fb2736422",
+          "latency_ms": 192.07,
+          "evidence_count": 5,
+          "top1_clause": "NFRA-FINCONS/ART-22",
+          "all_bm25_only": true,
+          "any_vector_route": false
+        },
+        {
+          "idx": 8,
+          "category": "retail",
+          "trace_id": "2321a1418e484fdaa36db1dc8c02a891",
+          "latency_ms": 187.81,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-PROMO/ART-17",
+          "all_bm25_only": true,
+          "any_vector_route": false
+        },
+        {
+          "idx": 9,
+          "category": "general",
+          "trace_id": "ddc0d0f6907a4b1c8497e1d543db1955",
+          "latency_ms": 187.26,
+          "evidence_count": 5,
+          "top1_clause": "CN-ADLAW/ART-18",
+          "all_bm25_only": true,
+          "any_vector_route": false
+        }
+      ]
+    },
+    "recovered_10_conc": {
+      "phase": "recovered",
+      "concurrency": 10,
+      "rag_timeout_ms_configured": 800,
+      "http_200_count": 10,
+      "non_empty_evidence_count": 10,
+      "bm25_only_degraded_count": 1,
+      "vector_active_count": 9,
+      "latency_stats": {
+        "n": 10,
+        "min_ms": 118.41,
+        "p50_ms": 173.83,
+        "mean_ms": 171.52,
+        "p95_ms": 217.2,
+        "max_ms": 217.2
+      },
+      "trace_ids": [
+        "4466642095144fa8afe0254e1bf5b46e",
+        "b129beafd3e44a1386a9fc02c24bace9",
+        "d7446199be974673baab12e0162783c8",
+        "4753f1cbbe254f53a8fbef4438535a4f",
+        "f1378e8b9120447ca8045f63fe7cb9b0",
+        "6829795cfb574e67a3b51c20d6dceeda",
+        "92d7fecdce58490b8d189d3a1123e6af",
+        "cdb37b17f1724313bf1f64ec3bd5cd29",
+        "fdc2c86a61cb4d50b0c7ea243dcb8238",
+        "2ca36b463cac41379e35b7a4fe5b3ba2"
+      ],
+      "rows": [
+        {
+          "idx": 0,
+          "category": "medical",
+          "trace_id": "4466642095144fa8afe0254e1bf5b46e",
+          "latency_ms": 118.41,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-MEDGUIDE/GUIDE-14",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        },
+        {
+          "idx": 1,
+          "category": "retail",
+          "trace_id": "b129beafd3e44a1386a9fc02c24bace9",
+          "latency_ms": 126.99,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-PRICE/ART-17",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        },
+        {
+          "idx": 2,
+          "category": "beauty",
+          "trace_id": "d7446199be974673baab12e0162783c8",
+          "latency_ms": 124.75,
+          "evidence_count": 5,
+          "top1_clause": "NMPA-KIDCOS/ART-13",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        },
+        {
+          "idx": 3,
+          "category": "realestate",
+          "trace_id": "4753f1cbbe254f53a8fbef4438535a4f",
+          "latency_ms": 135.09,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-REALEST/ART-07",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        },
+        {
+          "idx": 4,
+          "category": "general",
+          "trace_id": "f1378e8b9120447ca8045f63fe7cb9b0",
+          "latency_ms": 136.59,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-INTAD/ART-10",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        },
+        {
+          "idx": 5,
+          "category": "food",
+          "trace_id": "6829795cfb574e67a3b51c20d6dceeda",
+          "latency_ms": 213.3,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-FOODLBL/ART-14",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        },
+        {
+          "idx": 6,
+          "category": "education",
+          "trace_id": "92d7fecdce58490b8d189d3a1123e6af",
+          "latency_ms": 211.07,
+          "evidence_count": 5,
+          "top1_clause": "MOE-TUTOR/ART-20",
+          "all_bm25_only": true,
+          "any_vector_route": false
+        },
+        {
+          "idx": 7,
+          "category": "finance",
+          "trace_id": "cdb37b17f1724313bf1f64ec3bd5cd29",
+          "latency_ms": 216.08,
+          "evidence_count": 5,
+          "top1_clause": "NFRA-FINCONS/ART-22",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        },
+        {
+          "idx": 8,
+          "category": "retail",
+          "trace_id": "fdc2c86a61cb4d50b0c7ea243dcb8238",
+          "latency_ms": 215.68,
+          "evidence_count": 5,
+          "top1_clause": "SAMR-PROMO/ART-17",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        },
+        {
+          "idx": 9,
+          "category": "general",
+          "trace_id": "2ca36b463cac41379e35b7a4fe5b3ba2",
+          "latency_ms": 217.2,
+          "evidence_count": 5,
+          "top1_clause": "CN-ADLAW/ART-18",
+          "all_bm25_only": false,
+          "any_vector_route": true
+        }
+      ]
+    },
+    "server_degraded_warning_count": 13,
+    "matched_paused_trace_ids": 10,
+    "server_degraded_warnings": [
+      "api-1  | RAG degraded to BM25: reason=timeout trace_id=0658466a15d040519f103db8cebc3e73 latency_ms=805.98",
+      "api-1  | RAG degraded to BM25: reason=vector_busy trace_id=7ac88d9616a34b399716f76d54712a4c latency_ms=28.64",
+      "api-1  | RAG degraded to BM25: reason=vector_busy trace_id=634d71b894b34e8293e51d51ce2b3230 latency_ms=15.86",
+      "api-1  | RAG degraded to BM25: reason=vector_busy trace_id=e31af7455db14a79b0cc6cea61e92b2b latency_ms=12.02",
+      "api-1  | RAG degraded to BM25: reason=vector_busy trace_id=2321a1418e484fdaa36db1dc8c02a891 latency_ms=15.78",
+      "api-1  | RAG degraded to BM25: reason=vector_busy trace_id=ddc0d0f6907a4b1c8497e1d543db1955 latency_ms=15.13",
+      "api-1  | RAG degraded to BM25: reason=vector_busy trace_id=87b2712f256a4b24891374f855a4ca70 latency_ms=12.85",
+      "api-1  | RAG degraded to BM25: reason=vector_busy trace_id=e6f948a8d27243e5a5598b5fb2736422 latency_ms=13.64",
+      "api-1  | RAG degraded to BM25: reason=timeout trace_id=33aead69b3f749838c62fe2271401c52 latency_ms=806.50",
+      "api-1  | RAG degraded to BM25: reason=timeout trace_id=d52fcec1d3c148b8957433e85893a031 latency_ms=803.77",
+      "api-1  | RAG degraded to BM25: reason=timeout trace_id=8523e5a7729544f49676f5db825816b1 latency_ms=805.17",
+      "api-1  | RAG degraded to BM25: reason=timeout trace_id=3d180a2716914666aa8b838b8794f417 latency_ms=806.99",
+      "api-1  | RAG degraded to BM25: reason=vector_busy trace_id=92d7fecdce58490b8d189d3a1123e6af latency_ms=13.13"
+    ]
+  },
+  "test_4_mcp_handshake": {
+    "tool": "search_ad_policy",
+    "corpus_chunks": 870,
+    "sequential_n": 30,
+    "concurrent_n": 16,
+    "direct_in_process_search": {
+      "n": 30,
+      "min_ms": 16.1,
+      "p50_ms": 17.67,
+      "mean_ms": 17.95,
+      "p95_ms": 21.49,
+      "max_ms": 23.23
+    },
+    "reused_mcp_session_call": {
+      "n": 30,
+      "min_ms": 37.08,
+      "p50_ms": 51.37,
+      "mean_ms": 71.62,
+      "p95_ms": 74.84,
+      "max_ms": 645.37
+    },
+    "reused_session_initial_handshake_ms": 35.85,
+    "fresh_mcp_session_total": {
+      "n": 30,
+      "min_ms": 55.73,
+      "p50_ms": 81.58,
+      "mean_ms": 83.1,
+      "p95_ms": 101.02,
+      "max_ms": 106.13
+    },
+    "fresh_mcp_init_only": {
+      "n": 30,
+      "min_ms": 18.78,
+      "p50_ms": 30.54,
+      "mean_ms": 29.74,
+      "p95_ms": 35.88,
+      "max_ms": 36.26
+    },
+    "fresh_mcp_tool_call_only": {
+      "n": 30,
+      "min_ms": 35.6,
+      "p50_ms": 51.3,
+      "mean_ms": 52.8,
+      "p95_ms": 66.65,
+      "max_ms": 69.15
+    },
+    "fresh_mcp_teardown_only": {
+      "n": 30,
+      "min_ms": 0.35,
+      "p50_ms": 0.54,
+      "mean_ms": 0.57,
+      "p95_ms": 0.87,
+      "max_ms": 1.2
+    },
+    "handshake_overhead_fresh_minus_reused_ms": {
+      "p50_ms": 30.21,
+      "mean_ms": 11.48
+    },
+    "handshake_overhead_init_plus_teardown_ms": {
+      "p50_ms": 31.04,
+      "mean_ms": 30.3,
+      "p95_ms": 36.45,
+      "share_of_fresh_total_mean_pct": 36.5
+    },
+    "concurrent_16_fresh_call_tool": {
+      "n": 16,
+      "min_ms": 325.73,
+      "p50_ms": 747.33,
+      "mean_ms": 718.86,
+      "p95_ms": 972.99,
+      "max_ms": 972.99
+    },
+    "passed": true
+  }
+}

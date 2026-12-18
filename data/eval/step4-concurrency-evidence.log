@@ -1,0 +1,410 @@
+=== AdOps Step 4 Local Concurrency & Fault-Injection Log Evidence ===
+
+--- [1/4] Idempotency Summary (16-conc race + 16-conc replay + 10-conc 422 tamper) ---
+{
+  "endpoint": "POST /api/v1/policy/ask",
+  "concurrency_race": 16,
+  "concurrency_replay": 16,
+  "concurrency_tamper": 10,
+  "request_id": "idem-83116f10319c4a20",
+  "phase_1a_inflight_race_statuses": {
+    "503": 15,
+    "200": 1
+  },
+  "phase_1a_sample_503": {
+    "error": {
+      "code": "SYSTEM_BUSY",
+      "message": "系统繁忙"
+    },
+    "trace_id": "2cdd472785b8429aa69f0be0a077ed43",
+    "policy_version": null
+  },
+  "phase_1b_replay_statuses": {
+    "200": 16
+  },
+  "phase_1b_consistent_session_id": "b098f6b4d36d5fc281116983b93c70be",
+  "phase_1b_consistent_trace_id": "0658466a15d040519f103db8cebc3e73",
+  "phase_1c_tamper_statuses": {
+    "422": 10
+  },
+  "phase_1c_sample_422": {
+    "error": {
+      "code": "INVALID_ARGUMENT",
+      "message": "X-Request-ID 已用于不同的请求内容"
+    },
+    "trace_id": "555fd99fc12c4e2f94c98eb9fe6e1474",
+    "policy_version": null
+  },
+  "mysql_api_request_rows": 1,
+  "mysql_session_record_rows": 1,
+  "passed": true
+}
+
+--- [2/4] Redis Rate Limit 429 Summary (20-conc burst > 120/min) ---
+{
+  "endpoint": "GET /api/v1/policy/versions",
+  "concurrency": 20,
+  "configured_api_rate_per_minute": 120,
+  "total_requests_sent": 150,
+  "status_counts": {
+    "200": 120,
+    "429": 30
+  },
+  "wall_time_ms": 647.93,
+  "latency_stats": {
+    "n": 150,
+    "min_ms": 12.97,
+    "p50_ms": 66.65,
+    "mean_ms": 84.46,
+    "p95_ms": 331.72,
+    "max_ms": 404.28
+  },
+  "sample_429_body": {
+    "trace_id": "a194c524721c4405b5a762c395f7352c",
+    "policy_version": null,
+    "error": {
+      "code": "SYSTEM_BUSY",
+      "message": "请求过多，请稍后再试"
+    }
+  },
+  "redis_key": "adops:api:rate:e7429720aa2124fe89c5f91e60af6bd7926891ed07253d4cfd78bfa4b11c1946:29944926",
+  "redis_counter_value": 150,
+  "redis_key_ttl_seconds": 119,
+  "passed": true
+}
+
+--- [3/4] Real pgvector Pause -> BM25 Degradation Server Logs ---
+api-1  | RAG degraded to BM25: reason=timeout trace_id=0658466a15d040519f103db8cebc3e73 latency_ms=805.98
+api-1  | RAG degraded to BM25: reason=vector_busy trace_id=7ac88d9616a34b399716f76d54712a4c latency_ms=28.64
+api-1  | RAG degraded to BM25: reason=vector_busy trace_id=634d71b894b34e8293e51d51ce2b3230 latency_ms=15.86
+api-1  | RAG degraded to BM25: reason=vector_busy trace_id=e31af7455db14a79b0cc6cea61e92b2b latency_ms=12.02
+api-1  | RAG degraded to BM25: reason=vector_busy trace_id=2321a1418e484fdaa36db1dc8c02a891 latency_ms=15.78
+api-1  | RAG degraded to BM25: reason=vector_busy trace_id=ddc0d0f6907a4b1c8497e1d543db1955 latency_ms=15.13
+api-1  | RAG degraded to BM25: reason=vector_busy trace_id=87b2712f256a4b24891374f855a4ca70 latency_ms=12.85
+api-1  | RAG degraded to BM25: reason=vector_busy trace_id=e6f948a8d27243e5a5598b5fb2736422 latency_ms=13.64
+api-1  | RAG degraded to BM25: reason=timeout trace_id=33aead69b3f749838c62fe2271401c52 latency_ms=806.50
+api-1  | RAG degraded to BM25: reason=timeout trace_id=d52fcec1d3c148b8957433e85893a031 latency_ms=803.77
+api-1  | RAG degraded to BM25: reason=timeout trace_id=8523e5a7729544f49676f5db825816b1 latency_ms=805.17
+api-1  | RAG degraded to BM25: reason=timeout trace_id=3d180a2716914666aa8b838b8794f417 latency_ms=806.99
+api-1  | RAG degraded to BM25: reason=vector_busy trace_id=92d7fecdce58490b8d189d3a1123e6af latency_ms=13.13
+
+--- [4/4] Single MCP Handshake Overhead Summary (seq n=30, conc n=16) ---
+{
+  "tool": "search_ad_policy",
+  "corpus_chunks": 870,
+  "sequential_n": 30,
+  "concurrent_n": 16,
+  "direct_in_process_search": {
+    "n": 30,
+    "min_ms": 16.1,
+    "p50_ms": 17.67,
+    "mean_ms": 17.95,
+    "p95_ms": 21.49,
+    "max_ms": 23.23
+  },
+  "reused_mcp_session_call": {
+    "n": 30,
+    "min_ms": 37.08,
+    "p50_ms": 51.37,
+    "mean_ms": 71.62,
+    "p95_ms": 74.84,
+    "max_ms": 645.37
+  },
+  "reused_session_initial_handshake_ms": 35.85,
+  "fresh_mcp_session_total": {
+    "n": 30,
+    "min_ms": 55.73,
+    "p50_ms": 81.58,
+    "mean_ms": 83.1,
+    "p95_ms": 101.02,
+    "max_ms": 106.13
+  },
+  "fresh_mcp_init_only": {
+    "n": 30,
+    "min_ms": 18.78,
+    "p50_ms": 30.54,
+    "mean_ms": 29.74,
+    "p95_ms": 35.88,
+    "max_ms": 36.26
+  },
+  "fresh_mcp_tool_call_only": {
+    "n": 30,
+    "min_ms": 35.6,
+    "p50_ms": 51.3,
+    "mean_ms": 52.8,
+    "p95_ms": 66.65,
+    "max_ms": 69.15
+  },
+  "fresh_mcp_teardown_only": {
+    "n": 30,
+    "min_ms": 0.35,
+    "p50_ms": 0.54,
+    "mean_ms": 0.57,
+    "p95_ms": 0.87,
+    "max_ms": 1.2
+  },
+  "handshake_overhead_fresh_minus_reused_ms": {
+    "p50_ms": 30.21,
+    "mean_ms": 11.48
+  },
+  "handshake_overhead_init_plus_teardown_ms": {
+    "p50_ms": 31.04,
+    "mean_ms": 30.3,
+    "p95_ms": 36.45,
+    "share_of_fresh_total_mean_pct": 36.5
+  },
+  "concurrent_16_fresh_call_tool": {
+    "n": 16,
+    "min_ms": 325.73,
+    "p50_ms": 747.33,
+    "mean_ms": 718.86,
+    "p95_ms": 972.99,
+    "max_ms": 972.99
+  },
+  "passed": true
+}
+
+--- Raw API Container Logs During Step 4 Verification ---
+api-1  | INFO:     127.0.0.1:42640 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42710 - "POST /api/v1/policy/ask HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     127.0.0.1:42720 - "POST /api/v1/policy/ask HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     127.0.0.1:42680 - "POST /api/v1/policy/ask HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     127.0.0.1:42716 - "POST /api/v1/policy/ask HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     127.0.0.1:42696 - "POST /api/v1/policy/ask HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     127.0.0.1:42656 - "POST /api/v1/policy/ask HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     127.0.0.1:42634 - "POST /api/v1/policy/ask HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     127.0.0.1:42664 - "POST /api/v1/policy/ask HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     127.0.0.1:42642 - "POST /api/v1/policy/ask HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     127.0.0.1:42646 - "POST /api/v1/policy/ask HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     127.0.0.1:42726 - "POST /api/v1/policy/ask HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     127.0.0.1:42704 - "POST /api/v1/policy/ask HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     127.0.0.1:42732 - "POST /api/v1/policy/ask HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     127.0.0.1:42742 - "POST /api/v1/policy/ask HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     127.0.0.1:42692 - "POST /api/v1/policy/ask HTTP/1.1" 503 Service Unavailable
+api-1  | [0;93m2026-12-08 02:06:20.325868752 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+api-1  | /usr/local/lib/python3.12/site-packages/huggingface_hub/utils/tqdm.py:176: UserWarning: Cannot enable progress bars: environment variable `HF_HUB_DISABLE_PROGRESS_BARS=1` is set and has priority.
+api-1  |   warnings.warn(
+api-1  | INFO:     127.0.0.1:42746 - "GET /health HTTP/1.1" 200 OK
+api-1  | RAG degraded to BM25: reason=timeout trace_id=0658466a15d040519f103db8cebc3e73 latency_ms=805.98
+api-1  | INFO:     127.0.0.1:42634 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42640 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42656 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42664 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42704 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42742 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42642 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42646 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42710 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42696 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42692 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42680 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42716 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42726 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42720 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42732 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42634 - "POST /api/v1/policy/ask HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:42640 - "POST /api/v1/policy/ask HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:42642 - "POST /api/v1/policy/ask HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:42656 - "POST /api/v1/policy/ask HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:42646 - "POST /api/v1/policy/ask HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:42664 - "POST /api/v1/policy/ask HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:42680 - "POST /api/v1/policy/ask HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:42692 - "POST /api/v1/policy/ask HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:42704 - "POST /api/v1/policy/ask HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:42696 - "POST /api/v1/policy/ask HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:42758 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42752 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42790 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42774 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42776 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42954 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42934 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42948 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42790 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42920 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42752 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42946 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42776 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42758 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42934 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42774 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42948 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42954 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42790 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42752 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42776 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42920 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42758 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42946 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42934 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42948 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42774 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42954 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42790 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42946 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42920 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42752 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42934 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42774 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42948 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42758 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42860 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42954 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42752 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42798 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42790 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42898 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42884 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42906 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42812 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42776 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42844 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42830 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42934 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42946 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42948 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42920 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42818 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42860 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42906 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42752 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42954 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42774 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42790 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42884 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42830 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42776 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42876 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42758 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42798 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42934 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42946 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42948 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42812 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42844 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42898 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42920 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42860 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42954 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42906 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42752 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42774 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42790 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42830 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42946 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42798 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42818 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42876 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42758 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42898 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42920 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42860 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42954 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42790 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42906 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42774 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42948 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42830 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42752 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42876 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42758 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42776 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42798 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42818 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42946 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42898 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42884 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42954 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42906 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42752 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42934 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42812 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42920 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42948 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42830 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42898 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42884 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42954 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42906 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42752 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42860 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42774 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42776 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42876 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42758 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42844 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42818 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42934 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42812 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42920 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42830 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42898 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42948 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42884 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42954 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42798 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42906 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42752 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42860 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42774 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42776 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42876 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42758 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42844 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42818 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42934 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42812 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42790 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42830 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42884 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42798 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42946 - "GET /api/v1/policy/versions HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:42898 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42752 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:42860 - "GET /api/v1/policy/versions HTTP/1.1" 429 Too Many Requests
+api-1  | INFO:     127.0.0.1:59268 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59282 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59288 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59294 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59306 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59322 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59382 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | RAG degraded to BM25: reason=vector_busy trace_id=7ac88d9616a34b399716f76d54712a4c latency_ms=28.64
+api-1  | INFO:     127.0.0.1:59338 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59366 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59358 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59352 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59384 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59410 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59422 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59398 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59436 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | RAG degraded to BM25: reason=vector_busy trace_id=634d71b894b34e8293e51d51ce2b3230 latency_ms=15.86
+api-1  | INFO:     127.0.0.1:59476 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59462 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59482 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59448 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59468 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | RAG degraded to BM25: reason=vector_busy trace_id=e31af7455db14a79b0cc6cea61e92b2b latency_ms=12.02
+api-1  | RAG degraded to BM25: reason=vector_busy trace_id=2321a1418e484fdaa36db1dc8c02a891 latency_ms=15.78
+api-1  | RAG degraded to BM25: reason=vector_busy trace_id=ddc0d0f6907a4b1c8497e1d543db1955 latency_ms=15.13
+api-1  | RAG degraded to BM25: reason=vector_busy trace_id=87b2712f256a4b24891374f855a4ca70 latency_ms=12.85
+api-1  | RAG degraded to BM25: reason=vector_busy trace_id=e6f948a8d27243e5a5598b5fb2736422 latency_ms=13.64
+api-1  | RAG degraded to BM25: reason=timeout trace_id=33aead69b3f749838c62fe2271401c52 latency_ms=806.50
+api-1  | RAG degraded to BM25: reason=timeout trace_id=d52fcec1d3c148b8957433e85893a031 latency_ms=803.77
+api-1  | RAG degraded to BM25: reason=timeout trace_id=8523e5a7729544f49676f5db825816b1 latency_ms=805.17
+api-1  | RAG degraded to BM25: reason=timeout trace_id=3d180a2716914666aa8b838b8794f417 latency_ms=806.99
+api-1  | INFO:     127.0.0.1:59486 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59494 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59502 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59514 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59500 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59520 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59524 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59532 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59542 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59536 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59558 - "POST /api/v1/policy/ask HTTP/1.1" 200 OK
+api-1  | RAG degraded to BM25: reason=vector_busy trace_id=92d7fecdce58490b8d189d3a1123e6af latency_ms=13.13
+api-1  | INFO:     127.0.0.1:39452 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:39460 - "GET /health HTTP/1.1" 200 OK

@@ -1,0 +1,19 @@
+--- a/backend/app/services/agent/flow.py
++++ b/backend/app/services/agent/flow.py
+@@ -743,7 +743,6 @@
+         try:
+             final = tracker.final_turn(messages, wire.TOOLS, model.TURN_OUTPUT_CAP)
+             if final:
+-                state["harness"]["final_turn"] = state["harness"]["agent_turns"] + 1
+                 messages.append(dict(role="user", content="[HARNESS_CONVERGENCE_FINAL_TURN] 立即调用 submit_verdict，以已有证据交卷。证据不足或不适用填 escalate_human_review。未通过试审则仅删除或禁投不可改。"))
+             response = await model.tool_turn(messages, wire.TOOLS, tracker,
+                                              force_submit=final or state.get("correct_abstention", False))
+@@ -773,6 +772,8 @@
+         finally:
+             state["harness"] = record_llm_usage(state, tracker.meta, name, "agent")
+             if tracker.meta["attempts"]:
++                if final:
++                    state["harness"].setdefault("final_turn", state["harness"]["agent_turns"])
+                 await log_step(state, runtime, "agent", start, {"usage":tracker.meta},
+                                tracker.meta["total_tokens"], name)
+         state.pop("correct_abstention", None)
